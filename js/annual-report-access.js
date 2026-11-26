@@ -1,6 +1,6 @@
 const DCM_REPORT_ACCESS = (() => {
-    const SUPABASE_URL  = 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
-    const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indud2VyanVxdHJkdXFrZ3dkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg3OTEsImV4cCI6MjA4NjMxNDc5MX0.0WqMQs84PFAHuoMQT8xiAZYpWN5b2XGeumtaNzRHcoo';
+    const SUPABASE_URL  = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url) || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
+    const SUPABASE_ANON = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseKey) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.anonKey) || '';
     const FULL_ACCESS  = new Set(['professional','enterprise','institutional']);
     const EXPORT_TIERS = new Set(['enterprise','institutional']);
     function _cachedTier() {

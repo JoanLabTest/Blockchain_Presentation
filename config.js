@@ -44,6 +44,14 @@ window.DCM_CONFIG = {
     clarityId: "qaibv3417q" // User didn't provide one, using a generated/placeholder length mock for Clarity format (usually 10 chars)
 };
 
+// EXPOSE SUPABASE_CONFIG alias globally for unified access across scripts
+if (typeof window !== 'undefined') {
+    window.SUPABASE_CONFIG = window.SUPABASE_CONFIG || {
+        url: window.DCM_CONFIG.supabaseUrl,
+        anonKey: window.DCM_CONFIG.supabaseKey
+    };
+}
+
 // ==========================================
 //  ANALYTICS WRAPPER (GA4)
 // ==========================================

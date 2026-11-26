@@ -411,9 +411,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <script src="js/session-manager.js"></script>
         <script src="js/ui/navigation.js"></script>
         <script src="js/navigation-orchestrator.js"></script>
+        <script src="../config.js"></script>
         <script>
-            const MARKET_URL = 'https://wnwerjuqtrduqkgwdjrg.supabase.co/functions/v1/market-data';
-            const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indud2VyanVxdHJkdXFrZ3dkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg3OTEsImV4cCI6MjA4NjMxNDc5MX0.0WqMQs84PFAHuoMQT8xiAZYpWN5b2XGeumtaNzRHcoo';
+            const baseUrl = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url) || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
+            const MARKET_URL = `${baseUrl}/functions/v1/market-data`;
+            const ANON_KEY = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseKey) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.anonKey) || '';
 
             const META = {
                 BTC: {

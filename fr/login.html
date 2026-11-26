@@ -29,19 +29,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
     <!-- SUPABASE CDN (UMD build: assigns window.supabase directly) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="config.js?v=3"></script>
+    <script src="../config.js?v=3"></script>
     <!-- INIT SUPABASE CLIENT for this page -->
     <script>
         (function () {
             const url = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl)
-                ? window.DCM_CONFIG.supabaseUrl
-                : 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
+                || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url)
+                || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
             const key = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseKey)
-                ? window.DCM_CONFIG.supabaseKey
-                : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indud2VyanVxdHJkdXFrZ3dkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg3OTEsImV4cCI6MjA4NjMxNDc5MX0.0WqMQs84PFAHuoMQT8xiAZYpWN5b2XGeumtaNzRHcoo';
-            // UMD exposes window.supabase.createClient
-            window.supabase = window.supabase.createClient(url, key);
-            console.log('Supabase login client initialized 🚀');
+                || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.anonKey)
+                || '';
+            if (url && key) {
+                // UMD exposes window.supabase.createClient
+                window.supabase = window.supabase.createClient(url, key);
+                console.log('Supabase login client initialized 🚀');
+            } else {
+                console.warn('Supabase credentials missing.');
+            }
         })();
     </script>
     <!-- AUTO-REDIRECT IF ALREADY AUTHENTICATED (with anti-flicker) -->

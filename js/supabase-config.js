@@ -1,5 +1,8 @@
-// Supabase Configuration - Fill with your credentials from Supabase Dashboard
-window.SUPABASE_CONFIG = {
-    url: 'https://wnwerjuqtrduqkgwdjrg.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indud2VyanVxdHJkdXFrZ3dkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg3OTEsImV4cCI6MjA4NjMxNDc5MX0.0WqMQs84PFAHuoMQT8xiAZYpWN5b2XGeumtaNzRHcoo'
+// ==============================================================================
+// SUPABASE CONFIGURATION - CENTRALISÉE
+// ==============================================================================
+// Lit la configuration définie dans /config.js (window.DCM_CONFIG)
+window.SUPABASE_CONFIG = window.SUPABASE_CONFIG || {
+    url: (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl) || 'https://wnwerjuqtrduqkgwdjrg.supabase.co',
+    anonKey: (window.DCM_CONFIG && window.DCM_CONFIG.supabaseKey) || ''
 };

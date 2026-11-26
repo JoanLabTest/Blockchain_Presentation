@@ -4,9 +4,10 @@
  */
 
 // ── Config ────────────────────────────────────────────────────────────────────
-const SUPABASE_FUNCTIONS_URL = 'https://wnwerjuqtrduqkgwdjrg.supabase.co/functions/v1/gtsr-api';
+const supabaseBaseUrl = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url) || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
+const SUPABASE_FUNCTIONS_URL = `${supabaseBaseUrl}/functions/v1/gtsr-api`;
 const STATIC_BASE = '/api/v1';
-const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indud2VyanVxdHJkdXFrZ3dkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg3OTEsImV4cCI6MjA4NjMxNDc5MX0.0WqMQs84PFAHuoMQT8xiAZYpWN5b2XGeumtaNzRHcoo';
+const ANON_KEY = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseKey) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.anonKey) || '';
 const isFr = document.documentElement.lang === 'fr';
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -306,7 +307,7 @@ window.copyCurl = function(id) {
     if (el && el.value) queryParams[p.name] = el.value;
   });
 
-  const edgeUrl = new URL(`https://wnwerjuqtrduqkgwdjrg.supabase.co/functions/v1/gtsr-api${endpoint.edgePath}`);
+  const edgeUrl = new URL(`${SUPABASE_FUNCTIONS_URL}${endpoint.edgePath}`);
   Object.entries(queryParams).forEach(([k, v]) => { if (v) edgeUrl.searchParams.set(k, v); });
 
   const curl = `curl -X GET "${edgeUrl}" \\

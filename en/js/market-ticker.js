@@ -4,8 +4,9 @@
  * and renders them in a sticky ticker bar (dashboard) or live stats panels (networks).
  */
 
-const MARKET_DATA_URL = 'https://wnwerjuqtrduqkgwdjrg.supabase.co/functions/v1/market-data';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indud2VyanVxdHJkdXFrZ3dkanJnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA3Mzg3OTEsImV4cCI6MjA4NjMxNDc5MX0.0WqMQs84PFAHuoMQT8xiAZYpWN5b2XGeumtaNzRHcoo';
+const supabaseBaseUrl = (typeof window !== 'undefined' && window.DCM_CONFIG?.supabaseUrl) || (typeof window !== 'undefined' && window.SUPABASE_CONFIG?.url) || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
+const MARKET_DATA_URL = `${supabaseBaseUrl}/functions/v1/market-data`;
+const SUPABASE_ANON_KEY = (typeof window !== 'undefined' && window.DCM_CONFIG?.supabaseKey) || (typeof window !== 'undefined' && window.SUPABASE_CONFIG?.anonKey) || '';
 
 // Cache
 let _lastData = null;
