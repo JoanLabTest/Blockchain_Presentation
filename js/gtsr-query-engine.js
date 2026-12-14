@@ -150,7 +150,7 @@ function initQueryEngine() {
         }
 
         if (query === '/stablecoins') {
-            displayTerminalMessage("INSTITUTIONAL STABLECOIN MONITOR:\nDominance: USDT (71.2%) | USDC (19.4%) | PYUSD (1.8%)\nTotal MkCap: $164.2B | Active Flows: +8.4% MoM\nStatus: High Liquidity / MiCA Compliance Pending", "#a855f7");
+            displayTerminalMessage("INSTITUTIONAL STABLECOIN MONITOR:\nDominance: USDT (61.6%) | USDC (24.5%)\nTotal MkCap: $281.5B (30 Nov 2026, Stablecoin Beat) | 90d: -7.0%\nStatus: High Liquidity / MiCA Compliance Pending", "#a855f7");
             return;
         }
 
