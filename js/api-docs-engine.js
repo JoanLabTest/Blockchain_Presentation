@@ -75,8 +75,8 @@ const ApiDocsEngine = {
             generated_at: new Date().toISOString(),
             data: {
                 market_summary: {
-                    total_market_cap_usd: 164200000000,
-                    total_market_cap_display: "$164.2B",
+                    total_market_cap_usd: 281500000000,
+                    total_market_cap_display: "$281.5B",
                     institutional_rwa_dominance: 0.724,
                     active_venues_tracked: 24,
                     mica_compliant_share: 0.193

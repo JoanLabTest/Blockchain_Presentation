@@ -738,6 +738,15 @@ def process_file(filepath):
         'fr/observatory/suivi-reglementation-stablecoins.html': 'en/observatory/stablecoin-regulation-tracker.html',
         'en/research/weekly-signals/signal-02.html': 'fr/research/weekly-signals/signal-02.html',
         'fr/research/weekly-signals/signal-02.html': 'en/research/weekly-signals/signal-02.html',
+        # December 2026 sprint (14 Dec)
+        'en/research/digital-euro-political-agreement-2026.html': 'fr/research/accord-politique-euro-numerique-2026.html',
+        'fr/research/accord-politique-euro-numerique-2026.html': 'en/research/digital-euro-political-agreement-2026.html',
+        'en/research/uk-tokenisation-roadmap-fca-boe-2026.html': 'fr/research/feuille-de-route-tokenisation-royaume-uni-2026.html',
+        'fr/research/feuille-de-route-tokenisation-royaume-uni-2026.html': 'en/research/uk-tokenisation-roadmap-fca-boe-2026.html',
+        'en/research/us-tokenized-equities-december-2026.html': 'fr/research/actions-tokenisees-etats-unis-decembre-2026.html',
+        'fr/research/actions-tokenisees-etats-unis-decembre-2026.html': 'en/research/us-tokenized-equities-december-2026.html',
+        'en/research/weekly-signals/signal-03.html': 'fr/research/weekly-signals/signal-03.html',
+        'fr/research/weekly-signals/signal-03.html': 'en/research/weekly-signals/signal-03.html',
     }
 
     if relative_path in asymmetric_mappings:
