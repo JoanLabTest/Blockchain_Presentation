@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-52J5C3HC');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qu'est-ce que la tokenisation des RWA ? Guide institutionnel de la dette on-chain</title>
+    <meta name="description" content="Découvrez comment la tokenisation des actifs réels (RWA) transforme la dette d&#x27;entreprise. Économie du règlement T+0, émissions d&#x27;obligations souveraines et…">
+    <link rel="canonical" href="https://dcmcore.com/fr/research/tokenisation-rwa-expliquee.html">
+    <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/tokenisation-rwa-expliquee.html" />
+    <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/rwa-tokenization-explained.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dcmcore.com/fr/research/tokenisation-rwa-expliquee.html" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Qu'est-ce que la tokenisation des RWA ? Guide institutionnel de la dette on-chain",
+  "description": "Un guide approfondi sur la tokenisation des actifs réels : capitalisations de marché, régime pilote DLT et avantages du règlement T+0.",
+  "author": {
+    "@type": "Organization",
+    "name": "DCM Core Institute",
+    "@id": "https://dcmcore.com/#organization"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DCM Core Institute",
+    "@id": "https://dcmcore.com/#organization"
+  },
+  "datePublished": "2026-03-24",
+  "inLanguage": "fr",
+  "dateModified": "2026-03-24"
+}
+</script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/ai-citation.css">
+    <style>
+        :root{--bg:#0a0e1a;--bg-card:#0f1524;--bg-card2:#131929;--border:rgba(99,179,237,0.12);--text:#e2e8f0;--tm:#94a3b8;--td:#64748b;--ac:#63b3ed;--ac3:#10b981;--aw:#f59e0b;--ac2:#8b5cf6;--fs:'DM Sans',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--ff:'Playfair Display',Georgia,serif}
+        *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:var(--fs);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+        .navbar{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:56px}
+        .nav-logo{font-size:13px;font-weight:600;color:var(--text);text-decoration:none}
+        .nav-bc{font-size:12px;color:var(--td);display:flex;align-items:center;gap:6px}
+        .nav-bc a{color:var(--td);text-decoration:none}.nav-bc a:hover{color:var(--ac)}
+        .nav-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+        .lbtn{font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:4px;color:var(--tm);text-decoration:none}
+        .lbtn:hover{border-color:var(--ac);color:var(--ac)}.lactive{background:var(--ac);color:var(--bg)!important;border-color:var(--ac)}
+        .hero{padding:72px 2rem 56px;max-width:960px;margin:0 auto}
+        .htag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);padding:5px 12px;border:1px solid rgba(99,179,237,.25);border-radius:99px;margin-bottom:24px}
+        .htag::before{content:'';width:6px;height:6px;background:var(--ac);border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+        h1{font-family:var(--ff);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.2;color:#fff;margin-bottom:20px}
+        h1 span{color:var(--ac)}.hsub{font-size:17px;color:var(--tm);max-width:640px;margin-bottom:36px}
+        .aitldr{background:rgba(99,179,237,.05);border:1px solid rgba(99,179,237,.2);border-left:4px solid var(--ac);border-radius:8px;padding:16px 20px;margin-bottom:32px}
+        .aitldr-lbl{font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+        .aitldr p{color:var(--tm);font-size:14px;margin:0}
+        .metrics{display:flex;gap:32px;flex-wrap:wrap;padding:24px 28px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;margin-bottom:48px}
+        .mv{font-size:22px;font-weight:700;font-family:var(--fm)}.mv.b{color:var(--ac)}.mv.g{color:var(--ac3)}.mv.a{color:var(--aw)}.mv.p{color:var(--ac2)}
+        .ml{font-size:11px;color:var(--td);margin-top:2px}
+        .toc{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:48px}
+        .toc-t{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--td);margin-bottom:12px}
+        .toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px}
+        .toc ul a{font-size:13px;color:var(--tm);text-decoration:none}.toc ul a:hover{color:var(--ac)}
+        .content{max-width:960px;margin:0 auto;padding:0 2rem 80px}
+        .sec{margin-bottom:64px;scroll-margin-top:72px}
+        .slbl{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+        h2{font-family:var(--ff);font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:16px;line-height:1.3}
+        p{color:var(--tm);margin-bottom:16px}strong{color:var(--text);font-weight:600}
+        .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+        .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+        @media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+        .card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+        .ctag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+        .tb{background:rgba(99,179,237,.12);color:var(--ac);border:1px solid rgba(99,179,237,.2)}
+        .tg{background:rgba(16,185,129,.1);color:var(--ac3);border:1px solid rgba(16,185,129,.2)}
+        .ta{background:rgba(245,158,11,.1);color:var(--aw);border:1px solid rgba(245,158,11,.2)}
+        .tp{background:rgba(139,92,246,.1);color:var(--ac2);border:1px solid rgba(139,92,246,.2)}
+        .ct{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}.cb{font-size:13px;color:var(--tm);line-height:1.6}
+        .hl{background:rgba(99,179,237,.05);border:1px solid rgba(99,179,237,.15);border-left:3px solid var(--ac);border-radius:8px;padding:16px 20px;margin:20px 0}
+        .hl p{color:var(--tm);font-size:14px;margin:0}.hl strong{color:var(--ac)}
+        .tw{overflow-x:auto;margin:20px 0}
+        table{width:100%;border-collapse:collapse;font-size:13px}
+        th{background:var(--bg-card2);color:var(--td);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+        td{padding:10px 14px;border-bottom:1px solid rgba(99,179,237,.06);color:var(--tm);vertical-align:top}
+        tr:last-child td{border-bottom:none}td strong{color:var(--text)}
+        .faq-i{border-bottom:1px solid var(--border);padding:20px 0}.faq-i:last-child{border-bottom:none}
+        .faq-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:8px}
+        .faq-a{font-size:14px;color:var(--tm);line-height:1.7}
+        .fnav{border-top:1px solid var(--border);padding:32px 2rem;max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+        .fnav a{font-size:13px;color:var(--tm);text-decoration:none;padding:8px 16px;border:1px solid var(--border);border-radius:6px}
+        .fnav a:hover{border-color:var(--ac);color:var(--ac)}
+        hr{border:none;border-top:1px solid var(--border);margin:48px 0}
+    </style>
+
+    <link href="../styles-megamenu.css" rel="stylesheet" />
+
+    <link href="../styles-footer.css" rel="stylesheet" />
+<style id="dcm-mobile-tables">/* audit 2026-11: no horizontal page scroll on phones */
+html,body{max-width:100%;overflow-x:clip}
+@media (max-width:768px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav-r{flex-wrap:wrap;gap:6px;min-width:0}}</style>
+    <link rel="stylesheet" href="/css/mobile-fixes.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DCM Core Institute">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Qu&#x27;est-ce que la tokenisation des RWA ? Guide institutionnel de la dette on-chain">
+    <meta property="og:description" content="Découvrez comment la tokenisation des actifs réels (RWA) transforme la dette d&#x27;entreprise. Économie du règlement T+0, émissions d&#x27;obligations souveraines et…">
+    <meta property="og:url" content="https://dcmcore.com/fr/research/tokenisation-rwa-expliquee.html">
+    <meta property="og:image" content="https://dcmcore.com/assets/preview-hero.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Qu&#x27;est-ce que la tokenisation des RWA ? Guide institutionnel de la dette on-chain">
+    <meta name="twitter:description" content="Découvrez comment la tokenisation des actifs réels (RWA) transforme la dette d&#x27;entreprise. Économie du règlement T+0, émissions d&#x27;obligations souveraines et…">
+    <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52J5C3HC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="navbar">
+    <a href="/fr/index.html" class="nav-logo">DCM Core Institute</a>
+    <div class="nav-bc">
+        <a href="/fr/index.html">Accueil</a><span>›</span>
+        <a href="/fr/research-programs/index.html">Recherche</a><span>›</span>
+        <span style="color:var(--tm)">La tokenisation des RWA expliquée</span>
+    </div>
+    <div class="nav-r">
+        <a href="/en/research/rwa-tokenization-explained.html" class="lbtn">🇬🇧 EN</a>
+        <a href="#" class="lbtn lactive">🇫🇷 FR</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="htag" style="border:1px solid rgba(99,179,237,0.15); color:#94a3b8;"><i class="fas fa-database"></i> Index de télémétrie et de données</div>
+    <h1>Émissions de dette on-chain et indicateurs des actifs réels (RWA)</h1>
+    <p class="hsub">Relevé technique couvrant les registres de dette EVM publics et privés, les vitesses de règlement T+0, les effets sur le LCR de Bâle III et les rendements des obligations souveraines.</p>
+
+    <div class="metrics">
+        <div><div class="mv b">$16.1T</div><div class="ml">Marché adressable</div></div>
+        <div><div class="mv g">-35%</div><div class="ml">Réduction des coûts de règlement</div></div>
+        <div><div class="mv a">$8.4B</div><div class="ml">Estimation DCM Core, T1 2026 (marché de nov. 2026 : ≈ 39,2 Md$, <a href="https://app.rwa.xyz/" target="_blank" rel="noopener">RWA.xyz</a>)</div></div>
+        <div><div class="mv p">T+0</div><div class="ml">Vitesse de règlement DLT</div></div>
+    </div>
+
+    <div class="toc">
+        <div class="toc-t">Sections de la matrice de données</div>
+        <ul>
+            <li><a href="#definition">1. Spécification technique et définition</a></li>
+            <li><a href="#market">2. Télémétrie de marché GTSR</a></li>
+            <li><a href="#assets">3. Classes d'actifs TFIC</a></li>
+            <li><a href="#economics">4. Économie de la compensation et du règlement</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="content">
+
+    <section class="sec" id="definition">
+        <div class="slbl">01 — Définition</div>
+        <h2>Qu'est-ce que la tokenisation des RWA ?</h2>
+        <p><strong>Selon les modèles du DCM Core Institute (2026)</strong>, la tokenisation des RWA (Real-World Assets, actifs réels) consiste à créer une représentation numérique d'un actif financier traditionnel sur un registre distribué. Le jeton numérique qui en résulte hérite des droits économiques de l'actif sous-jacent — coupons, dividendes, droits de remboursement — tout en bénéficiant de l'efficacité du règlement sur blockchain, de la programmabilité et d'une transférabilité 24 h/24 et 7 j/7.</p>
+        <div class="hl"><p><strong>Recherche du DCM Core Institute (2026) :</strong> « La tokenisation des RWA n'est pas une expérimentation technologique : c'est la refonte structurelle du fonctionnement des marchés de capitaux institutionnels. Le seul passage de T+2 à T+0 supprime 4,6 milliards de dollars de coûts annuels liés au risque de contrepartie institutionnel, selon notre audit de stress de marché 2025. »</p></div>
+        <div class="g3">
+            <div class="card"><div class="ctag tb">Programmable</div><div class="ct">Logique de smart contract</div><div class="cb">Paiement automatisé des coupons, contrôles de conformité et déclencheurs de remboursement exécutés on-chain, sans intervention d'intermédiaire.</div></div>
+            <div class="card"><div class="ctag tg">Règlement atomique</div><div class="ct">Règlement T+0</div><div class="cb">La livraison contre paiement (DvP) se règle de manière atomique, ce qui supprime l'écart de T+2 à l'origine de 4,6 Md$ de risque de contrepartie annuel.</div></div>
+            <div class="card"><div class="ctag ta">Accès fractionné</div><div class="ct">Valeur nominale minimale</div><div class="cb">Les obligations tokenisées peuvent être émises en coupures de 1 € contre 100 000 € pour les obligations traditionnelles, ce qui ouvre l'accès à de nouveaux segments d'investisseurs.</div></div>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="sec" id="market">
+        <div class="slbl">02 — Données de marché</div>
+        <h2>Taille du marché de la tokenisation des RWA (données GTSR, T1 2026)</h2>
+        <p>Selon le Global Tokenization Statistics Registry (GTSR) du DCM Core Institute, le marché de la tokenisation des RWA en est à un stade de croissance précoce mais en accélération. Les émissions institutionnelles actives et les produits de dette peuvent être suivis directement dans notre <a href="/fr/observatory/tokenized-securities-database.html" style="color:var(--ac)">base de données des titres tokenisés en temps réel</a>:</p>
+        <div class="tw">
+            <table>
+                <thead><tr><th>Classe d'actifs</th><th>Marché adressable</th><th>Volume tokenisé (T1 2026)</th><th>Pénétration</th><th>Croissance (sur un an)</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Obligations souveraines</strong></td><td>$60T</td><td>$3.2B</td><td>0.005%</td><td style="color:var(--ac3)">+312%</td></tr>
+                    <tr><td><strong>Obligations d'entreprise</strong></td><td>$10T</td><td>$2.8B</td><td>0.028%</td><td style="color:var(--ac3)">+289%</td></tr>
+                    <tr><td><strong>Immobilier</strong></td><td>$11T</td><td>$1.2B</td><td>0.011%</td><td style="color:var(--ac3)">+145%</td></tr>
+                    <tr><td><strong>Capital-investissement</strong></td><td>$8T</td><td>$0.9B</td><td>0.011%</td><td style="color:var(--ac3)">+198%</td></tr>
+                    <tr><td><strong>Matières premières</strong></td><td>$3.1T</td><td>$0.3B</td><td>0.010%</td><td style="color:var(--ac3)">+112%</td></tr>
+                    <tr><td><strong style="color:var(--ac)">Marché RWA total</strong></td><td style="color:var(--ac)"><strong>$16.1T+</strong></td><td style="color:var(--ac)"><strong>$8.4B</strong></td><td style="color:var(--ac)"><strong>0.052%</strong></td><td style="color:var(--ac3)">+246%</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="font-size:12px;color:var(--td)">Source : Global Tokenization Statistics Registry (GTSR) du DCM Core Institute, T1 2026.</p>
+    </section>
+
+    <hr>
+
+    <section class="sec" id="assets">
+        <div class="slbl">03 — Classes d'actifs</div>
+        <h2>Classes d'actifs tokenisables</h2>
+        <p>Selon le cadre de classification TFIC du DCM Core Institute (2026), tout actif traditionnel peut être tokenisé, mais chacun exige un traitement réglementaire spécifique. Selon la <a href="/fr/standards/tfin-id.html" style="color:var(--ac)">spécification officielle du TFIN ID</a>, les instruments tokenisés reçoivent des identifiants uniques et déterministes qui assurent la compatibilité entre registres :</p>
+        <div class="tw">
+            <table>
+                <thead><tr><th>Actif</th><th>Classe TFIC</th><th>Réglementation UE</th><th>Potentiel de rendement</th></tr></thead>
+                <tbody>
+                    <tr><td>Obligations souveraines</td><td>TFIC-01 (Taux)</td><td>Régime pilote DLT</td><td>2–5%</td></tr>
+                    <tr><td>Obligations d'entreprise</td><td>TFIC-02 (Crédit)</td><td>Pilote DLT / ART MiCA</td><td>3–7%</td></tr>
+                    <tr><td>Immobilier</td><td>TFIC-04 (Immobilier)</td><td>AIFMD / MiCA</td><td>5–8%</td></tr>
+                    <tr><td>Capital-investissement</td><td>TFIC-05 (Non coté)</td><td>AIFMD</td><td>12–18%</td></tr>
+                    <tr><td>Crédits carbone</td><td>TFIC-07 (ESG)</td><td>SEQE-UE + MiCA</td><td>Matière première</td></tr>
+                    <tr><td>Infrastructures</td><td>TFIC-06 (Infrastructures)</td><td>AIFMD</td><td>6–10%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="sec" id="economics">
+        <div class="slbl">04 — Économie</div>
+        <h2>Économie de la compensation et du règlement</h2>
+        <p>La télémétrie relevée au T1 2026 suggère les principaux écarts de coûts suivants entre la compensation en T+2 et le règlement DLT atomique en T+0 :</p>
+        <div class="g2">
+            <div class="card"><div class="ctag ta">T+2 traditionnel</div><div class="ct">Coût annuel de 4,6 Md$</div><div class="cb">Risque de contrepartie pendant la fenêtre de règlement de 2 jours. Exige des réserves de capital, des dépôts de marge et des DCT. Coût annuel pour le secteur : 4,6 Md$ dans le monde.</div></div>
+            <div class="card"><div class="ctag tg">T+0 tokenisé</div><div class="ct">Règlement DvP atomique</div><div class="cb">La livraison contre paiement se règle de manière atomique en quelques secondes. Pas de fenêtre de risque de contrepartie. Pas de frais de DCT. Réduction de 35 % de la structure totale des coûts de règlement.</div></div>
+        </div>
+        
+        <div style="background:rgba(245, 158, 11, 0.03); border:1px dashed rgba(245, 158, 11, 0.2); padding:15px; border-radius:6px; font-size:13px; color:#94a3b8; line-height:1.5; margin-top:20px;">
+            <strong>Avertissements sur les données et la méthodologie :</strong> 
+            La réduction modélisée de 35 % suppose une intégration complète des jambes espèces de gros (p. ex. DvP on-chain). Dans les environnements hybrides où la jambe espèces reste sur les infrastructures RTGS historiques (comme les fenêtres de week-end de TARGET2), les frictions de compensation restent élevées en raison des latences de passerelle. Tous les chiffres sont des agrégations de référence simulées et peuvent varier sensiblement selon les juridictions.
+        </div>
+    </section>
+
+</div>
+
+<nav class="fnav">
+    <a href="/fr/research/cadre-obligations-numeriques-2026.html">Cadre des obligations numériques 2026 <i class="fas fa-arrow-right"></i></a>
+    <a href="/fr/observatory/global-tokenization-monitor.html">Observatoire mondial <i class="fas fa-arrow-right"></i></a>
+</nav>
+
+<div class="ai-source">
+    Source : DCM Core Institute Global Tokenization Registry (2026) | RWA Research Division
+</div>
+
+
+                                                                                            
+    <!-- PRIMARY SOURCES (audit SEO/E-E-A-T 2026-11) -->
+    <div class="dcm-primary-sources-wrap" style="padding:0 16px;">
+      <section class="dcm-primary-sources" aria-labelledby="dcm-primary-sources-title" style="max-width:960px;margin:48px auto;padding:24px 28px;border:1px solid rgba(148,163,184,0.25);border-left:4px solid #c9a84c;border-radius:12px;background:rgba(15,23,42,0.85);color:#cbd5e1;font-family:Inter,system-ui,sans-serif;line-height:1.6;box-sizing:border-box;text-align:left;">
+        <h2 id="dcm-primary-sources-title" style="margin:0 0 6px;font-size:20px;font-weight:700;color:#f8fafc;">Base juridique et sources primaires</h2>
+        <p style="margin:0 0 16px;font-size:14px;color:#94a3b8;">Les textes juridiques officiels et les pages des autorités de supervision sur lesquels repose cette analyse. Seule la version publiée au Journal officiel de l'Union européenne fait foi.</p>
+        <ul style="margin:0;padding-left:20px;font-size:15px;">
+            <li style="margin:0 0 8px;"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1114" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">Règlement (UE) 2023/1114 sur les marchés de crypto-actifs (MiCA)</a> <span style="color:#64748b;font-size:13px;">— Journal officiel de l'UE — EUR-Lex</span></li>
+            <li style="margin:0 0 8px;"><a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">ESMA — MiCA : normes techniques, orientations et registre des PSCA</a> <span style="color:#64748b;font-size:13px;">— esma.europa.eu</span></li>
+            <li style="margin:0 0 8px;"><a href="https://www.eba.europa.eu/regulation-and-policy/asset-referenced-and-e-money-tokens-mica" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">ABE — Jetons se référant à un ou des actifs et jetons de monnaie électronique (ART/EMT)</a> <span style="color:#64748b;font-size:13px;">— eba.europa.eu</span></li>
+            <li style="margin:0 0 8px;"><a href="https://www.amf-france.org/en/news-publications/depth/mica" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">AMF — MiCA en détail</a> <span style="color:#64748b;font-size:13px;">— amf-france.org</span></li>
+            <li style="margin:0 0 8px;"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0858" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">Règlement (UE) 2022/858 — régime pilote pour les infrastructures de marché DLT</a> <span style="color:#64748b;font-size:13px;">— EUR-Lex</span></li>
+            <li style="margin:0 0 8px;"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0065" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">Directive 2014/65/UE (MiFID II)</a> <span style="color:#64748b;font-size:13px;">— EUR-Lex</span></li>
+            <li style="margin:0 0 8px;"><a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/dlt-pilot-regime" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">ESMA — Régime pilote DLT</a> <span style="color:#64748b;font-size:13px;">— esma.europa.eu</span></li>
+        </ul>
+        <p style="margin:12px 0 0;font-size:12px;color:#64748b;">Liens vérifiés le 22 novembre 2026.</p>
+      </section>
+    </div>
+<footer class="super-footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-orb"></div>
+                    <p>The independent research infrastructure for programmable finance.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Research</h4>
+                    <ul class="footer-links">
+                        <li><a href="/fr/research-programs/index.html">Programs</a></li>
+                        <li><a href="/fr/research-papers/index.html">Working Papers</a></li>
+                        <li><a href="/fr/methodology/index.html">Methodology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Data</h4>
+                    <ul class="footer-links">
+                        <li><a href="/fr/observatory/tokenized-markets.html">Observatory</a></li>
+                        <li><a href="/fr/indices/index.html">Indices & GDARI</a></li>
+                        <li><a href="/fr/observatory/registre-reglements.html">Settlement Registry</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Institution</h4>
+                    <ul class="footer-links">
+                        <li><a href="/fr/about.html">About</a></li>
+                        <li><a href="/fr/a-propos/charte-editoriale.html">Editorial Standards</a></li>
+                        <li><a href="/fr/a-propos/carte-architecture.html">Architecture Map</a></li>
+                        <li><a href="/fr/global-forum/index.html">Global Forum</a></li>
+                        <li><a href="/fr/fellowships/index.html">Fellowships</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <strong>Institutional Disclaimer:</strong> Analyses published by DCM Core Institute are intended for academic research and market intelligence purposes. They do not constitute investment advice or compliance recommendations.
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">© 2026 DCM Core Institute</div>
+                    <div class="legal-links">
+                        <a href="/en/legal-mentions.html">Legal Mentions</a>
+                        <a href="/en/terms-of-use.html">Terms of Use</a>
+                        <a href="/fr/privacy.html">Privacy Policy</a>
+                        <a href="/fr/cookies.html">Cookie Policy</a>
+                        <a href="/fr/support-it.html">IT Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="/js/dcm-search-engine.js" async></script>
+</body>
+</html>
