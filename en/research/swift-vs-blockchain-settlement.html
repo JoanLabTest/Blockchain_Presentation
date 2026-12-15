@@ -148,6 +148,9 @@
 html,body{max-width:100%;overflow-x:clip}
 @media (max-width:768px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav-r{flex-wrap:wrap;gap:6px;min-width:0}}</style>
     <link rel="stylesheet" href="/css/mobile-fixes.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>.dcm-explainer h2{font-size:1.35rem;color:#f1f5f9;margin:2rem 0 .75rem}.dcm-explainer p{margin:.75rem 0}.dcm-explainer ul{list-style:disc;padding-left:1.3rem;margin:.75rem 0}.dcm-explainer li{margin:.45rem 0}.dcm-explainer strong{color:#e2e8f0}</style>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DCM Core Institute">
     <meta property="og:locale" content="en_US">
@@ -161,8 +164,6 @@ html,body{max-width:100%;overflow-x:clip}
     <meta name="twitter:title" content="SWIFT vs Blockchain Settlement: A Technical Analysis | DCM Core">
     <meta name="twitter:description" content="Technical comparison of legacy SWIFT interbank messaging and DLT-based atomic settlement. Learn about ISO 20022 and smart contracts.">
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 
 <body>
@@ -424,17 +425,17 @@ html,body{max-width:100%;overflow-x:clip}
                     </tr>
                     <tr>
                         <td><strong>Settlement Speed</strong></td>
-                        <td>T+1 to T+3 days (requires correspondent banks)</td>
-                        <td>Atomic, T+0 (settles in seconds 24/7/365)</td>
+                        <td>Minutes to days, depending on the correspondent chain and compliance checks</td>
+                        <td>Can be atomic and near-instant, 24/7, if the cash leg is on-ledger</td>
                     </tr>
                     <tr>
                         <td><strong>Reconciliation</strong></td>
                         <td>High (each bank maintains its own ledgers)</td>
-                        <td>Zero (single shared record of truth)</td>
+                        <td>Reduced (shared record; off-ledger legs still reconciled)</td>
                     </tr>
                     <tr>
                         <td><strong>Standards</strong></td>
-                        <td>ISO 20022 XML, legacy MT formats</td>
+                        <td>ISO 20022 (MT for cross-border payments retired in November 2025)</td>
                         <td>Smart Contract standards (ERC-20, Canton API)</td>
                     </tr>
                 </tbody>
@@ -443,6 +444,27 @@ html,body{max-width:100%;overflow-x:clip}
     </div>
 
     <!-- Footer -->
+<section class="dcm-explainer" style="max-width:960px;margin:2.5rem auto;padding:0 16px;color:#cbd5e1;line-height:1.75;font-size:16px">
+<h2>Messaging is not settlement</h2>
+<p>Swift is a messaging network. It carries payment and securities instructions between more than 11,000 institutions, but it does not move money itself: funds are settled in the books of correspondent banks and, ultimately, in central bank money through real-time gross settlement systems (RTGS). A cross-border payment can therefore cross several ledgers, each reconciled separately.</p>
+<p>A distributed ledger can combine the instruction and the transfer of value in one step, provided the cash leg exists on the same ledger, or on one connected to it. That is the source of most efficiency claims: fewer intermediaries, a shared record, and the option of delivery-versus-payment (DvP) where the asset and the cash move together or not at all.</p>
+<h2>What has changed on the Swift side</h2>
+<ul>
+<li><strong>ISO 20022.</strong> The coexistence period for legacy MT messages in cross-border payments ended in November 2025; richer structured data reduces manual repairs and compliance checks.</li>
+<li><strong>Speed.</strong> With Swift gpi, Swift reports that most payments reach the beneficiary bank within an hour. The slow cases usually come from compliance checks, cut-off times or long correspondent chains, not from the messaging layer.</li>
+<li><strong>Interoperability with DLT.</strong> Swift has tested connections to public and private blockchains, and in September 2025 announced work on a blockchain-based shared ledger for real-time cross-border payments with a group of banks.</li>
+</ul>
+<h2>Where DLT still has to prove itself</h2>
+<ul>
+<li><strong>The cash leg.</strong> Atomic settlement needs money on-chain: wholesale CBDC, tokenized deposits or regulated stablecoins. Each carries different credit and legal risk.</li>
+<li><strong>Legal finality.</strong> Finality in law (for example under the EU Settlement Finality Directive) is distinct from technical finality on a ledger.</li>
+<li><strong>Fragmentation.</strong> Many separate ledgers recreate the reconciliation problem unless they interoperate, which is the aim of projects such as BIS Project Agorá.</li>
+<li><strong>Liquidity.</strong> Real-time gross settlement on a 24/7 basis requires pre-funding or intraday credit outside RTGS hours.</li>
+</ul>
+<h2>Reading the table</h2>
+<p>The comparison above describes models, not products. In practice the two coexist: Swift is connecting to ledgers, and most tokenization projects still rely on Swift messages and RTGS for the cash side. The relevant question for an institution is less "Swift or blockchain" than which settlement asset, which legal framework and which interoperability layer it will rely on.</p>
+</section>
+
                                                                                 <footer class="super-footer">
         <div class="footer-content">
             <div class="footer-grid">

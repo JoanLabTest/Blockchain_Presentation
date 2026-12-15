@@ -148,6 +148,9 @@
 html,body{max-width:100%;overflow-x:clip}
 @media (max-width:768px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav-r{flex-wrap:wrap;gap:6px;min-width:0}}</style>
     <link rel="stylesheet" href="/css/mobile-fixes.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>.dcm-explainer h2{font-size:1.35rem;color:#f1f5f9;margin:2rem 0 .75rem}.dcm-explainer p{margin:.75rem 0}.dcm-explainer ul{list-style:disc;padding-left:1.3rem;margin:.75rem 0}.dcm-explainer li{margin:.45rem 0}.dcm-explainer strong{color:#e2e8f0}</style>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DCM Core Institute">
     <meta property="og:locale" content="fr_FR">
@@ -161,8 +164,6 @@ html,body{max-width:100%;overflow-x:clip}
     <meta name="twitter:title" content="SWIFT vs Règlement Blockchain : Comparaison Technique | DCM Core">
     <meta name="twitter:description" content="Comparaison technique de la messagerie interbancaire SWIFT traditionnelle et du règlement atomique basé sur la DLT.">
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 
 <body>
@@ -423,17 +424,17 @@ html,body{max-width:100%;overflow-x:clip}
                     </tr>
                     <tr>
                         <td><strong>Vitesse de Règlement</strong></td>
-                        <td>T+1 à T+3 jours (Nécessite des banques correspondantes)</td>
-                        <td>Atomique, T+0 (En quelques secondes, 24/7/365)</td>
+                        <td>De quelques minutes à plusieurs jours selon la chaîne de correspondants et les contrôles</td>
+                        <td>Atomique et quasi instantané, 24/7, si la jambe cash est sur le registre</td>
                     </tr>
                     <tr>
                         <td><strong>Réconciliation</strong></td>
                         <td>Élevée (Chaque banque maintient ses propres registres)</td>
-                        <td>Nulle (Registre unique partagé formant preuve)</td>
+                        <td>Réduite (registre partagé ; les jambes hors registre restent à réconcilier)</td>
                     </tr>
                     <tr>
                         <td><strong>Standards</strong></td>
-                        <td>ISO 20022 XML, anciens formats MT</td>
+                        <td>ISO 20022 (messages MT transfrontières retirés en novembre 2025)</td>
                         <td>Standards de smart contracts (ERC-20, Canton API)</td>
                     </tr>
                 </tbody>
@@ -442,6 +443,27 @@ html,body{max-width:100%;overflow-x:clip}
     </div>
 
     <!-- Footer -->
+<section class="dcm-explainer" style="max-width:960px;margin:2.5rem auto;padding:0 16px;color:#cbd5e1;line-height:1.75;font-size:16px">
+<h2>La messagerie n'est pas le règlement</h2>
+<p>Swift est un réseau de messagerie. Il transporte des instructions de paiement et de titres entre plus de 11 000 institutions, mais il ne déplace pas lui-même la monnaie : les fonds sont réglés dans les livres des banques correspondantes puis, in fine, en monnaie de banque centrale via les systèmes de règlement brut en temps réel (RTGS). Un paiement transfrontière peut donc traverser plusieurs registres, chacun réconcilié séparément.</p>
+<p>Un registre distribué peut réunir l'instruction et le transfert de valeur en une seule étape, à condition que la jambe cash existe sur le même registre, ou sur un registre connecté. C'est l'origine de la plupart des gains annoncés : moins d'intermédiaires, un enregistrement partagé et la possibilité d'une livraison contre paiement (DvP) où l'actif et le cash bougent ensemble ou pas du tout.</p>
+<h2>Ce qui a changé côté Swift</h2>
+<ul>
+<li><strong>ISO 20022.</strong> La période de coexistence des anciens messages MT pour les paiements transfrontières a pris fin en novembre 2025 ; des données plus structurées réduisent les réparations manuelles et les contrôles de conformité.</li>
+<li><strong>Vitesse.</strong> Avec Swift gpi, Swift indique que la plupart des paiements atteignent la banque du bénéficiaire en moins d'une heure. Les cas lents viennent surtout des contrôles de conformité, des heures limites ou de longues chaînes de correspondants, pas de la messagerie.</li>
+<li><strong>Interopérabilité avec la DLT.</strong> Swift a testé des connexions à des blockchains publiques et privées et a annoncé en septembre 2025 un registre partagé fondé sur la blockchain pour les paiements transfrontières en temps réel, avec un groupe de banques.</li>
+</ul>
+<h2>Ce que la DLT doit encore démontrer</h2>
+<ul>
+<li><strong>La jambe cash.</strong> Le règlement atomique suppose de la monnaie sur le registre : MNBC de gros, dépôts tokenisés ou stablecoins régulés, avec chacun un risque de crédit et juridique différent.</li>
+<li><strong>La finalité juridique.</strong> La finalité en droit (par exemple au sens de la directive européenne sur le caractère définitif du règlement) se distingue de la finalité technique d'un registre.</li>
+<li><strong>La fragmentation.</strong> Des registres séparés recréent le problème de réconciliation s'ils n'interopèrent pas, d'où des projets comme Agorá de la BRI.</li>
+<li><strong>La liquidité.</strong> Un règlement brut 24 h/24 et 7 j/7 exige un préfinancement ou du crédit intrajournalier en dehors des horaires des RTGS.</li>
+</ul>
+<h2>Lire le tableau</h2>
+<p>La comparaison ci-dessus décrit des modèles, pas des produits. En pratique, les deux coexistent : Swift se connecte aux registres, et la plupart des projets de tokenisation s'appuient encore sur Swift et les RTGS pour la jambe cash. Pour une institution, la question n'est pas tant « Swift ou blockchain » que le choix de l'actif de règlement, du cadre juridique et de la couche d'interopérabilité.</p>
+</section>
+
                                                                                 <footer class="super-footer">
         <div class="footer-content">
             <div class="footer-grid">
