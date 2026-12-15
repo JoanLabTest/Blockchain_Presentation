@@ -3,7 +3,7 @@
  * Centralized configuration for different environments.
  */
 
-window.DCM_CONFIG = {
+window.DCM_CONFIG = Object.assign(window.DCM_CONFIG || {}, {
     VERSION: '4.3.2',
     ENV: 'production',
     API_URL: 'https://api.dcmcore.com',
@@ -12,4 +12,4 @@ window.DCM_CONFIG = {
         ENHANCED_AUDIT: true,
         AI_COPILOT: true
     }
-};
+});
