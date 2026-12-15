@@ -1,23 +1,32 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-let supabaseUrl = '';
-let supabaseKey = '';
+// The anon key lives in /config.js (window.DCM_CONFIG), a classic deferred script.
+// Module scripts placed earlier in the page can run before it, so when the key
+// is missing, wait briefly (up to 5 s, or until the page has fully loaded).
+function readConfig() {
+    return {
+        url: window.DCM_CONFIG?.supabaseUrl || window.SUPABASE_CONFIG?.url || 'https://wnwerjuqtrduqkgwdjrg.supabase.co',
+        key: window.DCM_CONFIG?.supabaseKey || window.SUPABASE_CONFIG?.anonKey || ''
+    };
+}
 
-// Load config dynamically from DCM_CONFIG or SUPABASE_CONFIG
-if (typeof window !== 'undefined') {
-    supabaseUrl = window.DCM_CONFIG?.supabaseUrl || window.SUPABASE_CONFIG?.url || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
-    supabaseKey = window.DCM_CONFIG?.supabaseKey || window.SUPABASE_CONFIG?.anonKey || '';
-    if (!supabaseKey) {
-        console.warn("DCM_CONFIG / SUPABASE_CONFIG is not loaded. Supabase client initialized without key.");
+let cfg = readConfig();
+if (!cfg.key) {
+    const deadline = Date.now() + 5000;
+    while (!cfg.key && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+        cfg = readConfig();
+        if (!cfg.key && document.readyState === 'complete') break;
     }
 }
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
-
-// ⚡ EXPOSE GLOBALLY so non-module scripts can access window.supabase
-if (typeof window !== 'undefined') {
-    window.supabase = supabase;
+if (!cfg.key) {
+    console.warn('[DCM] Supabase key not found: load /config.js before using the Supabase client.');
 }
 
-// Console log for debug (will remove in prod)
-console.log("Supabase Client Initialized 🚀");
+export const supabase = cfg.key ? createClient(cfg.url, cfg.key) : null;
+
+// Expose globally so non-module scripts can access window.supabase
+if (supabase) {
+    window.supabase = supabase;
+}
