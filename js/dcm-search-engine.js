@@ -23,7 +23,7 @@
     let visibleHits = [];
 
     async function hydrateKnowledgeGraph() {
-        const endpoints = ['entities.json', 'narratives.json', 'research.json', 'risks.json', 'system.json'];
+        const endpoints = ['entities.json', 'narratives.json', 'research.json', 'system.json'];
         const results = await Promise.all(endpoints.map(f =>
             fetch(API_PREFIX + f).then(r => (r.ok ? r.json() : null)).catch(() => null)));
         results.forEach(ds => { if (ds && Array.isArray(ds.data)) SEARCH_GRAPH.push(...ds.data); });
@@ -49,100 +49,180 @@
 
     const FALLBACK_GRAPH = [
         {
-            id: 'sig-2026-12',
-            category: 'signal',
-            title: { en: 'Analytical Note: Reserve Structure Under MiCA', fr: 'Note Analytique : Structure des Réserves sous MiCA' },
-            desc: { en: 'DCM-SIG-2026-12 · Qualitative brief on reserve custody under MiCA', fr: 'DCM-SIG-2026-12 · Note qualitative sur la garde des réserves sous MiCA' },
-            keywords: ['signal', 'mica', 'reserve', 'custody', 'emt'],
-            urlPath: {
-                en: 'intelligence/signals.html',
-                fr: 'intelligence/signaux.html'
+            "id": "wp-global",
+            "category": "research",
+            "title": {
+                "en": "Research library",
+                "fr": "Bibliothèque de recherche"
             },
-            relatedIds: ['entity-circle', 'risk-mica']
-        },
-        {
-            id: 'entity-blackrock',
-            category: 'entity',
-            title: { en: 'BlackRock', fr: 'BlackRock' },
-            desc: { en: 'Asset Management · BUIDL tokenized money market fund (with Securitize)', fr: 'Gestion d\'Actifs · Fonds monétaire tokenisé BUIDL (avec Securitize)' },
-            keywords: ['blackrock', 'buidl', 'securitize', 'asset', 'mmf'],
-            urlPath: 'entities/blackrock.html',
-            relatedIds: ['wp-buidl', 'risk-buidl']
-        },
-        {
-            id: 'entity-jpm',
-            category: 'entity',
-            title: { en: 'JPMorgan Onyx', fr: 'JPMorgan Onyx' },
-            desc: { en: 'Commercial Banking · Wholesale DLT settlement infrastructure', fr: 'Banque Commerciale · Infrastructure de règlement DLT de gros' },
-            keywords: ['jpmorgan', 'jpm', 'onyx', 'coin', 'repo'],
-            urlPath: 'entities/jpm-onyx.html',
-            relatedIds: ['risk-jpm']
-        },
-        {
-            id: 'entity-circle',
-            category: 'entity',
-            title: { en: 'Circle / USDC', fr: 'Circle / USDC' },
-            desc: { en: 'Digital Payments · USDC & EURC e-money tokens issued under MiCA (EU entity)', fr: 'Paiements Digitaux · Jetons de monnaie électronique USDC & EURC sous MiCA (entité UE)' },
-            keywords: ['circle', 'usdc', 'eurc', 'stablecoin', 'cctp'],
-            urlPath: 'entities/circle.html',
-            relatedIds: ['risk-usdc']
-        },
-        {
-            id: 'entity-forge',
-            category: 'entity',
-            title: { en: 'SG Forge', fr: 'SG Forge' },
-            desc: { en: 'Investment Banking · EUR CoinVertible (EURCV) e-money token issuer', fr: 'Banque d\'Investissement · Émetteur du jeton EUR CoinVertible (EURCV)' },
-            keywords: ['societe generale', 'sg', 'forge', 'eurcv', 'mica'],
-            urlPath: 'observatory/risk-radar.html',
-            relatedIds: []
-        },
-        {
-            id: 'wp-global',
-            category: 'research',
-            title: { en: 'Global Tokenization Research Terminal', fr: 'Terminal de Recherche Tokenisation' },
-            desc: { en: 'DCM Core Research Terminal · Institutional tokenization analyses and regulatory briefs', fr: 'Terminal de Recherche DCM Core · Analyses de tokenisation et notes réglementaires' },
-            keywords: ['report', 'market', 'terminal', 'research'],
-            urlPath: 'research/terminal.html',
-            relatedIds: []
-        },
-        {
-            id: 'wp-stablecoin-eu',
-            category: 'research',
-            title: { en: 'European Stablecoin Structure', fr: 'Structure Stablecoins Europe' },
-            desc: { en: 'Editorial brief on European stablecoin market structure under MiCA', fr: 'Note éditoriale sur la structure du marché des stablecoins européens sous MiCA' },
-            keywords: ['stablecoin', 'mica', 'europe', 'eurc', 'usdc'],
-            urlPath: {
-                en: 'research/european-stablecoin-market-structure-2026.html',
-                fr: 'research/structure-marche-stablecoins-europeens-2026.html'
+            "desc": {
+                "en": "Index of DCM Core research notes and working papers",
+                "fr": "Index des notes de recherche et documents de travail DCM Core"
             },
-            relatedIds: ['risk-mica']
+            "keywords": [
+                "report",
+                "research",
+                "papers",
+                "library"
+            ],
+            "urlPath": "research/terminal.html",
+            "relatedIds": []
         },
         {
-            id: 'risk-buidl',
-            category: 'risk',
-            title: { en: 'BlackRock BUIDL Risk Dimensions', fr: 'Dimensions de Risque BUIDL' },
-            desc: { en: 'Qualitative risk dimensions: SEC 506(c) transfer restrictions, secondary liquidity, and Treasury custody', fr: 'Dimensions qualitatives : restrictions SEC 506(c), liquidité secondaire et garde des bons du Trésor' },
-            keywords: ['risk', 'buidl', 'blackrock'],
-            urlPath: 'observatory/risk-radar.html',
-            relatedIds: []
+            "id": "wp-stablecoin-eu",
+            "category": "research",
+            "title": {
+                "en": "European stablecoin market structure",
+                "fr": "Structure du marché des stablecoins européens"
+            },
+            "desc": {
+                "en": "Research note on euro stablecoins under MiCA",
+                "fr": "Note de recherche sur les stablecoins en euro sous MiCA"
+            },
+            "keywords": [
+                "stablecoin",
+                "mica",
+                "europe",
+                "emt"
+            ],
+            "urlPath": {
+                "en": "research/european-stablecoin-market-structure-2026.html",
+                "fr": "research/structure-marche-stablecoins-europeens-2026.html"
+            },
+            "relatedIds": [
+                "narrative-compliance"
+            ]
         },
         {
-            id: 'narratives-thematic',
-            category: 'narrative',
-            title: { en: 'Market Narratives Matrix', fr: 'Thèses de Marché Institutionnelles' },
-            desc: { en: 'Qualitative thematic overview linking macro drivers to tokenized instruments', fr: 'Vue thématique reliant les vecteurs macro aux instruments tokenisés' },
-            keywords: ['narratives', 'thesis', 'thèses', 'macro'],
-            urlPath: 'intelligence/narratives.html',
-            relatedIds: ['hub-central']
+            "id": "sig-2026-12",
+            "category": "signal",
+            "title": {
+                "en": "Signal: reserve fragmentation under MiCA",
+                "fr": "Signal : fragmentation des réserves sous MiCA"
+            },
+            "desc": {
+                "en": "Editorial note on where MiCA e-money token reserves are held",
+                "fr": "Note éditoriale sur la localisation des réserves des EMT sous MiCA"
+            },
+            "keywords": [
+                "signal",
+                "mica",
+                "reserve",
+                "custody"
+            ],
+            "urlPath": {
+                "en": "intelligence/signals.html",
+                "fr": "intelligence/signaux.html"
+            },
+            "relatedIds": [
+                "entity-circle"
+            ]
         },
         {
-            id: 'hub-central',
-            category: 'hub',
-            title: { en: 'Intelligence Command Hub', fr: 'Centre de Commande Intelligence' },
-            desc: { en: 'Navigation hub for DCM Core editorial intelligence briefs and thematic pages', fr: 'Portail de navigation des notes éditoriales et pages thématiques DCM Core' },
-            keywords: ['hub', 'command', 'dashboard'],
-            urlPath: 'intelligence/hub.html',
-            relatedIds: []
+            "id": "entity-blackrock",
+            "category": "entity",
+            "title": {
+                "en": "BlackRock",
+                "fr": "BlackRock"
+            },
+            "desc": {
+                "en": "Asset manager · BUIDL tokenized money market fund (with Securitize)",
+                "fr": "Gestionnaire d'actifs · fonds monétaire tokenisé BUIDL (avec Securitize)"
+            },
+            "keywords": [
+                "blackrock",
+                "buidl",
+                "securitize",
+                "asset",
+                "mmf"
+            ],
+            "urlPath": "entities/blackrock.html",
+            "relatedIds": [
+                "wp-buidl"
+            ]
+        },
+        {
+            "id": "entity-jpm",
+            "category": "entity",
+            "title": {
+                "en": "JPMorgan Kinexys (ex-Onyx)",
+                "fr": "JPMorgan Kinexys (ex-Onyx)"
+            },
+            "desc": {
+                "en": "Bank · permissioned ledger for wholesale payments and repo",
+                "fr": "Banque · registre permissionné pour paiements de gros et repo"
+            },
+            "keywords": [
+                "jpmorgan",
+                "jpm",
+                "onyx",
+                "kinexys",
+                "coin",
+                "repo"
+            ],
+            "urlPath": "entities/jpm-onyx.html",
+            "relatedIds": []
+        },
+        {
+            "id": "entity-circle",
+            "category": "entity",
+            "title": {
+                "en": "Circle / USDC",
+                "fr": "Circle / USDC"
+            },
+            "desc": {
+                "en": "Stablecoin issuer · USDC, EURC · cross-chain transfer protocol (CCTP)",
+                "fr": "Émetteur de stablecoins · USDC, EURC · protocole CCTP"
+            },
+            "keywords": [
+                "circle",
+                "usdc",
+                "eurc",
+                "stablecoin",
+                "cctp"
+            ],
+            "urlPath": "entities/circle.html",
+            "relatedIds": []
+        },
+        {
+            "id": "entity-forge",
+            "category": "entity",
+            "title": {
+                "en": "SG Forge",
+                "fr": "SG Forge"
+            },
+            "desc": {
+                "en": "Société Générale subsidiary · EUR CoinVertible (EURCV) issuer",
+                "fr": "Filiale de Société Générale · émetteur d'EUR CoinVertible (EURCV)"
+            },
+            "keywords": [
+                "societe generale",
+                "sg",
+                "forge",
+                "eurcv",
+                "mica"
+            ],
+            "urlPath": "observatory/risk-radar.html",
+            "relatedIds": []
+        },
+        {
+            "id": "hub-central",
+            "category": "hub",
+            "title": {
+                "en": "Intelligence Hub",
+                "fr": "Hub Intelligence"
+            },
+            "desc": {
+                "en": "Entry point to signals, narratives and observatory pages",
+                "fr": "Point d'entrée vers les signaux, thèses et pages de l'observatoire"
+            },
+            "keywords": [
+                "hub",
+                "dashboard",
+                "intelligence"
+            ],
+            "urlPath": "intelligence/hub.html",
+            "relatedIds": []
         }
     ];
 

@@ -1,39 +1,43 @@
 {
-  "api_version": "1.0.0",
-  "dataset": "metadata_catalog",
-  "last_updated": "2026-12-15T00:00:00Z",
-  "license": "ODbL-1.0",
-  "source": "DCM Core Telemetry",
-  "schema_version": "v1.0.0",
-  "notice": "Prototype MVDC v1.0 catalog. rt1_latency and target2_settlement are schema templates with null observations where no live telemetry feed is connected; lcr_velocity contains statutory Basel III / EU LCR thresholds and null empirical ratios.",
+  "api_version": "2.0.0",
+  "dataset": "catalog",
+  "last_updated": "2026-12-15",
+  "notice": "Static JSON files published with the site. No live feed, no telemetry and no SLA. Figures carry their own date and source.",
   "data": {
-    "contracts": {
-      "stability_policy": "Within a given schema_version, field names and types are immutable.",
-      "null_value_policy": "Missing values must be explicitly null. Never omitted.",
-      "computational_intent": "The dataset is designed for computation, not interpretation. Any analytical inference must be performed downstream."
-    },
-    "endpoints": {
-      "rt1_latency": {
-        "path": "/api/v1/rt1-latency.json",
-        "description": "MVDC v1.0 schema template for EBA RT1 clearing queue latency observations (null where no live feed is connected)",
-        "format": "application/json"
+    "files": {
+      "registry": {
+        "path": "/api/v1/registry.json",
+        "description": "Sample records of tokenized instruments (prototype)"
       },
-      "target2_settlement": {
-        "path": "/api/v1/target2-settlement.json",
-        "description": "MVDC v1.0 schema template for TARGET2 weekend settlement observations (null where no live feed is connected)",
-        "format": "application/json"
+      "stablecoins": {
+        "path": "/api/v1/stablecoins.json",
+        "description": "Stablecoin supply snapshot with source and date (prototype)"
       },
-      "lcr_velocity": {
+      "mica_status": {
+        "path": "/api/v1/mica-status.json",
+        "description": "MiCA application dates and status notes (prototype)"
+      },
+      "lcr_parameters": {
         "path": "/api/v1/lcr-velocity.json",
-        "description": "Statutory Basel III / EU LCR (Reg. 2015/61) haircut & cap parameters, with null placeholders for empirical velocity",
-        "format": "application/json"
+        "description": "Basel III LCR haircuts and caps (BCBS 238 reference values)"
       },
       "tfin_schema": {
         "path": "/api/v1/tfin-schema.json",
-        "description": "Illustrative JSON Schema specification for DCM Core TFIN identifiers",
-        "format": "application/json"
+        "description": "JSON Schema for the TFIN ID draft proposal"
+      },
+      "signals": {
+        "path": "/api/v1/signals.json",
+        "description": "Editorial signals"
+      },
+      "search_index": {
+        "paths": [
+          "/api/v1/entities.json",
+          "/api/v1/narratives.json",
+          "/api/v1/research.json",
+          "/api/v1/system.json"
+        ],
+        "description": "Navigation entries used by the site search"
       }
-    },
-    "bibtex": "@dataset{dcm_core_telemetry_2026,\n  author = {{DCM Core Institute}},\n  title = {DCM Core Telemetry Schema Specification (MVDC v1.0)},\n  year = {2026},\n  version = {1.0.0},\n  publisher = {DCM Digital Research Infrastructure},\n  url = {https://dcmcore.com/api/v1/metadata.json}\n}"
+    }
   }
 }

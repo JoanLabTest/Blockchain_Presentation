@@ -1,6 +1,6 @@
 /* 
-   CITATION & TELEMETRY ACCESS SYSTEM
-   Phase 28 - Data Exposure Layer (ODbL 1.0 Compliant)
+   CITATION & DATASET ACCESS
+   Links each page to its static reference file in /api/v1 or /data (no live telemetry).
 */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16,13 +16,7 @@ function getDatasetPaths() {
     let downloadName = 'dcm_core_metadata.json';
     let fileType = 'JSON';
 
-    if (href.includes('eba-rt1-latency')) {
-        jsonPath = 'api/v1/rt1-latency.json';
-        downloadName = 'rt1_latency.json';
-    } else if (href.includes('target2-weekend-liquidity')) {
-        jsonPath = 'api/v1/target2-settlement.json';
-        downloadName = 'target2_settlement.json';
-    } else if (href.includes('lcr-collateral-velocity') || href.includes('lcr-velocite-collateral')) {
+    if (href.includes('lcr-collateral-velocity') || href.includes('lcr-velocite-collateral')) {
         jsonPath = 'api/v1/lcr-velocity.json';
         downloadName = 'lcr_velocity.json';
     } else if (href.includes('tfin-id')) {
@@ -247,13 +241,13 @@ function initReflexTrigger() {
                     <i class="fas fa-quote-right"></i> ${isEN ? 'Get Bibliographic Metadata' : 'Obtenir les Métadonnées'}
                 </button>
                 <button onclick="handleDirectDownload()" style="background:#d4af37; color:black; border:none; padding:15px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; gap:8px;">
-                    <i class="fas fa-download"></i> ${isEN ? 'Download Telemetry Dataset' : 'Télécharger le Jeu de Données'}
+                    <i class="fas fa-download"></i> ${isEN ? 'Download Reference Dataset' : 'Télécharger le Jeu de Données'}
                 </button>
             </div>
         </div>
         
         <div style="margin-top:15px; text-align:center;">
-             <span style="font-size:9px; color:#475569; text-transform:uppercase; letter-spacing:1px; font-weight:600;">DCM Core Global Source Validation // BIS & ECB Methodology Compliant</span>
+             <span style="font-size:9px; color:#475569; text-transform:uppercase; letter-spacing:1px; font-weight:600;">${isEN ? 'Static reference files · sources listed in each file' : 'Fichiers de référence statiques · sources indiquées dans chaque fichier'}</span>
         </div>
     </div>
     `;
