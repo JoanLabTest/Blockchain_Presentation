@@ -1,6 +1,6 @@
 /**
  * DCM Core Institute — API Sandbox Engine (Phase 120)
- * Live interactive API playground for the Institutional API portal
+ * Interactive playground for the API prototype (responses are sample data)
  */
 
 // ── Config ────────────────────────────────────────────────────────────────────
@@ -21,8 +21,8 @@ const ENDPOINTS = [
     path: '/v1/registry/assets',
     label: isFr ? 'Registre GTSR — Tous les Actifs' : 'GTSR Registry — All Assets',
     description: isFr 
-      ? 'Renvoie tous les actifs institutionnels vérifiés du Registre Global (GTSR). Filtrez par juridiction, statut ou classe d\'actifs.'
-      : 'Returns all verified institutional assets from the Global Tokenized Securities Registry. Filter by jurisdiction, status, or asset class.',
+      ? 'Renvoie des enregistrements d\'exemple d\'actifs tokenisés. Filtrez par juridiction, statut ou classe d\'actifs.'
+      : 'Returns sample records of tokenized assets. Filter by jurisdiction, status, or asset class.',
     color: '#3b82f6',
     icon: 'fa-list-check',
     params: [
@@ -32,7 +32,7 @@ const ENDPOINTS = [
     ],
     staticFallback: `${STATIC_BASE}/registry.json`,
     edgePath: '/v1/registry/assets',
-    badge: 'LIVE',
+    badge: 'SAMPLE',
   },
   {
     id: 'registry-asset',
@@ -49,7 +49,7 @@ const ENDPOINTS = [
     ],
     staticFallback: null,
     edgePath: '/v1/registry/asset',
-    badge: 'LIVE',
+    badge: 'SAMPLE',
   },
   {
     id: 'market-stablecoins',
@@ -57,14 +57,14 @@ const ENDPOINTS = [
     path: '/v1/market/stablecoins',
     label: isFr ? 'Structure du Marché des Stablecoins' : 'Stablecoin Market Structure',
     description: isFr
-      ? 'Données d\'audit en temps réel sur les stablecoins. Analyse la dominance, la conformité MiCA et l\'adoption institutionnelle.'
-      : 'Real-time stablecoin market audit data. Tracks USDT, USDC, EURC and PYUSD dominance, MiCA compliance rating, and institutional adoption metrics.',
+      ? 'Chiffres d\'exemple sur les stablecoins. Valeurs illustratives, non mises à jour.'
+      : 'Sample stablecoin figures (USDT, USDC, EURC, PYUSD). Values are illustrative and not kept up to date.',
     color: '#a855f7',
     icon: 'fa-bridge',
     params: [],
     staticFallback: `${STATIC_BASE}/stablecoins.json`,
     edgePath: '/v1/market/stablecoins',
-    badge: 'LIVE',
+    badge: 'SAMPLE',
   },
   {
     id: 'compliance-mica',
@@ -79,7 +79,7 @@ const ENDPOINTS = [
     params: [],
     staticFallback: `${STATIC_BASE}/mica-status.json`,
     edgePath: '/v1/compliance/mica-status',
-    badge: 'LIVE',
+    badge: 'SAMPLE',
   },
   {
     id: 'system-status',
@@ -87,14 +87,14 @@ const ENDPOINTS = [
     path: '/v1/system/status',
     label: isFr ? 'Statut du Système API' : 'API System Status',
     description: isFr
-      ? 'Métriques de santé opérationnelle en direct. Renvoie la disponibilité, la latence et les statistiques d\'inscription de la base DCM.'
-      : 'Live platform health metrics. Returns uptime, latency percentiles, and real-time platform statistics from the DCM Core database.',
+      ? 'Statut du prototype. Disponibilité et latence sont des valeurs fictives, pas des mesures.'
+      : 'Prototype status. Uptime and latency values are placeholders, not measurements.',
     color: '#06b6d4',
     icon: 'fa-heart-pulse',
     params: [],
     staticFallback: null,
     edgePath: '/v1/system/status',
-    badge: 'REAL-TIME',
+    badge: 'SAMPLE',
   },
 ];
 
@@ -229,7 +229,7 @@ function renderEndpointCard(endpoint) {
         <div class="sandbox-response" id="response-${endpoint.id}">
           <div class="response-placeholder">
             <i class="fas fa-play-circle"></i>
-            <span>${isFr ? 'Cliquez sur "Exécuter la requête" pour lancer l\'appel' : 'Click "Run Request" to execute this endpoint live'}</span>
+            <span>${isFr ? 'Cliquez sur "Exécuter la requête" pour appeler le prototype (données d\'exemple)' : 'Click "Run Request" to call the prototype (sample data)'}</span>
           </div>
         </div>
       </div>
@@ -395,6 +395,7 @@ function injectSandboxCSS() {
     }
     .ep-badge-live { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
     .ep-badge-realtime { background: rgba(6,182,212,0.15); color: #06b6d4; border: 1px solid rgba(6,182,212,0.3); }
+    .ep-badge-sample { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
     .ep-label { font-size: 13px; color: #94a3b8; }
     .ep-chevron { color: #475569; transition: transform 0.3s; font-size: 12px; }
     .endpoint-body { padding: 0 24px 24px; border-top: 1px solid rgba(255,255,255,0.05); }
