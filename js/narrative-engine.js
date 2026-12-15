@@ -20,48 +20,29 @@ class NarrativeEngine {
         this.container = document.getElementById(this.containerId);
         if (!this.container) return;
 
-        // Fetch data array
-        const combinedDB = (window.GTSR_DATABASE || window.DCM_CORE_DATABASE || []);
-        
-        // Fallback or seed data to ensure the ticker is never empty
-        const fallbackData = [
-            { id: 'TFIN-BUIDL-001', name: 'BlackRock BUIDL', aum: '$500M+', infrastructure: 'Ethereum' },
-            { id: 'ETH_DOM', name: 'Ethereum Dominance', aum: '72.4%', infrastructure: 'Mainnet' },
-            { id: 'TFIN-GS-04', name: 'GS DAP Digital Bond', aum: '$100M', infrastructure: 'Canton' },
-            { id: 'TFIN-SG-09', name: 'SG-Forge EURCV', aum: '$12M', infrastructure: 'Ethereum' }
-        ];
-
-        this.database = (combinedDB.length > 0) ? combinedDB : fallbackData;
-
         this.renderStrip();
     }
 
     generatePhrases() {
-        const phrases = [
-            "TOKENIZED RWA MARKET ≈ $39.2B EXCL. STABLECOINS (NOV 2026, RWA.XYZ)",
-            "MICA COMPLIANCE BECOMES MANDATORY FOR EEA ISSUERS"
+        // Dated, sourced facts only (updated 15 Dec 2026). No generated claims.
+        const fr = (document.documentElement.lang || '').toLowerCase().startsWith('fr');
+        return fr ? [
+            "RWA TOKENISÉS ≈ 39,2 MD$ HORS STABLECOINS (NOV. 2026, RWA.XYZ)",
+            "BONS DU TRÉSOR US TOKENISÉS ≈ 14,1 MD$ (NOV. 2026, RWA.XYZ)",
+            "OFFRE DE STABLECOINS ≈ 281 MD$ (30 NOV. 2026, STABLECOIN BEAT)",
+            "ACTIONS TOKENISÉES ≈ 1,6 MD$ (JUIN 2026, BERNSTEIN)",
+            "MICA PLEINEMENT APPLICABLE DEPUIS LE 30 DÉC. 2024",
+            "SEC : EXEMPTION INNOVATION POUR LES ACTIONS TOKENISÉES (17 SEPT. 2026)",
+            "UE : RÈGLEMENT-LIVRAISON EN T+1 LE 11 OCT. 2027"
+        ] : [
+            "TOKENIZED RWA ≈ $39.2B EXCL. STABLECOINS (NOV 2026, RWA.XYZ)",
+            "TOKENIZED US TREASURIES ≈ $14.1B (NOV 2026, RWA.XYZ)",
+            "STABLECOIN SUPPLY ≈ $281B (30 NOV 2026, STABLECOIN BEAT)",
+            "TOKENIZED STOCKS ≈ $1.6B (JUNE 2026, BERNSTEIN)",
+            "MICA FULLY APPLICABLE SINCE 30 DEC 2024",
+            "SEC INNOVATION EXEMPTION FOR TOKENIZED STOCKS (17 SEP 2026)",
+            "EU MOVES TO T+1 SETTLEMENT ON 11 OCT 2027"
         ];
-
-        this.database.forEach(asset => {
-            if (asset.aum && asset.aum !== 'N/A') {
-                phrases.push(`${asset.name.toUpperCase()} REACHES ${asset.aum} AUM ON ${asset.infrastructure.toUpperCase()}`);
-            }
-            if (asset.dora === 'Compliant') {
-                phrases.push(`${asset.name.toUpperCase()} ACHIEVES FULL DORA COMPLIANCE`);
-            }
-        });
-
-        // Add some macro variations
-        phrases.push("INSTITUTIONAL SETTLEMENT CONVERGING ON T+0");
-        phrases.push("TFIN STANDARD ADOPTION ACCELERATES ACROSS TIER-1 BANKS");
-        
-        // Shuffle the array
-        for (let i = phrases.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [phrases[i], phrases[j]] = [phrases[j], phrases[i]];
-        }
-        
-        return phrases;
     }
 
     renderStrip() {
