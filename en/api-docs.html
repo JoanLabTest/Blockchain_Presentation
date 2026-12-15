@@ -708,7 +708,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div data-aos="fade-up" id="registry-api">
             <div class="api-section-label" style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); color:#c9a84c;"><i class="fas fa-chart-bar"></i> Registry & Identification</div>
             <h2 class="api-section-title">GTSR Assets API</h2>
-            <p class="api-section-desc">Access the Global Tokenized Securities Registry. Explore validated institutional tokenized instruments.<br><span style="font-size:12px; color:#c9a84c;"><i class="fas fa-exclamation-triangle"></i> Note: prototype responses are hand-written samples, not live or verified data.</span></p>
+            <p class="api-section-desc">A sample registry of tokenized instruments, each with its source and date.<br><span style="font-size:12px; color:#c9a84c;"><i class="fas fa-exclamation-triangle"></i> Note: prototype responses are hand-written samples, not live or verified data.</span></p>
         </div>
 
         <!-- /v1/registry/assets -->
@@ -716,7 +716,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="endpoint-header">
                 <span class="method-badge method-get">GET</span>
                 <span class="endpoint-path">/v1/registry/assets</span>
-                <span class="endpoint-desc">List financial assets from the registry</span>
+                <span class="endpoint-desc">List the sample records</span>
             </div>
             <div class="endpoint-body">
                 <div class="code-tabs">
@@ -751,7 +751,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div data-aos="fade-up" id="registry-asset-api" style="margin-top:60px;">
             <div class="api-section-label" style="background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); color:#c9a84c;"><i class="fas fa-search-plus"></i> Asset Profile</div>
             <h2 class="api-section-title">GTSR Asset Details</h2>
-            <p class="api-section-desc">Retrieve detailed metadata and metrics of a specific tokenized financial asset.</p>
+            <p class="api-section-desc">Retrieve one sample record by its identifier.</p>
         </div>
 
         <!-- /v1/registry/asset -->
@@ -759,12 +759,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="endpoint-header">
                 <span class="method-badge method-get">GET</span>
                 <span class="endpoint-path">/v1/registry/asset</span>
-                <span class="endpoint-desc">Get asset details via its TFIN</span>
+                <span class="endpoint-desc">Get one sample record by id</span>
             </div>
             <div class="endpoint-body">
                 <h4>Query Parameters</h4>
                 <div style="font-size:12px; color:#94a3b8; margin-bottom:15px;">
-                    <code>tfin</code> (string, required) — The unique Tokenized Financial Instrument Number. Example: <code>TFIN-DEBT-ETH-2026-0001</code>
+                    <code>id</code> (string, required) — Identifier of a sample record. Example: <code>SAMPLE-FUND-001</code>
                 </div>
 
                 <div class="code-tabs">
@@ -774,25 +774,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
 
                 <div class="snippet-block" data-lang="curl">
-                    <div class="code-block">curl -X GET "https://api.example.com/v1/registry/asset?tfin=TFIN-DEBT-ETH-2026-0001" \<br>
+                    <div class="code-block">curl -X GET "https://api.example.com/v1/registry/asset?id=SAMPLE-FUND-001" \<br>
                     &nbsp;&nbsp;-H "Authorization: Bearer YOUR_API_KEY"</div>
                 </div>
                 <div class="snippet-block" data-lang="nodejs" style="display:none;">
                     <div class="code-block">const axios = require('axios');<br>
-                    const res = await axios.get('https://api.example.com/v1/registry/asset?tfin=TFIN-DEBT-ETH-2026-0001', {<br>
+                    const res = await axios.get('https://api.example.com/v1/registry/asset?id=SAMPLE-FUND-001', {<br>
                     &nbsp;&nbsp;headers: { 'Authorization': 'Bearer YOUR_API_KEY' }<br>
                     });</div>
                 </div>
                 <div class="snippet-block" data-lang="python" style="display:none;">
                     <div class="code-block">import requests<br>
                     response = requests.get('https://api.example.com/v1/registry/asset', <br>
-                    &nbsp;&nbsp;params={'tfin': 'TFIN-DEBT-ETH-2026-0001'},<br>
+                    &nbsp;&nbsp;params={'id': 'SAMPLE-FUND-001'},<br>
                     &nbsp;&nbsp;headers={'Authorization': 'Bearer YOUR_API_KEY'})<br>
                     print(response.json())</div>
                 </div>
 
-                <button class="btn-try-it" data-endpoint="/v1/registry/asset?tfin=TFIN-DEBT-ETH-2026-0001"><i class="fas fa-play"></i> Try It Out</button>
-                <div class="console-res" id="res--v1-registry-asset-tfin-TFIN-DEBT-ETH-2026-0001"></div>
+                <button class="btn-try-it" data-endpoint="/v1/registry/asset?id=SAMPLE-FUND-001"><i class="fas fa-play"></i> Try It Out</button>
+                <div class="console-res" id="res--v1-registry-asset-id-SAMPLE-FUND-001"></div>
             </div>
         </div>
 
@@ -800,7 +800,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div data-aos="fade-up" id="stablecoin-api" style="margin-top:60px;">
             <div class="api-section-label" style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2); color:#3b82f6;"><i class="fas fa-coins"></i> Stablecoins</div>
             <h2 class="api-section-title">Stablecoin Intelligence</h2>
-            <p class="api-section-desc">Access stablecoin market structure statistics, institutional RWA dominance, and regulatory compliance ratings.</p>
+            <p class="api-section-desc">Total stablecoin supply (dated and sourced) and the MiCA status of USDT, USDC and EURC.</p>
         </div>
 
         <!-- /v1/market/stablecoins -->
@@ -808,7 +808,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="endpoint-header">
                 <span class="method-badge method-get">GET</span>
                 <span class="endpoint-path">/v1/market/stablecoins</span>
-                <span class="endpoint-desc">Market structure and compliance ratings</span>
+                <span class="endpoint-desc">Supply and MiCA status</span>
             </div>
             <div class="endpoint-body">
                 <div class="code-tabs">
@@ -841,7 +841,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div data-aos="fade-up" id="compliance-api" style="margin-top:60px;">
             <div class="api-section-label" style="background:rgba(168,85,247,0.1); border:1px solid rgba(168,85,247,0.2); color:#a855f7;"><i class="fas fa-balance-scale"></i> Regulation</div>
             <h2 class="api-section-title">Compliance Mapping</h2>
-            <p class="api-section-desc">EU compliance indicators for the MiCA regulation and country maturity scores.</p>
+            <p class="api-section-desc">MiCA application dates, supervisors and the related DLT Pilot Regime.</p>
         </div>
 
         <!-- /v1/compliance/mica-status -->
@@ -849,7 +849,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="endpoint-header">
                 <span class="method-badge method-get">GET</span>
                 <span class="endpoint-path">/v1/compliance/mica-status</span>
-                <span class="endpoint-desc">European MiCA status indicators</span>
+                <span class="endpoint-desc">MiCA dates and authorities</span>
             </div>
             <div class="endpoint-body">
                 <div class="code-tabs">
@@ -882,7 +882,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div data-aos="fade-up" id="system-api" style="margin-top:60px;">
             <div class="api-section-label" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); color:#10b981;"><i class="fas fa-server"></i> Infrastructure</div>
             <h2 class="api-section-title">System Status</h2>
-            <p class="api-section-desc">Real-time metrics on the operational health of our infrastructure and GTSR data.</p>
+            <p class="api-section-desc">Prototype status: endpoints and number of sample records. No uptime or latency figures.</p>
         </div>
 
         <!-- /v1/system/status -->
@@ -890,7 +890,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="endpoint-header">
                 <span class="method-badge method-get">GET</span>
                 <span class="endpoint-path">/v1/system/status</span>
-                <span class="endpoint-desc">Operational status, latency, and asset volume</span>
+                <span class="endpoint-desc">Prototype status</span>
             </div>
             <div class="endpoint-body">
                 <div class="code-tabs">

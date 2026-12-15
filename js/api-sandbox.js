@@ -21,14 +21,13 @@ const ENDPOINTS = [
     path: '/v1/registry/assets',
     label: isFr ? 'Registre GTSR — Tous les Actifs' : 'GTSR Registry — All Assets',
     description: isFr 
-      ? 'Renvoie des enregistrements d\'exemple d\'actifs tokenisés. Filtrez par juridiction, statut ou classe d\'actifs.'
-      : 'Returns sample records of tokenized assets. Filter by jurisdiction, status, or asset class.',
+      ? 'Renvoie des enregistrements d\'exemple d\'actifs tokenisés. Filtrez par juridiction ou classe d\'actifs.'
+      : 'Returns sample records of tokenized assets. Filter by jurisdiction or asset class.',
     color: '#3b82f6',
     icon: 'fa-list-check',
     params: [
-      { name: 'jurisdiction', type: 'string', example: 'France', description: isFr ? 'Filtrer par juridiction (ex: France, EU, United States)' : 'Filter by jurisdiction (e.g. France, EU, United States)' },
-      { name: 'status', type: 'enum', example: 'VALIDATED', description: 'VALIDATED | PENDING', options: ['', 'VALIDATED', 'PENDING'] },
-      { name: 'asset_class', type: 'string', example: 'Bond', description: isFr ? 'Filtrer par classe d\'actif (ex: Bond, Fund, Stablecoin)' : 'Filter by asset class (e.g. Bond, Fund, Stablecoin)' },
+      { name: 'jurisdiction', type: 'string', example: 'United States', description: isFr ? 'Filtrer par juridiction (ex : United States, France)' : 'Filter by jurisdiction (e.g. United States, France)' },
+      { name: 'asset_class', type: 'string', example: 'fund', description: isFr ? 'Filtrer par classe d\'actif (ex : fund, bond, e-money)' : 'Filter by asset class (e.g. fund, bond, e-money)' },
     ],
     staticFallback: `${STATIC_BASE}/registry.json`,
     edgePath: '/v1/registry/assets',
@@ -40,12 +39,12 @@ const ENDPOINTS = [
     path: '/v1/registry/asset',
     label: isFr ? 'Actif GTSR — Recherche Unique' : 'GTSR Asset — Single Lookup',
     description: isFr
-      ? 'Récupère un actif spécifique par son TFIN ID ou GTSR ID. Renvoie le profil complet avec l\'alignement réglementaire MiCA.'
-      : 'Fetch a specific asset by its TFIN ID or GTSR ID. Returns full institutional profile including risk vectors and MiCA compliance status.',
+      ? 'Récupère un enregistrement d\'exemple par son identifiant (ex : SAMPLE-FUND-001).'
+      : 'Fetch one sample record by its identifier (e.g. SAMPLE-FUND-001).',
     color: '#10b981',
     icon: 'fa-fingerprint',
     params: [
-      { name: 'tfin', type: 'string', example: 'TFIN-FUND-ETH-2024-0042', description: isFr ? 'Tokenized Financial Instrument Number (TFIN ID)' : 'Tokenized Financial Instrument Number (TFIN ID)' },
+      { name: 'id', type: 'string', example: 'SAMPLE-FUND-001', description: isFr ? 'Identifiant d\'un enregistrement d\'exemple' : 'Identifier of a sample record' },
     ],
     staticFallback: null,
     edgePath: '/v1/registry/asset',
@@ -57,8 +56,8 @@ const ENDPOINTS = [
     path: '/v1/market/stablecoins',
     label: isFr ? 'Structure du Marché des Stablecoins' : 'Stablecoin Market Structure',
     description: isFr
-      ? 'Chiffres d\'exemple sur les stablecoins. Valeurs illustratives, non mises à jour.'
-      : 'Sample stablecoin figures (USDT, USDC, EURC, PYUSD). Values are illustrative and not kept up to date.',
+      ? 'Offre totale de stablecoins (datée et sourcée) et statut MiCA d\'USDT, USDC et EURC.'
+      : 'Total stablecoin supply (dated and sourced) and the MiCA status of USDT, USDC and EURC.',
     color: '#a855f7',
     icon: 'fa-bridge',
     params: [],
@@ -72,8 +71,8 @@ const ENDPOINTS = [
     path: '/v1/compliance/mica-status',
     label: isFr ? 'Intelligence Réglementaire MiCA' : 'MiCA Compliance Intelligence',
     description: isFr
-      ? 'Indicateurs de conformité MiCA par catégorie avec scores de préparation par juridiction nationale au sein de l\'UE.'
-      : 'MiCA compliance indicators per framework category (EMT, ART, CASP, DLT Sandbox) with jurisdictional readiness scores for all EU member states.',
+      ? 'Dates d\'application de MiCA, autorités de supervision et régime pilote DLT associé.'
+      : 'MiCA application dates, supervisors and the related DLT Pilot Regime.',
     color: '#f59e0b',
     icon: 'fa-shield-halved',
     params: [],
@@ -87,8 +86,8 @@ const ENDPOINTS = [
     path: '/v1/system/status',
     label: isFr ? 'Statut du Système API' : 'API System Status',
     description: isFr
-      ? 'Statut du prototype. Disponibilité et latence sont des valeurs fictives, pas des mesures.'
-      : 'Prototype status. Uptime and latency values are placeholders, not measurements.',
+      ? 'Statut du prototype : endpoints et nombre d\'enregistrements d\'exemple. Aucun chiffre de disponibilité ou de latence.'
+      : 'Prototype status: endpoints and number of sample records. No uptime or latency figures.',
     color: '#06b6d4',
     icon: 'fa-heart-pulse',
     params: [],

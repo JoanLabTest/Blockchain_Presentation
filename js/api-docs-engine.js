@@ -4,143 +4,216 @@
  */
 
 const ApiDocsEngine = {
+    // Sample responses generated from supabase/functions/gtsr-api/index.ts
     MOCKS: {
-        '/v1/registry/assets': {
-            api_version: "1.0.0",
-            endpoint: "GET /v1/registry/assets",
-            source: "DCM Core Institute — GTSR Registry",
-            generated_at: new Date().toISOString(),
-            summary: {
-                total_assets: 6,
-                total_aum_usd: 4689300000,
-                total_aum_display: "$4.69B",
-                validated_count: 5
+        "/v1/registry/assets": {
+            "api_version": "1.1.0-prototype",
+            "endpoint": "GET /v1/registry/assets",
+            "notice": "Prototype. Sample data compiled by hand from the sources cited; not live, audited or complete. Do not use for investment, risk or compliance decisions. Null means no published figure.",
+            "data_as_of": "2026-11-30",
+            "generated_at": "2026-12-15T00:00:00Z",
+            "filters_applied": {
+                "jurisdiction": null,
+                "asset_class": null
             },
-            data: [
+            "summary": {
+                "sample_records": 4
+            },
+            "data": [
                 {
-                    tfin_id: "TFIN-DEBT-ETH-2026-0001",
-                    name: "SocGen EURCV (EUR CoinVertible)",
-                    issuer: "Société Générale FORGE",
-                    asset_class: "Stablecoin / E-Money Token",
-                    infrastructure: "Ethereum Mainnet",
-                    aum_usd: 384200000,
-                    jurisdiction: "France",
-                    regulatory_framework: "EU",
-                    mica_status: "MiCA-Aligned (EMT)",
-                    custody_grade: "AA",
-                    validation_status: "VALIDATED"
+                    "sample_id": "SAMPLE-FUND-001",
+                    "name": "BlackRock USD Institutional Digital Liquidity Fund (BUIDL)",
+                    "issuer": "BlackRock (tokenized with Securitize)",
+                    "asset_class": "Tokenized money market fund",
+                    "jurisdiction": "United States",
+                    "aum_usd": 2950000000,
+                    "as_of": "2026-11",
+                    "isin": null,
+                    "source": {
+                        "name": "RWA.xyz market data (Nov 2026), via DCM Core market update",
+                        "url": "https://dcmcore.com/en/observatory/rwa-market-update-november-2026.html"
+                    }
                 },
                 {
-                    tfin_id: "TFIN-FUND-ETH-2024-0042",
-                    name: "BlackRock BUIDL (USD Institutional Digital Liquidity)",
-                    issuer: "BlackRock / Securitize",
-                    asset_class: "Tokenized Money Market Fund",
-                    infrastructure: "Ethereum Mainnet",
-                    aum_usd: 2580000000,
-                    jurisdiction: "United States",
-                    regulatory_framework: "SEC",
-                    validation_status: "VALIDATED"
+                    "sample_id": "SAMPLE-FUND-002",
+                    "name": "Franklin OnChain U.S. Government Money Fund (FOBXX / BENJI)",
+                    "issuer": "Franklin Templeton",
+                    "asset_class": "Tokenized money market fund",
+                    "jurisdiction": "United States",
+                    "aum_usd": 2550000000,
+                    "as_of": "2026-11",
+                    "isin": null,
+                    "source": {
+                        "name": "RWA.xyz market data (Nov 2026), via DCM Core market update",
+                        "url": "https://dcmcore.com/en/observatory/rwa-market-update-november-2026.html"
+                    }
+                },
+                {
+                    "sample_id": "SAMPLE-BOND-001",
+                    "name": "EIB euro digital bond (Project Venus)",
+                    "issuer": "European Investment Bank",
+                    "asset_class": "Digital bond",
+                    "jurisdiction": "Luxembourg (EU)",
+                    "issue_size_eur": 100000000,
+                    "infrastructure": "Goldman Sachs tokenization platform (GS DAP), private blockchain",
+                    "as_of": "2022-11",
+                    "isin": null,
+                    "source": {
+                        "name": "European Investment Bank press release (Nov 2022)",
+                        "url": "https://www.eib.org/en/press/all/2022-448-eib-innovates-further-with-project-venus-the-first-euro-denominated-digital-bond-on-a-private-blockchain"
+                    }
+                },
+                {
+                    "sample_id": "SAMPLE-EMT-001",
+                    "name": "EUR CoinVertible (EURCV)",
+                    "issuer": "Societe Generale-FORGE",
+                    "asset_class": "E-money token (MiCA)",
+                    "jurisdiction": "France (EU)",
+                    "aum_usd": null,
+                    "as_of": null,
+                    "isin": null,
+                    "source": {
+                        "name": "Regulation (EU) 2023/1114 (MiCA)",
+                        "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj"
+                    }
                 }
             ]
         },
-        '/v1/registry/asset?tfin=TFIN-DEBT-ETH-2026-0001': {
-            api_version: "1.0.0",
-            endpoint: "GET /v1/registry/asset",
-            source: "DCM Core Institute — GTSR Registry",
-            generated_at: new Date().toISOString(),
-            data: {
-                tfin_id: "TFIN-DEBT-ETH-2026-0001",
-                gtsr_id: "GTSR-CASH-2024-01",
-                name: "SocGen EURCV (EUR CoinVertible)",
-                issuer: "Société Générale FORGE",
-                asset_class: "Stablecoin / E-Money Token",
-                infrastructure: "Ethereum Mainnet",
-                aum_usd: 384200000,
-                jurisdiction: "France",
-                regulatory_framework: "EU",
-                mica_status: "MiCA-Aligned (EMT)",
-                gtds_compliance: "GTDS v1.0",
-                isin: "FR001400A123",
-                tfic_code: "D-B-G-01",
-                settlement: "Atomic DvP",
-                custody_grade: "AA",
-                validation_status: "VALIDATED",
-                last_verified: "2026-05-01"
+        "/v1/registry/asset?id=SAMPLE-FUND-001": {
+            "api_version": "1.1.0-prototype",
+            "endpoint": "GET /v1/registry/asset",
+            "notice": "Prototype. Sample data compiled by hand from the sources cited; not live, audited or complete. Do not use for investment, risk or compliance decisions. Null means no published figure.",
+            "data_as_of": "2026-11-30",
+            "generated_at": "2026-12-15T00:00:00Z",
+            "data": {
+                "sample_id": "SAMPLE-FUND-001",
+                "name": "BlackRock USD Institutional Digital Liquidity Fund (BUIDL)",
+                "issuer": "BlackRock (tokenized with Securitize)",
+                "asset_class": "Tokenized money market fund",
+                "jurisdiction": "United States",
+                "aum_usd": 2950000000,
+                "as_of": "2026-11",
+                "isin": null,
+                "source": {
+                    "name": "RWA.xyz market data (Nov 2026), via DCM Core market update",
+                    "url": "https://dcmcore.com/en/observatory/rwa-market-update-november-2026.html"
+                }
             }
         },
-        '/v1/market/stablecoins': {
-            api_version: "1.0.0",
-            endpoint: "GET /v1/market/stablecoins",
-            source: "DCM Core Institute — Stablecoin Market Structure Audit",
-            generated_at: new Date().toISOString(),
-            data: {
-                market_summary: {
-                    total_market_cap_usd: 281500000000,
-                    total_market_cap_display: "$281.5B",
-                    institutional_rwa_dominance: 0.724,
-                    active_venues_tracked: 24,
-                    mica_compliant_share: 0.193
+        "/v1/market/stablecoins": {
+            "api_version": "1.1.0-prototype",
+            "endpoint": "GET /v1/market/stablecoins",
+            "notice": "Prototype. Sample data compiled by hand from the sources cited; not live, audited or complete. Do not use for investment, risk or compliance decisions. Null means no published figure.",
+            "data_as_of": "2026-11-30",
+            "generated_at": "2026-12-15T00:00:00Z",
+            "data": {
+                "total_supply_usd": 281000000000,
+                "total_supply_display": "≈ $281B",
+                "as_of": "2026-11-30",
+                "source": {
+                    "name": "Stablecoin Beat (30 Nov 2026)",
+                    "url": null
                 },
-                stablecoins: [
+                "coins": [
                     {
-                        symbol: "USDT",
-                        market_cap_usd: 116700000000,
-                        dominance_share: 0.711,
-                        mica_status: "Restricted (EU)",
-                        compliance_rating: "Non-Compliant (EU MiCA)"
+                        "symbol": "USDT",
+                        "issuer": "Tether",
+                        "mica_status": "Not authorised as an e-money token under MiCA",
+                        "market_cap_usd": null
                     },
                     {
-                        symbol: "USDC",
-                        market_cap_usd: 31800000000,
-                        dominance_share: 0.194,
-                        mica_status: "MiCA-Aligned (EMT)",
-                        compliance_rating: "AAA (MiCA)"
+                        "symbol": "USDC",
+                        "issuer": "Circle",
+                        "mica_status": "E-money token issued under MiCA by Circle's EU entity (France)",
+                        "market_cap_usd": null
+                    },
+                    {
+                        "symbol": "EURC",
+                        "issuer": "Circle",
+                        "mica_status": "E-money token issued under MiCA by Circle's EU entity (France)",
+                        "market_cap_usd": null
                     }
                 ]
             }
         },
-        '/v1/compliance/mica-status': {
-            api_version: "1.0.0",
-            endpoint: "GET /v1/compliance/mica-status",
-            source: "DCM Core Institute — MiCA Compliance Intelligence Unit",
-            generated_at: new Date().toISOString(),
-            data: {
-                regulation: "Regulation (EU) 2023/1114 on Markets in Crypto-Assets",
-                compliance_indicators: [
+        "/v1/compliance/mica-status": {
+            "api_version": "1.1.0-prototype",
+            "endpoint": "GET /v1/compliance/mica-status",
+            "notice": "Prototype. Sample data compiled by hand from the sources cited; not live, audited or complete. Do not use for investment, risk or compliance decisions. Null means no published figure.",
+            "data_as_of": "2026-11-30",
+            "generated_at": "2026-12-15T00:00:00Z",
+            "data": {
+                "regulation": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)",
+                "application": [
                     {
-                        category: "E-Money Token (EMT)",
-                        eu_licensed_issuers: 7,
-                        institutional_readiness: 0.89
+                        "scope": "Asset-referenced tokens and e-money tokens (Titles III and IV)",
+                        "applies_from": "2024-06-30"
                     },
                     {
-                        category: "Asset-Referenced Token (ART)",
-                        eu_licensed_issuers: 3,
-                        institutional_readiness: 0.68
+                        "scope": "All other provisions, including crypto-asset service providers",
+                        "applies_from": "2024-12-30"
                     }
                 ],
-                jurisdictional_readiness: [
-                    { jurisdiction: "France", authority: "AMF", readiness_score: 0.94, status: "ADVANCED" },
-                    { jurisdiction: "Luxembourg", authority: "CSSF", readiness_score: 0.93, status: "ADVANCED" }
-                ]
+                "supervision": "National competent authorities, with ESMA and the EBA",
+                "related": [
+                    {
+                        "regulation": "Regulation (EU) 2022/858 (DLT Pilot Regime)",
+                        "applies_from": "2023-03-23",
+                        "source": {
+                            "name": "Regulation (EU) 2022/858 (DLT Pilot Regime)",
+                            "url": "https://eur-lex.europa.eu/eli/reg/2022/858/oj"
+                        }
+                    }
+                ],
+                "national_competent_authorities_examples": [
+                    {
+                        "jurisdiction": "France",
+                        "authority": "AMF"
+                    },
+                    {
+                        "jurisdiction": "Germany",
+                        "authority": "BaFin"
+                    },
+                    {
+                        "jurisdiction": "Luxembourg",
+                        "authority": "CSSF"
+                    },
+                    {
+                        "jurisdiction": "Netherlands",
+                        "authority": "AFM"
+                    },
+                    {
+                        "jurisdiction": "Italy",
+                        "authority": "CONSOB"
+                    },
+                    {
+                        "jurisdiction": "Spain",
+                        "authority": "CNMV"
+                    }
+                ],
+                "source": {
+                    "name": "Regulation (EU) 2023/1114 (MiCA)",
+                    "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj"
+                }
             }
         },
-        '/v1/system/status': {
-            api_version: "1.0.0",
-            endpoint: "GET /v1/system/status",
-            source: "DCM Core Institute — API Infrastructure",
-            generated_at: new Date().toISOString(),
-            data: {
-                status: "OPERATIONAL",
-                uptime_percent: 99.97,
-                latency_p50_ms: 42,
-                endpoints_live: 5,
-                gtsr_assets_tracked: 6,
-                gtsr_total_aum_display: "$4.69B+",
-                jurisdictions_covered: 42,
-                rate_limits: {
-                    institutional: "5,000 req/min",
-                    enterprise: "Unlimited (SLA)"
-                }
+        "/v1/system/status": {
+            "api_version": "1.1.0-prototype",
+            "endpoint": "GET /v1/system/status",
+            "notice": "Prototype. Sample data compiled by hand from the sources cited; not live, audited or complete. Do not use for investment, risk or compliance decisions. Null means no published figure.",
+            "data_as_of": "2026-11-30",
+            "generated_at": "2026-12-15T00:00:00Z",
+            "data": {
+                "status": "PROTOTYPE",
+                "service_level": "None. No uptime or latency commitment, no API keys, no paid plan.",
+                "endpoints": [
+                    "GET /v1/registry/assets",
+                    "GET /v1/registry/asset?id={SAMPLE_ID}",
+                    "GET /v1/market/stablecoins",
+                    "GET /v1/compliance/mica-status",
+                    "GET /v1/system/status"
+                ],
+                "sample_records": 4
             }
         }
     },
