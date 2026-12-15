@@ -568,6 +568,12 @@ def process_file(filepath):
     
     # Custom asymmetric path mapping to handle language switcher correctly
     asymmetric_mappings = {
+        'en/media/index.html': 'fr/media/index.html',
+        'fr/media/index.html': 'en/media/index.html',
+        'en/institute/governance.html': 'fr/institute/governance.html',
+        'fr/institute/governance.html': 'en/institute/governance.html',
+        'en/people/index.html': 'fr/people/index.html',
+        'fr/people/index.html': 'en/people/index.html',
         'en/guides/rwa-tokenization.html': 'fr/guides/guide-tokenisation-rwa.html',
         'fr/guides/guide-tokenisation-rwa.html': 'en/guides/rwa-tokenization.html',
         'en/insights/mica/dora-compliance-yield-providers.html': 'fr/insights/mica/conformite-dora-fournisseurs-rendement.html',
