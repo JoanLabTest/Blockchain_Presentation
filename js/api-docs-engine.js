@@ -184,7 +184,7 @@ const ApiDocsEngine = {
                 await new Promise(r => setTimeout(r, 800));
 
                 const mock = this.MOCKS[endpoint] 
-                    ? { _note: "Sandbox response — connect your API key for live data", ...this.MOCKS[endpoint] }
+                    ? { _note: "Prototype sample response — not live or verified data", ...this.MOCKS[endpoint] }
                     : { status: 404, error: "Endpoint not found in sandbox" };
 
                 // Render JSON with highlighting
