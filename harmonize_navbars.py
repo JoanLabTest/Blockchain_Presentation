@@ -2,7 +2,7 @@ import os
 import re
 
 FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
-        <a class="nav-brand" href="/fr/index.html">
+        <a class="nav-brand" href="/fr/">
             <div class="logo-orb"></div>
             <div class="logo-text">DCM <span>Core Institute</span></div>
         </a>
@@ -10,15 +10,15 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
         <div class="nav-pillars">
             <!-- Dimension 1: Research Programs -->
             <div class="pillar-item">
-                <a href="/fr/research-programs/index.html" class="pillar-link">Programmes de Recherche</a>
+                <a href="/fr/research-programs/" class="pillar-link">Programmes de Recherche</a>
                 <div class="mega-dropdown" style="width: 560px;">
                     <div class="dropdown-header">Frameworks & Protocoles</div>
-                    <a href="/fr/research/programmable-capital-markets/index.html" class="dropdown-link">
+                    <a href="/fr/research/programmable-capital-markets/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-microchip" style="color:#3b82f6;"></i></div>
                         <div class="link-text"><span class="link-title">Programmable Capital Markets (PCM)</span><span
                                 class="link-desc">Framework conceptuel & Architecture technique</span></div>
                     </a>
-                    <a href="/fr/research/digital-debt-capital-markets/index.html" class="dropdown-link">
+                    <a href="/fr/research/digital-debt-capital-markets/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-file-contract" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Digital Debt Capital Markets (DDCM)</span><span
                                 class="link-desc">Standardisation des émissions obligataires</span></div>
@@ -88,7 +88,7 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
 
             <!-- Dimension 3: Standards -->
             <div class="pillar-item">
-                <a href="/fr/standards/index.html" class="pillar-link">Standards</a>
+                <a href="/fr/standards/" class="pillar-link">Standards</a>
                 <div class="mega-dropdown">
                     <div class="dropdown-header">Standards Techniques Globaux</div>
                     <a href="/fr/research/programmable-capital-markets/tfic-classification.html" class="dropdown-link">
@@ -102,7 +102,7 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
                                 class="link-desc">Spécification du Tokenized Financial Instrument Number</span></div>
                     </a>
                     <div class="dropdown-header">Outils Institutionnels</div>
-                    <a href="/fr/standards/blueprints/index.html" class="dropdown-link">
+                    <a href="/fr/standards/blueprints/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-layer-group" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Galerie de Blueprints</span><span
                                 class="link-desc">Implémentations de référence validées</span></div>
@@ -120,7 +120,7 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
                         <div class="link-text"><span class="link-title">Markets Observatory</span><span
                                 class="link-desc">Monitor de capitalisation & tendances</span></div>
                     </a>
-                    <a href="/fr/indices/index.html" class="dropdown-link">
+                    <a href="/fr/indices/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-compass" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Indices & Benchmarks</span><span
                                 class="link-desc">GDARI & Risk Intelligence</span></div>
@@ -145,25 +145,25 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
 
             <!-- Dimension 5: Knowledge -->
             <div class="pillar-item">
-                <a href="/fr/knowledge/index.html" class="pillar-link">Savoir</a>
+                <a href="/fr/knowledge/" class="pillar-link">Savoir</a>
                 <div class="mega-dropdown">
                     <div class="dropdown-header">Encyclopédie Institutionnelle</div>
-                    <a href="/fr/knowledge/index.html" class="dropdown-link">
+                    <a href="/fr/knowledge/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-book-open" style="color:#f59e0b;"></i></div>
                         <div class="link-text"><span class="link-title">Knowledge Base</span><span
                                 class="link-desc">Glossaire avancé & Concepts clés</span></div>
                     </a>
-                    <a href="/fr/methodology/index.html" class="dropdown-link">
+                    <a href="/fr/methodology/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-microscope" style="color:#94a3b8;"></i></div>
                         <div class="link-text"><span class="link-title">Méthodologie</span><span
                                 class="link-desc">Standards de recherche DCM</span></div>
                     </a>
-                    <a href="/fr/academy/index.html" class="dropdown-link">
+                    <a href="/fr/academy/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-graduation-cap" style="color:#3b82f6;"></i></div>
                         <div class="link-text"><span class="link-title">Academy</span><span
                                 class="link-desc">Formation institutionnelle</span></div>
                     </a>
-                    <a href="/fr/policy-briefs/index.html" class="dropdown-link">
+                    <a href="/fr/policy-briefs/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-file-alt" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Policy Briefs</span><span
                                 class="link-desc">Briefings réglementaires & notes stratégiques</span></div>
@@ -191,12 +191,12 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
                         <div class="link-text"><span class="link-title">Carte de l'Architecture</span><span
                                 class="link-desc">Index conceptuel des couches de la plateforme</span></div>
                     </a>
-                    <a href="/fr/global-forum/index.html" class="dropdown-link">
+                    <a href="/fr/global-forum/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-users" style="color:#94a3b8;"></i></div>
                         <div class="link-text"><span class="link-title">Espace Dialogue</span><span
                                 class="link-desc">Forum Mondial, Roundtables & Événements</span></div>
                     </a>
-                    <a href="/fr/fellowships/index.html" class="dropdown-link">
+                    <a href="/fr/fellowships/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-graduation-cap" style="color:#94a3b8;"></i></div>
                         <div class="link-text"><span class="link-title">Communauté</span><span
                                 class="link-desc">Fellowships & Alliances stratégiques</span></div>
@@ -215,7 +215,7 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
     </nav>"""
 
 EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
-        <a class="nav-brand" href="/en/index.html">
+        <a class="nav-brand" href="/en/">
             <div class="logo-orb"></div>
             <div class="logo-text">DCM <span>Core Institute</span></div>
         </a>
@@ -223,15 +223,15 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
         <div class="nav-pillars">
             <!-- Dimension 1: Research Programs -->
             <div class="pillar-item">
-                <a href="/en/research-programs/index.html" class="pillar-link">Research Programs</a>
+                <a href="/en/research-programs/" class="pillar-link">Research Programs</a>
                 <div class="mega-dropdown" style="width: 560px;">
                     <div class="dropdown-header">Frameworks & Protocols</div>
-                    <a href="/en/research/programmable-capital-markets/index.html" class="dropdown-link">
+                    <a href="/en/research/programmable-capital-markets/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-microchip" style="color:#3b82f6;"></i></div>
                         <div class="link-text"><span class="link-title">Programmable Capital Markets (PCM)</span><span
                                 class="link-desc">Conceptual framework & technical architecture</span></div>
                     </a>
-                    <a href="/en/research/digital-debt-capital-markets/index.html" class="dropdown-link">
+                    <a href="/en/research/digital-debt-capital-markets/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-file-contract" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Digital Debt Capital Markets (DDCM)</span><span
                                 class="link-desc">Standardization of digital bond issuance</span></div>
@@ -301,7 +301,7 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
 
             <!-- Dimension 3: Standards -->
             <div class="pillar-item">
-                <a href="/en/standards/index.html" class="pillar-link">Standards</a>
+                <a href="/en/standards/" class="pillar-link">Standards</a>
                 <div class="mega-dropdown">
                     <div class="dropdown-header">Global Technical Standards</div>
                     <a href="/en/research/programmable-capital-markets/tfic-classification.html" class="dropdown-link">
@@ -315,7 +315,7 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
                                 class="link-desc">The Tokenized Financial Instrument Number specification</span></div>
                     </a>
                     <div class="dropdown-header">Institutional Toolkits</div>
-                    <a href="/en/standards/blueprints/index.html" class="dropdown-link">
+                    <a href="/en/standards/blueprints/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-layer-group" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Blueprint Gallery</span><span
                                 class="link-desc">Validated Reference Implementations</span></div>
@@ -333,7 +333,7 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
                         <div class="link-text"><span class="link-title">Markets Observatory</span><span
                                 class="link-desc">Market cap monitor & trends</span></div>
                     </a>
-                    <a href="/en/indices/index.html" class="dropdown-link">
+                    <a href="/en/indices/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-compass" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Indices & Benchmarks</span><span
                                 class="link-desc">GDARI & Risk Intelligence</span></div>
@@ -358,25 +358,25 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
 
             <!-- Dimension 5: Knowledge -->
             <div class="pillar-item">
-                <a href="/en/knowledge/index.html" class="pillar-link">Knowledge</a>
+                <a href="/en/knowledge/" class="pillar-link">Knowledge</a>
                 <div class="mega-dropdown">
                     <div class="dropdown-header">Institutional Encyclopedia</div>
-                    <a href="/en/knowledge/index.html" class="dropdown-link">
+                    <a href="/en/knowledge/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-book-open" style="color:#f59e0b;"></i></div>
                         <div class="link-text"><span class="link-title">Knowledge Base</span><span
                                 class="link-desc">Advanced glossary & key concepts</span></div>
                     </a>
-                    <a href="/en/methodology/index.html" class="dropdown-link">
+                    <a href="/en/methodology/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-microscope" style="color:#94a3b8;"></i></div>
                         <div class="link-text"><span class="link-title">Methodology</span><span
                                 class="link-desc">DCM research standards</span></div>
                     </a>
-                    <a href="/en/academy/index.html" class="dropdown-link">
+                    <a href="/en/academy/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-graduation-cap" style="color:#3b82f6;"></i></div>
                         <div class="link-text"><span class="link-title">Academy</span><span
                                 class="link-desc">Institutional Certification</span></div>
                     </a>
-                    <a href="/en/policy-briefs/index.html" class="dropdown-link">
+                    <a href="/en/policy-briefs/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-file-alt" style="color:#10b981;"></i></div>
                         <div class="link-text"><span class="link-title">Policy Briefs</span><span
                                 class="link-desc">Regulatory briefings & strategic memos</span></div>
@@ -404,12 +404,12 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
                         <div class="link-text"><span class="link-title">Architecture Map</span><span
                                 class="link-desc">Conceptual blueprint of platform layers</span></div>
                     </a>
-                    <a href="/en/global-forum/index.html" class="dropdown-link">
+                    <a href="/en/global-forum/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-users" style="color:#94a3b8;"></i></div>
                         <div class="link-text"><span class="link-title">Dialogue Space</span><span
                                 class="link-desc">Global Forum, Roundtables & Events</span></div>
                     </a>
-                    <a href="/en/fellowships/index.html" class="dropdown-link">
+                    <a href="/en/fellowships/" class="dropdown-link">
                         <div class="link-icon"><i class="fas fa-graduation-cap" style="color:#94a3b8;"></i></div>
                         <div class="link-text"><span class="link-title">Community</span><span
                                 class="link-desc">Fellowships & Strategic alliances</span></div>
@@ -438,16 +438,16 @@ FR_FOOTER_TEMPLATE = """    <footer class="super-footer">
                 <div class="footer-col">
                     <h4>Recherche</h4>
                     <ul class="footer-links">
-                        <li><a href="/fr/research-programs/index.html">Programmes</a></li>
-                        <li><a href="/fr/research-papers/index.html">Working Papers</a></li>
-                        <li><a href="/fr/methodology/index.html">Méthodologie</a></li>
+                        <li><a href="/fr/research-programs/">Programmes</a></li>
+                        <li><a href="/fr/research-papers/">Working Papers</a></li>
+                        <li><a href="/fr/methodology/">Méthodologie</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Données</h4>
                     <ul class="footer-links">
                         <li><a href="/fr/observatory/tokenized-markets.html">Observatoire</a></li>
-                        <li><a href="/fr/indices/index.html">Indices & GDARI</a></li>
+                        <li><a href="/fr/indices/">Indices & GDARI</a></li>
                         <li><a href="/fr/observatory/registre-reglements.html">Registre Règlements</a></li>
                     </ul>
                 </div>
@@ -457,8 +457,8 @@ FR_FOOTER_TEMPLATE = """    <footer class="super-footer">
                         <li><a href="/fr/about.html">À propos</a></li>
                         <li><a href="/fr/a-propos/charte-editoriale.html">Charte Éditoriale</a></li>
                         <li><a href="/fr/a-propos/carte-architecture.html">Carte Architecture</a></li>
-                        <li><a href="/fr/global-forum/index.html">Global Forum</a></li>
-                        <li><a href="/fr/fellowships/index.html">Fellowships</a></li>
+                        <li><a href="/fr/global-forum/">Global Forum</a></li>
+                        <li><a href="/fr/fellowships/">Fellowships</a></li>
                     </ul>
                 </div>
             </div>
@@ -490,16 +490,16 @@ EN_FOOTER_TEMPLATE = """    <footer class="super-footer">
                 <div class="footer-col">
                     <h4>Research</h4>
                     <ul class="footer-links">
-                        <li><a href="/en/research-programs/index.html">Programs</a></li>
-                        <li><a href="/en/research-papers/index.html">Working Papers</a></li>
-                        <li><a href="/en/methodology/index.html">Methodology</a></li>
+                        <li><a href="/en/research-programs/">Programs</a></li>
+                        <li><a href="/en/research-papers/">Working Papers</a></li>
+                        <li><a href="/en/methodology/">Methodology</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Data</h4>
                     <ul class="footer-links">
                         <li><a href="/en/observatory/tokenized-markets.html">Observatory</a></li>
-                        <li><a href="/en/indices/index.html">Indices & GDARI</a></li>
+                        <li><a href="/en/indices/">Indices & GDARI</a></li>
                         <li><a href="/en/observatory/settlement-registry.html">Settlement Registry</a></li>
                     </ul>
                 </div>
@@ -509,8 +509,8 @@ EN_FOOTER_TEMPLATE = """    <footer class="super-footer">
                         <li><a href="/en/about.html">About</a></li>
                         <li><a href="/en/about/editorial-standards.html">Editorial Standards</a></li>
                         <li><a href="/en/about/architecture-map.html">Architecture Map</a></li>
-                        <li><a href="/en/global-forum/index.html">Global Forum</a></li>
-                        <li><a href="/en/fellowships/index.html">Fellowships</a></li>
+                        <li><a href="/en/global-forum/">Global Forum</a></li>
+                        <li><a href="/en/fellowships/">Fellowships</a></li>
                     </ul>
                 </div>
             </div>
@@ -805,9 +805,11 @@ def process_file(filepath):
         self_link = self_prefix + path_suffix
         other_link = other_version_path
     
-    # Special case for index.html at root
-    if self_link == "/fr/index.html" or self_link == "/en/index.html":
-        pass # already good
+    # Link to canonical directory URLs ("/x/") rather than "/x/index.html"
+    if self_link.endswith("/index.html"):
+        self_link = self_link[:-len("index.html")]
+    if other_link.endswith("/index.html"):
+        other_link = other_link[:-len("index.html")]
 
     formatted_nav = template.format(self_link=self_link, other_link=other_link)
     
