@@ -51,9 +51,9 @@
         {
             id: 'sig-2026-12',
             category: 'signal',
-            title: { en: 'Weekly Signal: Reserve Fragmentation', fr: 'Signal Hebdo : Fragmentation des Réserves' },
-            desc: { en: 'DCM-SIG-2026-12 · Structural arbitrage pivot under MiCA mandates', fr: 'DCM-SIG-2026-12 · Pivot d\'arbitrage structurel sous MiCA' },
-            keywords: ['signal', 'mica', 'reserve', 'custody', 'arbitrage', 'weekly'],
+            title: { en: 'Analytical Note: Reserve Structure Under MiCA', fr: 'Note Analytique : Structure des Réserves sous MiCA' },
+            desc: { en: 'DCM-SIG-2026-12 · Qualitative brief on reserve custody under MiCA', fr: 'DCM-SIG-2026-12 · Note qualitative sur la garde des réserves sous MiCA' },
+            keywords: ['signal', 'mica', 'reserve', 'custody', 'emt'],
             urlPath: {
                 en: 'intelligence/signals.html',
                 fr: 'intelligence/signaux.html'
@@ -64,7 +64,7 @@
             id: 'entity-blackrock',
             category: 'entity',
             title: { en: 'BlackRock', fr: 'BlackRock' },
-            desc: { en: 'Asset Management · Grade A · SEC registered issuer', fr: 'Gestion d\'Actifs · Note A · Émetteur SEC' },
+            desc: { en: 'Asset Management · BUIDL tokenized money market fund (with Securitize)', fr: 'Gestion d\'Actifs · Fonds monétaire tokenisé BUIDL (avec Securitize)' },
             keywords: ['blackrock', 'buidl', 'securitize', 'asset', 'mmf'],
             urlPath: 'entities/blackrock.html',
             relatedIds: ['wp-buidl', 'risk-buidl']
@@ -73,7 +73,7 @@
             id: 'entity-jpm',
             category: 'entity',
             title: { en: 'JPMorgan Onyx', fr: 'JPMorgan Onyx' },
-            desc: { en: 'Commercial Banking · Grade AA · Wholesale settlement ledger', fr: 'Banque Commerciale · Note AA · Registre de gros' },
+            desc: { en: 'Commercial Banking · Wholesale DLT settlement infrastructure', fr: 'Banque Commerciale · Infrastructure de règlement DLT de gros' },
             keywords: ['jpmorgan', 'jpm', 'onyx', 'coin', 'repo'],
             urlPath: 'entities/jpm-onyx.html',
             relatedIds: ['risk-jpm']
@@ -82,8 +82,8 @@
             id: 'entity-circle',
             category: 'entity',
             title: { en: 'Circle / USDC', fr: 'Circle / USDC' },
-            desc: { en: 'Digital Infra · Grade AA · Atomic payment & CCTP rails', fr: 'Infra Digitale · Note AA · Paiement atomique & rails CCTP' },
-            keywords: ['circle', 'usdc', 'stablecoin', 'cctp'],
+            desc: { en: 'Digital Payments · USDC & EURC e-money tokens issued under MiCA (EU entity)', fr: 'Paiements Digitaux · Jetons de monnaie électronique USDC & EURC sous MiCA (entité UE)' },
+            keywords: ['circle', 'usdc', 'eurc', 'stablecoin', 'cctp'],
             urlPath: 'entities/circle.html',
             relatedIds: ['risk-usdc']
         },
@@ -91,7 +91,7 @@
             id: 'entity-forge',
             category: 'entity',
             title: { en: 'SG Forge', fr: 'SG Forge' },
-            desc: { en: 'Investment Banking · Grade A · Eur CoinVertible issuer', fr: 'Banque d\'Investissement · Note A · Émetteur Eur CoinVertible' },
+            desc: { en: 'Investment Banking · EUR CoinVertible (EURCV) e-money token issuer', fr: 'Banque d\'Investissement · Émetteur du jeton EUR CoinVertible (EURCV)' },
             keywords: ['societe generale', 'sg', 'forge', 'eurcv', 'mica'],
             urlPath: 'observatory/risk-radar.html',
             relatedIds: []
@@ -99,9 +99,9 @@
         {
             id: 'wp-global',
             category: 'research',
-            title: { en: 'Global Tokenization Report 2026', fr: 'Rapport de Tokenisation Mondial 2026' },
-            desc: { en: 'DCM-WP-2026-01 · Quantitative institutional market audit', fr: 'DCM-WP-2026-01 · Audit de marché institutionnel' },
-            keywords: ['report', 'audit', 'market', 'wp-2026-01'],
+            title: { en: 'Global Tokenization Research Terminal', fr: 'Terminal de Recherche Tokenisation' },
+            desc: { en: 'DCM Core Research Terminal · Institutional tokenization analyses and regulatory briefs', fr: 'Terminal de Recherche DCM Core · Analyses de tokenisation et notes réglementaires' },
+            keywords: ['report', 'market', 'terminal', 'research'],
             urlPath: 'research/terminal.html',
             relatedIds: []
         },
@@ -109,8 +109,8 @@
             id: 'wp-stablecoin-eu',
             category: 'research',
             title: { en: 'European Stablecoin Structure', fr: 'Structure Stablecoins Europe' },
-            desc: { en: 'DCM-WP-2026-04 · MiCA liquidity migration paper', fr: 'DCM-WP-2026-04 · Papier sur la migration de liquidité MiCA' },
-            keywords: ['stablecoin', 'mica', 'europe', 'wp-2026-04'],
+            desc: { en: 'Editorial brief on European stablecoin market structure under MiCA', fr: 'Note éditoriale sur la structure du marché des stablecoins européens sous MiCA' },
+            keywords: ['stablecoin', 'mica', 'europe', 'eurc', 'usdc'],
             urlPath: {
                 en: 'research/european-stablecoin-market-structure-2026.html',
                 fr: 'research/structure-marche-stablecoins-europeens-2026.html'
@@ -120,8 +120,8 @@
         {
             id: 'risk-buidl',
             category: 'risk',
-            title: { en: 'BlackRock BUIDL Risk Profile', fr: 'Profil de Risque BUIDL' },
-            desc: { en: 'Grade A · Vector scores: TECH:A CUST:AA LEGAL:A LIQ:BB', fr: 'Note A · Scores vectoriels : TECH:A CUST:AA' },
+            title: { en: 'BlackRock BUIDL Risk Dimensions', fr: 'Dimensions de Risque BUIDL' },
+            desc: { en: 'Qualitative risk dimensions: SEC 506(c) transfer restrictions, secondary liquidity, and Treasury custody', fr: 'Dimensions qualitatives : restrictions SEC 506(c), liquidité secondaire et garde des bons du Trésor' },
             keywords: ['risk', 'buidl', 'blackrock'],
             urlPath: 'observatory/risk-radar.html',
             relatedIds: []
@@ -130,7 +130,7 @@
             id: 'narratives-thematic',
             category: 'narrative',
             title: { en: 'Market Narratives Matrix', fr: 'Thèses de Marché Institutionnelles' },
-            desc: { en: 'Thematic overlays linking macro drivers to token assets', fr: 'Couches thématiques reliant les vecteurs macro aux actifs' },
+            desc: { en: 'Qualitative thematic overview linking macro drivers to tokenized instruments', fr: 'Vue thématique reliant les vecteurs macro aux instruments tokenisés' },
             keywords: ['narratives', 'thesis', 'thèses', 'macro'],
             urlPath: 'intelligence/narratives.html',
             relatedIds: ['hub-central']
@@ -138,8 +138,8 @@
         {
             id: 'hub-central',
             category: 'hub',
-            title: { en: 'Command Center Hub', fr: 'Centre de Commande Intelligence' },
-            desc: { en: 'Central dashboard orchestrating real-time market vectors', fr: 'Tableau de bord central pilotant les vecteurs en temps réel' },
+            title: { en: 'Intelligence Command Hub', fr: 'Centre de Commande Intelligence' },
+            desc: { en: 'Navigation hub for DCM Core editorial intelligence briefs and thematic pages', fr: 'Portail de navigation des notes éditoriales et pages thématiques DCM Core' },
             keywords: ['hub', 'command', 'dashboard'],
             urlPath: 'intelligence/hub.html',
             relatedIds: []
