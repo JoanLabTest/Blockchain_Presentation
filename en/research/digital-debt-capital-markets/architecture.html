@@ -175,6 +175,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
         }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
     <link rel="canonical" href="https://dcmcore.com/en/research/digital-debt-capital-markets/architecture.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/digital-debt-capital-markets/architecture.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/digital-debt-capital-markets/architecture.html" />
@@ -516,6 +540,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </div>
         </main>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>From diagram to deployment</h2>
+            <p>The four layers are a reading grid, not a product. Each one corresponds to a decision that an issuer, its arrangers and its infrastructure provider have to take explicitly. The table maps each layer to a public transaction where that decision is visible.</p>
+            <table class="dd-tbl">
+                <thead><tr><th>Layer</th><th>Decision it captures</th><th>Public example</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Layer"><strong>Assets</strong></td><td data-label="Decision">Legal form of the security: book entry at a CSD, a register-based electronic security, or a token that mirrors a conventional note.</td><td data-label="Example">Siemens issued a €60&nbsp;million one-year bond in February 2023 as a crypto security under Germany's eWpG, on a public blockchain, without a paper global certificate.</td></tr>
+                    <tr><td data-label="Layer"><strong>Execution</strong></td><td data-label="Decision">Who may mint, transfer, freeze or redeem, and how coupon and redemption events run.</td><td data-label="Example">ERC-3643 (T-REX) specifies permissioned tokens whose transfers are checked against an on-chain identity registry and a compliance module.</td></tr>
+                    <tr><td data-label="Layer"><strong>Settlement</strong></td><td data-label="Decision">Which money settles the cash leg and whether delivery and payment are linked.</td><td data-label="Example">The EIB's €100&nbsp;million two-year digital bond (April 2021) was registered and settled on Ethereum; the cash leg used experimental central bank digital tokens from Banque de France.</td></tr>
+                    <tr><td data-label="Layer"><strong>Infrastructure</strong></td><td data-label="Decision">Which ledger, who runs the nodes, and which regulatory status the operator holds.</td><td data-label="Example">Since 23 March 2023 the EU DLT Pilot Regime (Regulation (EU) 2022/858) lets authorised DLT market infrastructures obtain targeted exemptions from CSDR and MiFID&nbsp;II requirements.</td></tr>
+                </tbody>
+            </table>
+
+            <h2 style="margin-top:48px">Four questions to settle before issuance</h2>
+            <h3>1. Where is the legally binding register?</h3>
+            <p>If the ledger is only a copy of a CSD record, the CSD account remains authoritative and the token is a convenience. If the ledger <em>is</em> the register, as for crypto securities under the eWpG, the register keeper becomes a regulated role (in Germany, licensed by BaFin) and finality on the ledger must match finality in law.</p>
+            <h3>2. Which money pays?</h3>
+            <p>Options range from commercial bank money moved off-chain, through tokenized deposits and regulated stablecoins, to wholesale central bank money via a DLT token or a bridge to the RTGS system. The CPMI-IOSCO Principles state that an FMI should settle in central bank money where practical and available (Principle&nbsp;9).</p>
+            <h3>3. Who may hold and transfer the bond?</h3>
+            <p>Institutional bonds are generally restricted to eligible investors. That means an allowlist, transfer rules (jurisdiction, lock-ups, sanctions) and a way to freeze or force-transfer positions under a court order, all of which sit in the execution layer.</p>
+            <h3>4. How does it connect to existing systems?</h3>
+            <p>Back offices, regulators and data vendors still key on ISIN (ISO&nbsp;6166), CFI (ISO&nbsp;10962) and LEI (ISO&nbsp;17442). The Digital Token Identifier (ISO&nbsp;24165) identifies the token itself, and ICMA's Bond Data Taxonomy proposes a machine-readable format for the bond's terms.</p>
+
+            <div class="dd-note"><strong>Delivery versus payment.</strong> Principle&nbsp;12 of the CPMI-IOSCO Principles asks that final settlement of one obligation be conditional on final settlement of the other. On a ledger this can be atomic if both legs are on the same ledger, or achieved through a trigger or bridge if the cash leg stays in a conventional payment system.</div>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Sources</h2>
+            <ul class="dd-src">
+                <li>European Investment Bank, <a href="https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain" target="_blank" rel="noopener">“EIB issues its first ever digital bond on a public blockchain”</a>, 27 April 2021.</li>
+                <li>Regulation (EU) 2022/858 on a pilot regime for market infrastructures based on DLT, <a href="https://eur-lex.europa.eu/eli/reg/2022/858/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+                <li>Gesetz über elektronische Wertpapiere (eWpG), <a href="https://www.gesetze-im-internet.de/ewpg/" target="_blank" rel="noopener">gesetze-im-internet.de</a>.</li>
+                <li>CPMI-IOSCO, <a href="https://www.bis.org/cpmi/publ/d101.htm" target="_blank" rel="noopener">Principles for financial market infrastructures</a>, April 2012 (Principles 9 and 12).</li>
+                <li><a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">ERC-3643: T-REX – Token for Regulated EXchanges</a>.</li>
+            </ul>
+            <p class="dd-src">Worked templates: <a href="../../standards/blueprints/digital-bond.html">Digital bond blueprint</a> · <a href="../../standards/blueprints/programmable-money.html">Programmable money blueprint</a>.</p>
+        </section>
 
         <p style="text-align: center; margin-top: 60px;">
             <a href="./" style="color:var(--accent-blue); text-decoration:none; font-weight:600;"><i

@@ -175,6 +175,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
         }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
     <link rel="canonical" href="https://dcmcore.com/fr/research/digital-debt-capital-markets/architecture.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/digital-debt-capital-markets/architecture.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/digital-debt-capital-markets/architecture.html" />
@@ -515,6 +539,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
             </div>
         </main>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Du schéma au déploiement</h2>
+            <p>Les quatre couches sont une grille de lecture, pas un produit. Chacune correspond à une décision que l'émetteur, ses arrangeurs et son fournisseur d'infrastructure doivent prendre explicitement. Le tableau associe chaque couche à une opération publique où cette décision est visible.</p>
+            <table class="dd-tbl">
+                <thead><tr><th>Couche</th><th>Décision concernée</th><th>Exemple public</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Couche"><strong>Actifs</strong></td><td data-label="Décision">Forme juridique du titre : inscription en compte auprès d'un dépositaire central, titre électronique tenu dans un registre, ou jeton reflétant un titre classique.</td><td data-label="Exemple">Siemens a émis en février 2023 une obligation d'un an de 60&nbsp;M€ sous forme de crypto-titre au sens de la loi allemande eWpG, sur une blockchain publique, sans certificat global papier.</td></tr>
+                    <tr><td data-label="Couche"><strong>Exécution</strong></td><td data-label="Décision">Qui peut émettre, transférer, geler ou rembourser, et comment se déroulent coupons et remboursement.</td><td data-label="Exemple">ERC-3643 (T-REX) définit des jetons à accès restreint dont chaque transfert est vérifié auprès d'un registre d'identité et d'un module de conformité on-chain.</td></tr>
+                    <tr><td data-label="Couche"><strong>Règlement</strong></td><td data-label="Décision">Quelle monnaie règle la jambe espèces, et si livraison et paiement sont liés.</td><td data-label="Exemple">L'obligation numérique de 100&nbsp;M€ à deux ans de la BEI (avril 2021) a été enregistrée et réglée sur Ethereum ; la jambe espèces utilisait des jetons numériques expérimentaux de banque centrale émis par la Banque de France.</td></tr>
+                    <tr><td data-label="Couche"><strong>Infrastructure</strong></td><td data-label="Décision">Quel registre, qui opère les nœuds, et sous quel statut réglementaire.</td><td data-label="Exemple">Depuis le 23 mars 2023, le régime pilote DLT de l'UE (règlement (UE) 2022/858) permet à des infrastructures de marché DLT agréées d'obtenir des dérogations ciblées à CSDR et MiFID&nbsp;II.</td></tr>
+                </tbody>
+            </table>
+
+            <h2 style="margin-top:48px">Quatre questions à trancher avant l'émission</h2>
+            <h3>1. Où se trouve le registre juridiquement opposable&nbsp;?</h3>
+            <p>Si le registre DLT n'est qu'une copie de la tenue de compte du dépositaire central, c'est ce dernier qui fait foi et le jeton n'est qu'une commodité. Si le registre DLT <em>est</em> le registre, comme pour les crypto-titres de l'eWpG, le teneur de registre devient un rôle réglementé (agréé par la BaFin en Allemagne) et la finalité sur le registre doit coïncider avec la finalité juridique.</p>
+            <h3>2. Quelle monnaie règle&nbsp;?</h3>
+            <p>Les options vont de la monnaie de banque commerciale transférée hors chaîne aux dépôts tokenisés et aux stablecoins régulés, jusqu'à la monnaie de banque centrale de gros via un jeton DLT ou une passerelle vers le système RTGS. Les principes CPMI-IOSCO prévoient qu'une infrastructure règle en monnaie de banque centrale lorsque c'est possible et disponible (principe&nbsp;9).</p>
+            <h3>3. Qui peut détenir et transférer l'obligation&nbsp;?</h3>
+            <p>Les obligations institutionnelles sont en général réservées à des investisseurs éligibles. Il faut donc une liste blanche, des règles de transfert (juridiction, périodes de blocage, sanctions) et un moyen de geler ou de transférer d'office une position sur décision judiciaire, ce qui relève de la couche d'exécution.</p>
+            <h3>4. Comment se raccorder aux systèmes existants&nbsp;?</h3>
+            <p>Back-offices, régulateurs et fournisseurs de données s'appuient toujours sur l'ISIN (ISO&nbsp;6166), le CFI (ISO&nbsp;10962) et le LEI (ISO&nbsp;17442). Le Digital Token Identifier (ISO&nbsp;24165) identifie le jeton lui-même, et la Bond Data Taxonomy de l'ICMA propose un format lisible par machine pour les termes de l'obligation.</p>
+
+            <div class="dd-note"><strong>Livraison contre paiement.</strong> Le principe&nbsp;12 des principes CPMI-IOSCO demande que le règlement définitif d'une obligation soit conditionné au règlement définitif de l'autre. Sur un registre partagé, c'est atomique si les deux jambes sont sur le même registre&nbsp;; sinon il faut un mécanisme de déclenchement ou une passerelle vers le système de paiement classique.</div>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Sources</h2>
+            <ul class="dd-src">
+                <li>Banque européenne d'investissement, <a href="https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain" target="_blank" rel="noopener">communiqué sur sa première obligation numérique sur blockchain publique</a>, 27 avril 2021.</li>
+                <li>Règlement (UE) 2022/858 sur un régime pilote pour les infrastructures de marché DLT, <a href="https://eur-lex.europa.eu/eli/reg/2022/858/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+                <li>Loi allemande sur les titres électroniques (eWpG), <a href="https://www.gesetze-im-internet.de/ewpg/" target="_blank" rel="noopener">gesetze-im-internet.de</a>.</li>
+                <li>CPMI-IOSCO, <a href="https://www.bis.org/cpmi/publ/d101.htm" target="_blank" rel="noopener">Principes pour les infrastructures de marchés financiers</a>, avril 2012 (principes 9 et 12).</li>
+                <li><a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">ERC-3643 : T-REX – Token for Regulated EXchanges</a>.</li>
+            </ul>
+            <p class="dd-src">Modèles détaillés : <a href="../../standards/blueprints/obligation-numerique.html">Blueprint obligation numérique</a> · <a href="../../standards/blueprints/monnaie-programmable.html">Blueprint monnaie programmable</a>.</p>
+        </section>
 
         <p style="text-align: center; margin-top: 60px;">
             <a href="./" style="color:var(--accent-blue); text-decoration:none; font-weight:600;"><i
