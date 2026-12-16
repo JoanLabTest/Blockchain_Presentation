@@ -11,8 +11,8 @@
     <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta name="description" content="Weekly Signal 01: Quantitative review of TARGET2 weekend liquidity asymmetry, central bank clearing bottlenecks, and SEPA instant latency.">
-    <title>Signal 01: TARGET2 Weekend Liquidity Gap | DCM Core</title>
+    <meta name="description" content="Weekly Signal 01: what euro central bank money covers at weekends (T2 RTGS closed, TIPS 24/7/365) and what it means for tokenized settlement.">
+    <title>Signal 01: Weekend settlement in central bank money | DCM Core</title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com?display=swap" rel="preconnect" />
@@ -37,8 +37,8 @@
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "Signal 01: TARGET2 Weekend Liquidity Asymmetry & Settlement Friction",
-  "description": "Quantitative analysis of Eurosystem weekend settlement delays and asymmetrical central bank liquidity distribution.",
+  "headline": "Weekend settlement: what euro central bank money covers, and what it does not",
+  "description": "Weekly Signal 01: what euro central bank money covers at weekends (T2 RTGS closed, TIPS 24/7/365) and what it means for tokenized settlement.",
   "datePublished": "2026-05-18",
   "author": {
     "@type": "Organization",
@@ -184,6 +184,30 @@
             text-decoration: underline;
         }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
     <link rel="canonical" href="https://dcmcore.com/en/research/weekly-signals/signal-01.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/weekly-signals/signal-01.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/weekly-signals/signal-01.html" />
@@ -195,15 +219,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DCM Core Institute">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Signal 01: TARGET2 Weekend Liquidity Gap | DCM Core">
-    <meta property="og:description" content="Weekly Signal 01: Quantitative review of TARGET2 weekend liquidity asymmetry, central bank clearing bottlenecks, and SEPA instant latency.">
+    <meta property="og:title" content="Signal 01: Weekend settlement in central bank money | DCM Core">
+    <meta property="og:description" content="Weekly Signal 01: what euro central bank money covers at weekends (T2 RTGS closed, TIPS 24/7/365) and what it means for tokenized settlement.">
     <meta property="og:url" content="https://dcmcore.com/en/research/weekly-signals/signal-01.html">
     <meta property="og:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Signal 01: TARGET2 Weekend Liquidity Gap | DCM Core">
-    <meta name="twitter:description" content="Weekly Signal 01: Quantitative review of TARGET2 weekend liquidity asymmetry, central bank clearing bottlenecks, and SEPA instant latency.">
+    <meta name="twitter:title" content="Signal 01: Weekend settlement in central bank money | DCM Core">
+    <meta name="twitter:description" content="Weekly Signal 01: what euro central bank money covers at weekends (T2 RTGS closed, TIPS 24/7/365) and what it means for tokenized settlement.">
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -439,83 +463,49 @@
         <article data-aos="fade-up">
             <header class="signal-header">
                 <div class="meta-line">
-                    <span>PUBLISHED: MAY 18, 2026</span>
+                    <span>PUBLISHED: MAY 18, 2026 · REVISED: DECEMBER 16, 2026</span>
                     <span>SERIAL NO: WS-2026-01</span>
                 </div>
                 <h1 style="font-family:'Outfit'; font-size:32px; font-weight:800; line-height:1.2; color:var(--text-title); margin-bottom:15px;">
-                    TARGET2 Weekend Liquidity Asymmetry &amp; Settlement Friction
+                    Weekend settlement: what euro central bank money covers, and what it does not
                 </h1>
                 <div style="font-family:'JetBrains Mono'; font-size:11px; color:var(--ann-gold); text-transform:uppercase; letter-spacing:1px;">
                     DCM Core Institute • Research Division
                 </div>
             </header>
 
-            <!-- HUMAN LAYER (Executive Summary) -->
-            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 35px; border-left: 3px solid var(--accent-blue);">
-                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px;">
-                    <i class="fas fa-eye" style="color: var(--accent-blue);"></i>
-                    <span style="font-family: 'Outfit'; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-title);">Executive Overview (TL;DR)</span>
-                </div>
-                <div style="font-size: 13px; color: var(--text-main); margin-bottom: 16px; line-height: 1.6;">
-                    <strong>TL;DR:</strong> Eurosystem real-time settlement platforms face persistent liquidity imbalances during weekend non-clearing windows, forcing commercial bank treasury desks to maintain redundant buffers across regional central bank accounts and reducing collateral velocity.
-                </div>
-                <div style="font-size: 13px; color: var(--text-main); margin-bottom: 16px; line-height: 1.6;">
-                    <strong>Why It Matters:</strong> Without continuous wholesale settlement access over non-banking days, high-velocity programmable assets (such as tokenized bonds or atomic wholesale stablecoins) face structural settlement delays. This friction behaves like an operational tax on multi-layer DLT infrastructure, locking up high-quality liquid assets (HQLA) unnecessarily.
-                </div>
-                <div style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--ann-gold);">
-                    <strong>Key Systemic Assumption:</strong> Commercial banks maintain a 60% liquidity caching margin for weekend transactions as a response to regional clearing operator latency differences.
-                </div>
-            </div>
+            <section class="dd-sec" style="margin-top:0">
+                <div class="dd-note"><strong>Correction (16 December 2026).</strong> An earlier version of this signal presented a “0.14 bps weekend liquidity gap”, a “60% liquidity caching margin” and regional latency figures as observed Eurosystem data. They were not derived from published data and have been withdrawn. This version keeps only facts that can be checked against official sources.</div>
 
-            <!-- 1. OBSERVATION -->
-            <h2 class="section-title">1. Empirical Observation</h2>
-            <p>
-                <span class="assertion-tag tag-fact"><i class="fas fa-check-circle"></i> FACT</span>European central bank money (CeBM) settlement systems demonstrate persistent asymmetry during weekends and designated Eurosystem non-clearing holidays. Although central bank money settlement is continuous under real-time gross settlement (RTGS) designs during active banking hours, the structural shutdown of secondary clearing operators over weekend windows triggers a mismatch in commercial bank treasury adjustments. As a result, domestic banks must hold redundant liquidity buffers across regional central bank accounts, impeding the velocity of collateralized programmable assets.
-            </p>
+                <h2>The short version</h2>
+                <p>Since 20 March 2023 the Eurosystem's large-value system is <strong>T2</strong> (it replaced TARGET2). Its RTGS service runs on TARGET business days only: it is closed at weekends and on TARGET holidays (1 January, Good Friday, Easter Monday, 1 May, 25 and 26 December). <strong>TIPS</strong>, the Eurosystem's instant payment service, settles in central bank money <a href="https://www.ecb.europa.eu/paym/target/tips/html/index.en.html" target="_blank" rel="noopener">24/7/365</a>. So euro central bank money is available at weekends, but only for instant payments, and only up to the liquidity that participants have already placed in TIPS.</p>
 
-            <!-- 2. DATA POINT -->
-            <h2 class="section-title">2. Quantitative Benchmarks</h2>
-            <p>
-                <span class="assertion-tag tag-fact"><i class="fas fa-check-circle"></i> FACT</span>Analysis of active Eurosystem telemetry confirms the systemic depth of this operational asymmetry. Our telemetry is calibrated against official central bank disclosures (such as the <a href="https://www.ecb.europa.eu/pub/pdf/other/ecb.targetar2024~905c11bc32.en.pdf" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">ECB TARGET Annual Report</a> and <a href="https://www.ebaclearing.eu/services/rt1/service-description/" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">EBA Clearing RT1 SLA Performance Metrics</a>):
-            </p>
-            <div class="data-callout">
-                <strong>Source:</strong> eurosystem-baseline.json (DCM Core Observatories)<br/>
-                <strong>TARGET2 Weekend Liquidity Gap:</strong> 0.14 bps (Asymmetric variance)<br/>
-                <strong>SEPA Instant Average Latency:</strong> 4.80 seconds (Regional clearing operators)
-            </div>
-            <p>
-                This variance reflects the divergence in transaction processing speeds between high-throughput northern clearing operators (averaging under <strong>1.5s</strong> execution latency) and southern regional intermediaries (exceeding <strong>5.0s</strong> at peak loads). Analysts and researchers can verify these active parameters under simulated conditions through the dedicated <a href="../../backtesting.html" style="color: var(--accent-blue); text-decoration: underline;">Quantitative Backtesting &amp; Validation Portal</a> using historical Eurosystem Monte Carlo runs.
-            </p>
+                <h2>Why it matters for tokenized assets</h2>
+                <p>A ledger that settles securities around the clock needs a cash leg that is available at the same times. If that cash leg is central bank money, today it can only come through TIPS-type liquidity positioned in advance, or through a wholesale central bank money solution for DLT, which the Eurosystem is still testing (exploratory work in 2024, followed by the Pontes and Appia work streams). If it is commercial bank money (tokenized deposits) or stablecoins, it is available at weekends but carries the issuer's credit risk.</p>
 
-            <!-- 3. NEUTRAL INTERPRETATION -->
-            <h2 class="section-title">3. Structural Interpretation</h2>
-            <p>
-                <span class="assertion-tag tag-model"><i class="fas fa-chart-bar"></i> MODEL</span>The structural cause of this asymmetry lies in the differing treasury adjustment timelines between National Central Banks (NCBs) under TARGET2 rules. When high-volume commercial settlements are initiated on Friday evenings, the delayed posting times of regional clearing accounts leave minor domestic credit markets in temporary deficit cycles. Commercial treasury desks must execute preemptive liquidity transfers, locking up capital that could otherwise support intra-day collateralized settlement schemes. This treasury friction acts as a direct tax on multi-layer DLT settlement layers.
-            </p>
+                <h2>Retail instant payments are now the baseline</h2>
+                <p>The <a href="https://eur-lex.europa.eu/eli/reg/2024/886/oj" target="_blank" rel="noopener">Instant Payments Regulation (EU) 2024/886</a> requires euro-area payment service providers to receive instant credit transfers since 9 January 2025 and to send them since 9 October 2025, with funds credited within ten seconds. Customer-facing payments are therefore already continuous; wholesale securities settlement is not.</p>
 
-            <!-- 4. OPERATIONAL LIMITS -->
-            <h2 class="section-title">4. Operational Limits &amp; Constraints</h2>
-            <p>
-                <span class="assertion-tag tag-model"><i class="fas fa-chart-bar"></i> MODEL</span>This liquidity drift imposes absolute constraints on the design of smart contract clearing structures. Under standard Liquidity Coverage Ratio (LCR) guidelines, commercial banks cannot offset these weekend deficits with prospective assets, necessitating a buffer that reduces overall capital efficiency. Thus, any high-velocity tokenized bond issuance or atomic payment mechanism must budget for a baseline settlement delay, limiting the efficacy of real-time multi-currency settlement protocols until T2S Phase 3 transitions are fully completed. Detailed implications for commercial reserve requirements and systemic risk maps are analyzed in the <a href="../../../annual-report/" style="color: var(--ann-gold); text-decoration: underline;">2026 Annual Report (Section 2)</a>.
-            </p>
+                <h2>What we do not know</h2>
+                <ul class="dd-list">
+                    <li>How much liquidity banks keep in TIPS over weekends: no public series breaks this down.</li>
+                    <li>Whether, and on what calendar, wholesale central bank money for DLT settlement will run outside T2 opening days.</li>
+                </ul>
 
-            <!-- ACADEMIC CITATION SYSTEM -->
-            <div class="citation-box">
-                <div class="citation-title"><i class="fas fa-scroll"></i> Academic Citation (BibTeX)</div>
-                <pre style="margin: 0; white-space: pre-wrap; font-size: 11px;">
-@article{dcmcore2026signal01,
-  author    = {DCM Core Institute Research Division},
-  title     = {TARGET2 Weekend Liquidity Asymmetry \& Settlement Friction},
-  journal   = {DCM Core Weekly Signals},
-  volume    = {2026},
-  number    = {1},
-  year      = {2026},
-  publisher = {DCM Core Institute}
-}</pre>
-                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.05); font-size: 11px; color: var(--text-muted);">
-                    To download the verifiable baseline JSON dataset or inspect mathematical registries, visit our <a href="../cite-and-integrate.html" style="color: var(--accent-blue); text-decoration: underline;">Cite &amp; Integrate Center</a>.
-                </div>
-            </div>
+                <h2>What to watch</h2>
+                <ul class="dd-list">
+                    <li>Eurosystem decisions on the operating hours of its DLT settlement work (Pontes).</li>
+                    <li>ECB statistics on TIPS volumes and liquidity.</li>
+                </ul>
+
+                <h2>Sources</h2>
+                <ul class="dd-src">
+                    <li>ECB, <a href="https://www.ecb.europa.eu/paym/target/t2/html/index.en.html" target="_blank" rel="noopener">T2 – real-time gross settlement and central liquidity management</a>.</li>
+                    <li>ECB, <a href="https://www.ecb.europa.eu/paym/target/tips/html/index.en.html" target="_blank" rel="noopener">TARGET Instant Payment Settlement (TIPS)</a>.</li>
+                    <li><a href="https://eur-lex.europa.eu/eli/reg/2024/886/oj" target="_blank" rel="noopener">Regulation (EU) 2024/886 on instant credit transfers in euro</a>, EUR-Lex.</li>
+                </ul>
+            </section>
+
         </article>
     </main>
 
