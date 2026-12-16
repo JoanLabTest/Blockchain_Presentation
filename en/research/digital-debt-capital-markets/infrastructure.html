@@ -158,6 +158,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
         }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
     <link rel="canonical" href="https://dcmcore.com/en/research/digital-debt-capital-markets/infrastructure.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/digital-debt-capital-markets/infrastructure.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/digital-debt-capital-markets/infrastructure.html" />
@@ -479,20 +503,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="lifecycle-step">
                 <span class="step-num">08</span>
                 <span class="step-title">Digital Redemption</span>
-                <p class="step-content">Instantaneous principal repayment and token burning at the maturity of the debt
+                <p class="step-content">Principal repayment and token burning at the maturity of the debt
                     instrument.</p>
             </div>
         </section>
 
-        <div class="notes-box" data-aos="fade-up">
-            <span class="notes-title"><i class="fas fa-microscope"></i> Institutional Insight</span>
-            <p class="notes-content">
-                Research from major institutional trial groups and market participants indicates that while the
-                infrastructure for
-                Steps 01-03 is mature, the industry's focus must shift toward Step 04 (Digital Settlement) to eliminate
-                settlement risk and enable T+0 issuance.
-            </p>
-        </div>
+
+        <section class="dd-sec" style="margin-top:0;margin-bottom:56px" data-aos="fade-up">
+            <h2>Where each stage stands (December 2026)</h2>
+            <p>The eight stages are not equally advanced. Some are settled by law or standards; others exist only in pilots. The table separates what is documented from what is still open.</p>
+            <table class="dd-tbl">
+                <thead><tr><th>Stage</th><th>Status</th><th>Public evidence</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Stage"><strong>01–02 Terms and documentation</strong></td><td data-label="Status">Standard available; legal documents still drafted conventionally.</td><td data-label="Evidence">ICMA's Bond Data Taxonomy, first released in March 2023, reached version 2.0 on 27 April 2026.</td></tr>
+                    <tr><td data-label="Stage"><strong>03 Register</strong></td><td data-label="Status">Legally possible in several jurisdictions.</td><td data-label="Evidence">Germany's eWpG (2021) created crypto securities registers; Switzerland's DLT Act (2021) introduced ledger-based securities; the EU DLT Pilot Regime applies since 23 March 2023.</td></tr>
+                    <tr><td data-label="Stage"><strong>04 Settlement</strong></td><td data-label="Status">The main open question: pilots, not routine operation.</td><td data-label="Evidence">EIB 2021 bond settled against experimental Banque de France tokens; Eurosystem exploratory work in 2024; Swiss National Bank's Helvetia pilot with wholesale CBDC.</td></tr>
+                    <tr><td data-label="Stage"><strong>05 Custody</strong></td><td data-label="Status">Regulated activity; key management is the core operational risk.</td><td data-label="Evidence">In Germany, crypto custody and crypto securities registry are licensed activities supervised by BaFin.</td></tr>
+                    <tr><td data-label="Stage"><strong>06 Secondary trading</strong></td><td data-label="Status">Least developed stage.</td><td data-label="Evidence">The Pilot Regime allows DLT trading venues and settlement systems, but public data on secondary trading of DLT bonds remains scarce.</td></tr>
+                    <tr><td data-label="Stage"><strong>07 Coupons</strong></td><td data-label="Status">Simple for fixed coupons; floating rates need a calculation agent or oracle.</td><td data-label="Evidence">See the <a href="smart-bond-contracts.html">smart bond contracts</a> lifecycle table.</td></tr>
+                    <tr><td data-label="Stage"><strong>08 Redemption</strong></td><td data-label="Status">Technically simple once the cash leg is available on the ledger.</td><td data-label="Evidence">Funding the redemption remains the issuer's legal obligation, whatever the ledger does.</td></tr>
+                </tbody>
+            </table>
+
+            <h2 style="margin-top:48px">Which money settles the cash leg?</h2>
+            <table class="dd-tbl">
+                <thead><tr><th>Settlement asset</th><th>Risk on the asset</th><th>Availability on DLT</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Asset"><strong>Wholesale central bank money</strong></td><td data-label="Risk">No credit risk on the settlement asset itself.</td><td data-label="Availability">Pilots and trials only (Eurosystem, Swiss National Bank); CPMI-IOSCO Principle 9 favours it where practical and available.</td></tr>
+                    <tr><td data-label="Asset"><strong>Tokenized deposits</strong></td><td data-label="Risk">Claim on a commercial bank, under banking supervision and deposit rules.</td><td data-label="Availability">Offered by some banks on their own platforms; deposits are excluded from MiCA's scope.</td></tr>
+                    <tr><td data-label="Asset"><strong>Stablecoins</strong></td><td data-label="Risk">Claim on the issuer and its reserves.</td><td data-label="Availability">Widely available on public ledgers; regulated in the EU as e-money tokens under MiCA and in the US under the GENIUS Act (signed 18 July 2025).</td></tr>
+                </tbody>
+            </table>
+        </section>
 
         <a href="./" style="color:var(--accent-blue); text-decoration:none; font-weight:600;"><i
                 class="fas fa-chevron-left"></i> Back to Digital DCM Hub</a>
