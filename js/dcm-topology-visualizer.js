@@ -283,7 +283,7 @@ class DCMTopologyVisualizer {
         watermark.setAttribute("y", wY);
         watermark.setAttribute("class", "topo-watermark-text");
         watermark.setAttribute("text-anchor", "end");
-        watermark.textContent = `DCM CORE INSTITUTE • DOI: 10.5281/dcm.topo.${this.topicalId.toLowerCase()} • ${currentYear} PROPRIETARY RESEARCH`;
+        watermark.textContent = `DCM CORE • ${currentYear}`;
         this.nodeLayer.appendChild(watermark);
     }
 

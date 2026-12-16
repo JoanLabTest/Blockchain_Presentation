@@ -11,8 +11,8 @@
     <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>TARGET2 Weekend Friction: Settlement Latency &amp; Liquidity Spikes</title>
-    <meta name="description" content="Analyse empirical telemetry on TARGET2 weekend payment frictions, RT1 settlement latency spikes, and capital buffers under Basel III liquidity coverage rules." />
+    <title>T2 (ex-TARGET2) at Weekends: What Closes, What Stays Open | DCM Core</title>
+    <meta name="description" content="Explainer: the Eurosystem&#x27;s T2 RTGS is closed at weekends and on TARGET holidays, while TIPS and RT1 run 24/7. What this means for liquidity and for 24/7 tokenized settlement." />
     <link rel="canonical" href="https://dcmcore.com/en/research/desk-notes/target2-weekend-liquidity.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/desk-notes/target2-weekend-liquidity.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/desk-notes/target2-weekend-liquidity.html" />
@@ -20,22 +20,17 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Report",
-  "headline": "TARGET2 Weekend Friction: Settlement Latency & Liquidity Spikes",
-  "description": "Telemetry analysis of weekend settlement liquidity frictions in TARGET2 payment rails and RT1 latency.",
+  "@type": "Article",
+  "headline": "T2 (ex-TARGET2) at weekends: what closes, what stays open",
+  "description": "Explainer: the Eurosystem's T2 RTGS is closed at weekends and on TARGET holidays, while TIPS and RT1 run 24/7. What this means for liquidity and for 24/7 tokenized settlement.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-16",
   "author": {
     "@type": "Organization",
-    "name": "DCM Core Institute",
+    "name": "DCM Core",
     "@id": "https://dcmcore.com/#organization"
   },
-  "publisher": {
-    "@type": "Organization",
-    "name": "DCM Core Institute",
-    "@id": "https://dcmcore.com/#organization"
-  },
-  "datePublished": "2026-04-18",
-  "inLanguage": "en",
-  "dateModified": "2026-04-18"
+  "mainEntityOfPage": "https://dcmcore.com/en/research/desk-notes/target2-weekend-liquidity.html"
 }
 </script>
     
@@ -161,15 +156,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DCM Core Institute">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="TARGET2 Weekend Friction: Settlement Latency &amp; Liquidity Spikes">
-    <meta property="og:description" content="Analyse empirical telemetry on TARGET2 weekend payment frictions, RT1 settlement latency spikes, and capital buffers under Basel III liquidity coverage rules.">
+    <meta property="og:title" content="T2 (ex-TARGET2) at Weekends: What Closes, What Stays Open | DCM Core">
+    <meta property="og:description" content="Explainer: the Eurosystem&#x27;s T2 RTGS is closed at weekends and on TARGET holidays, while TIPS and RT1 run 24/7. What this means for liquidity and for 24/7 tokenized settlement.">
     <meta property="og:url" content="https://dcmcore.com/en/research/desk-notes/target2-weekend-liquidity.html">
     <meta property="og:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TARGET2 Weekend Friction: Settlement Latency &amp; Liquidity Spikes">
-    <meta name="twitter:description" content="Analyse empirical telemetry on TARGET2 weekend payment frictions, RT1 settlement latency spikes, and capital buffers under Basel III liquidity coverage rules.">
+    <meta name="twitter:title" content="T2 (ex-TARGET2) at Weekends: What Closes, What Stays Open | DCM Core">
+    <meta name="twitter:description" content="Explainer: the Eurosystem&#x27;s T2 RTGS is closed at weekends and on TARGET holidays, while TIPS and RT1 run 24/7. What this means for liquidity and for 24/7 tokenized settlement.">
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -394,41 +389,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </nav>
 
-    <div class="desk-note-container" style="background:#0f172a; padding:30px; border-radius:8px; border:1px solid rgba(255,255,255,0.05);">
-        <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#64748b; margin-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
-            SETTLEMENT DESK NOTE // REF: DN-2026-04 // CLASSIFICATION: INTERNAL-DISTRIBUTION // DATE: 18 APR 2026
-        </div>
-        
-        <h1 style="font-family:'Outfit', sans-serif; font-size:26px; font-weight:800; color:#fff; margin-bottom:20px; line-height:1.2;">TARGET2 Weekend Settlement Frictions: Empirical Telemetry</h1>
-
-        <p style="font-size:15px; line-height:1.6; color:#cbd5e1; margin-bottom:15px;">
-            <strong>Observation:</strong> Telemetry captured during weekend clearing cycles reveals a operational gap between continuous, 24/7 tokenized asset settlement channels and traditional TARGET2 liquidity accounts. The bottleneck occurs at the retail sweep interface during high-volume periods.
-        </p>
-
-        <div style="background:rgba(59,130,246,0.05); border-left:3px solid #3b82f6; padding:12px 16px; font-family:'JetBrains Mono', monospace; font-size:13px; color:#93c5fd; margin-bottom:20px;">
-            SCT Inst / RT1 Telemetry: Peak latency reached 412ms on Saturday at 14:00 CET, compared to a baseline average of 15ms on weekdays. TARGET2 liquidity exposure gap measured at 0.14 bps.
-        </div>
-
-        <p style="font-size:15px; line-height:1.6; color:#cbd5e1; margin-bottom:20px;">
-            <strong>Analysis:</strong> Direct funding via TARGET2 remains closed over the weekend. Automated sweep algorithms designed for Tier-1 LCR buffering faced operational dry-spells of up to 45 minutes before secondary clearing routes activated. This suggests that wholesale DvP settlement utilizing off-ledger cash legs introduces an asynchronous queuing risk that cannot be resolved solely via DLT performance upgrades.
-        </p>
-
-        <div style="margin-top: 30px; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 20px;">
-            <p style="font-size:13px; font-family:'JetBrains Mono', monospace; color:#94a3b8; margin-bottom:10px;">
-                // UNRECONCILED DESK SCRIBBLER NOTES (PRE-RECONCILIATION):
-            </p>
-            <p style="font-size:14px; line-height:1.6; color:#a1a1aa; font-style:italic; margin-bottom:15px;">
-                "There is a severe telemetry data gap on Saturday morning between 02:00 and 04:00 CET. Direct participant node maintenance at [redacted participant] went offline, leaving our telemetry logs for this interval unverified. Desk remains divided on whether the 412ms spike is a structural queuing bottleneck or simply localized ISP routing failure. Under stress conditions, we cannot confirm stable convergence parameters."
-            </p>
-            <p style="font-size:13px; line-height:1.6; color:#71717a; font-family:'JetBrains Mono', monospace; margin:0;">
-                - NOTE (J.L.): Need to check if EBA Clearing actually processed the 03:15 batch or if it rolled over. The private feeds conflict directly with the official Eurosystem operational timeline. Still unreconciled.
-            </p>
-        </div>
-
-        <div style="background:rgba(245, 158, 11, 0.05); border:1px dashed rgba(245, 158, 11, 0.2); padding:15px; border-radius:6px; font-size:13px; color:#94a3b8; line-height:1.5; margin-top:30px;">
-            <strong>Methodology & Data Limitations:</strong> 
-            This telemetry is limited to public EBA RT1 batch settlement flows and does not capture bespoke bilateral liquidity sweeps or private OTC funding windows. Latency spikes may be influenced by systemic ISP routing issues or localized node failures. The sample reflects a single isolated weekend cycle and should not be used as a structural trend model without historical calibration.
-        </div>
+    <div class="desk-note-container" style="background:#0f172a; padding:30px; border-radius:8px; border:1px solid rgba(255,255,255,0.05); max-width:860px; margin:40px auto;">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#64748b; margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">EXPLAINER • UPDATED 16 DECEMBER 2026 • BASED ON PUBLIC SOURCES</div>
+        <h1 style="font-family:'Outfit', sans-serif; font-size:26px; font-weight:800; color:#fff; margin-bottom:20px; line-height:1.2;">T2 (ex-TARGET2) at weekends: what closes, what stays open</h1>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">T2 is the Eurosystem's real-time gross settlement (RTGS) system for large-value euro payments in central bank money. It replaced TARGET2 on 20 March 2023. T2 operates on TARGET business days only: it is closed on Saturdays, Sundays and TARGET holidays.</p>
+        <table style="width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 20px 0; background:#090d16; border:1px solid rgba(16,185,129,0.15);"><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">System</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">T2 (RTGS), operated by the Eurosystem</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Replaced TARGET2</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">20 March 2023</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Closed</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">Saturdays, Sundays and TARGET holidays: 1 January, Good Friday, Easter Monday, 1 May, 25 and 26 December</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Open 24/7</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">TIPS (Eurosystem) and RT1 (EBA CLEARING) instant payment systems</td></tr></table>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">What stays open</h2>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">Instant payments continue at weekends through TIPS and RT1, which operate 24 hours a day, every day. Their liquidity, however, is managed in central bank money via T2: while T2 is closed, banks cannot move new central bank liquidity into these systems. They have to fund their positions before T2 closes on Friday or before a holiday.</p>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">Why it matters for tokenized settlement</h2>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">Delivery-versus-payment against central bank money in T2 cannot settle while T2 is closed. A tokenized market that trades 24/7 therefore needs another cash leg at weekends: prefunded instant payment accounts, tokenized commercial bank money or stablecoins, or future DLT settlement in central bank money such as the Eurosystem's <a href="/en/research/ecb-pontes-wholesale-cbdc-2026.html" style="color:#10b981;">Pontes</a>. See also our explainers on <a href="/en/research/target2-explained.html" style="color:#10b981;">TARGET2</a> and <a href="/en/research/market-memos/eba-rt1-latency.html" style="color:#10b981;">RT1</a>.</p>
+        <p style="font-size:12px; line-height:1.6; color:#64748b; border-top:1px dashed rgba(255,255,255,0.1); padding-top:14px; margin-top:24px;">Correction: an earlier version of this page was presented as an internal desk note with weekend latency and liquidity-premium figures. DCM Core does not collect such telemetry; those figures were not real and have been removed.</p>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">Sources</h2><ul style="font-size:13px; line-height:1.6; color:#94a3b8; padding-left:18px;"><li style="margin-bottom:6px;"><a href="https://www.ecb.europa.eu/paym/target/t2/html/index.en.html" target="_blank" rel="noopener" style="color:#10b981;">ECB: T2 (RTGS)</a></li><li style="margin-bottom:6px;"><a href="https://www.ecb.europa.eu/paym/target/tips/html/index.en.html" target="_blank" rel="noopener" style="color:#10b981;">ECB: TARGET Instant Payment Settlement (TIPS)</a></li><li style="margin-bottom:6px;"><a href="https://www.ebaclearing.eu/services-instant-payments/rt1-sct-inst/" target="_blank" rel="noopener" style="color:#10b981;">EBA CLEARING: RT1 SCT Inst overview</a></li></ul>
     </div>
 
                                                         <footer class="super-footer">
