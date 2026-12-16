@@ -101,6 +101,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             h1 { font-size: 34px; }
         }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
 <link href="../../../css/navigation-hub.css" rel="stylesheet" />
     <script src="../../../js/navigation-hub.js"></script>
 
@@ -389,10 +413,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <!-- CODE ANALOGY -->
         <div class="code-box" data-aos="fade-up">
             <span class="kw">contract</span> <span class="fn">SmartBond</span> {<br>
-            &nbsp;&nbsp;<span class="comment">// Paramètres immuables de l'obligation</span><br>
+            &nbsp;&nbsp;<span class="comment">// Pseudocode illustratif – non audité, valeurs fictives</span><br>
             &nbsp;&nbsp;<span class="kw">uint256</span> <span class="str">principal</span> = 10_000_000; <span class="comment">// 10M EUR</span><br>
             &nbsp;&nbsp;<span class="kw">uint256</span> <span class="str">couponRate</span> = 450; <span class="comment">// 4.50% annuel</span><br>
-            &nbsp;&nbsp;<span class="kw">uint256</span> <span class="str">maturityDate</span> = 1893456000; <span class="comment">// 15 juin 2030</span><br>
+            &nbsp;&nbsp;<span class="kw">uint256</span> <span class="str">maturityDate</span> = 1893456000; <span class="comment">// 1er janv. 2030, 00:00 UTC</span><br>
             &nbsp;&nbsp;<span class="kw">address</span> <span class="str">settlementToken</span>; <span class="comment">// Tokenized Deposit / wCBDC</span><br>
             <br>
             &nbsp;&nbsp;<span class="fn">function</span> <span class="str">payCoupon</span>() <span class="kw">external</span> {<br>
@@ -410,17 +434,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-coins"></i></div>
                     <div class="feature-title">Paiement Automatique des Coupons</div>
-                    <p class="feature-desc">Déclenchement automatique des flux d'intérêts aux dates prédéfinies. Zéro intervention humaine, zéro risque d'erreur de réconciliation.</p>
+                    <p class="feature-desc">Déclenchement automatique des flux d'intérêts aux dates prédéfinies. Moins d'interventions manuelles et moins de rapprochements entre agent payeur, teneur de registre et conservateurs.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-id-badge"></i></div>
                     <div class="feature-title">KYC/AML On-Chain (ERC-3643)</div>
-                    <p class="feature-desc">Les règles de conformité (liste investisseurs autorisés, restrictions de juridiction) sont encodées directement dans le contrat — non contournables.</p>
+                    <p class="feature-desc">Les règles de conformité (liste investisseurs autorisés, restrictions de juridiction) sont encodées directement dans le contrat, qui refuse tout transfert non conforme.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
                     <div class="feature-title">Transfert de Propriété Atomique</div>
-                    <p class="feature-desc">Le titre et le paiement s'échangent simultanément (DvP) en une seule transaction cryptographiquement prouvée. T+0 garanti par le protocole.</p>
+                    <p class="feature-desc">Le titre et le paiement s'échangent simultanément (DvP) en une seule transaction cryptographiquement prouvée. Le règlement est simultané lorsque titre et espèces sont sur le même registre ; sinon, un mécanisme de déclenchement relie les deux jambes.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-fire-flame-curved"></i></div>
@@ -430,19 +454,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </section>
 
-        <!-- INSIGHT -->
-        <div class="insight-box" data-aos="fade-up">
-            "Les institutions bancaires européennes ayant participé aux essais DLT soulignent que la véritable valeur des Smart Bond Contracts n'est pas dans l'économie des coûts de traitement immédiate, mais dans l'élimination du risque opérationnel invisible qui s'accumule dans les workflows d'approbation manuelle."
-            <cite>— Synthèse des retours d'expérience, ECB DLT Trials 2024</cite>
-        </div>
-
         <!-- SECTION 2 : RISQUES -->
         <section data-aos="fade-up">
             <h2><span style="color:#ef4444;">Risques Spécifiques</span> aux Smart Bond Contracts</h2>
             <p>La programmabilité ne supprime pas le risque — elle le transforme. Les institutions doivent adopter une approche de <strong style="color:#fff;">Model Risk Management (MRM)</strong> spécifique aux contrats intelligents.</p>
 
             <div class="risk-warning">
-                <p style="margin:0; font-size:15px;"><strong>⚠ Bug Risk :</strong> Un bug dans le code du contrat peut déclencher des paiements incorrects ou bloquer irrévocablement des fonds. L'audit formalisé par des tiers est obligatoire avant tout déploiement en production institutionnelle.</p>
+                <p style="margin:0; font-size:15px;"><strong>⚠ Bug Risk :</strong> Un bug dans le code du contrat peut déclencher des paiements incorrects ou bloquer irrévocablement des fonds. L'audit formalisé par des tiers est indispensable avant tout déploiement en production institutionnelle.</p>
             </div>
             <div class="risk-warning" style="border-color: #f59e0b; background: rgba(245,158,11,0.06);">
                 <p style="margin:0; font-size:15px;"><strong style="color:#f59e0b;">⚠ Oracle Risk :</strong> Les SBC dépendent de données externes (taux de référence, pricing) via des "oracles". Un oracle compromis peut introduire des données erronées dans une exécution automatique.</p>
@@ -451,6 +469,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <p style="margin:0; font-size:15px;"><strong style="color:#a855f7;">⚠ Immutabilité :</strong> Une fois déployé, le code est immuable. Les mécanismes de gouvernance pour corriger les contrats (proxy patterns, upgrade paths) doivent être prévus dès la conception.</p>
             </div>
         </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Cycle de vie : ce que le code fait, ce qui reste hors chaîne</h2>
+            <table class="dd-tbl">
+                <thead><tr><th>Événement</th><th>Sur le registre</th><th>Hors chaîne</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Événement"><strong>Émission</strong></td><td data-label="Sur le registre">Création des unités pour les investisseurs servis, une fois le livre clos.</td><td data-label="Hors chaîne">Construction du livre d'ordres, prospectus ou documentation d'offre, avis juridiques.</td></tr>
+                    <tr><td data-label="Événement"><strong>Règlement primaire</strong></td><td data-label="Sur le registre">Livraison contre paiement si la jambe espèces est sur le même registre.</td><td data-label="Hors chaîne">La jambe espèces, si elle passe par un système de paiement classique.</td></tr>
+                    <tr><td data-label="Événement"><strong>Transferts</strong></td><td data-label="Sur le registre">Vérification de l'éligibilité (liste blanche, juridiction, blocage) avant chaque transfert.</td><td data-label="Hors chaîne">Les contrôles KYC eux-mêmes et les données de filtrage des sanctions.</td></tr>
+                    <tr><td data-label="Événement"><strong>Coupons</strong></td><td data-label="Sur le registre">Calcul et distribution du montant par unité à la date de paiement.</td><td data-label="Hors chaîne">Fixings de taux variables et ajustements de jours ouvrés, fournis par un agent de calcul ou un oracle.</td></tr>
+                    <tr><td data-label="Événement"><strong>Événements et défaut</strong></td><td data-label="Sur le registre">Gel des positions, enregistrement des votes des porteurs.</td><td data-label="Hors chaîne">La constatation juridique d'un cas de défaut.</td></tr>
+                    <tr><td data-label="Événement"><strong>Remboursement</strong></td><td data-label="Sur le registre">Paiement du principal et destruction des unités.</td><td data-label="Hors chaîne">Le financement du montant de remboursement par l'émetteur.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Standards utilisés</h2>
+            <ul class="dd-list">
+                <li><strong>ERC-3643 (T-REX)</strong> : standard de jeton à accès restreint sur registres EVM ; chaque transfert est validé par un registre d'identité et des règles de conformité.</li>
+                <li><strong>Bond Data Taxonomy de l'ICMA</strong> : description commune et lisible par machine des termes d'une obligation, réutilisable d'une plateforme à l'autre.</li>
+                <li><strong>Identifiants ISO</strong> : ISIN (ISO 6166) pour le titre, CFI (ISO 10962) pour sa classification, LEI (ISO 17442) pour l'émetteur, DTI (ISO 24165) pour le jeton.</li>
+            </ul>
+            <div class="dd-note">Exemple public : l'obligation numérique de 100&nbsp;M€ de la BEI (avril 2021) a été enregistrée et réglée sur Ethereum, la jambe espèces utilisant des jetons numériques expérimentaux de banque centrale émis par la Banque de France.</div>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Sources</h2>
+            <ul class="dd-src">
+                <li>Banque européenne d'investissement, <a href="https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain" target="_blank" rel="noopener">communiqué sur sa première obligation numérique sur blockchain publique</a>, 27 avril 2021.</li>
+                <li>Règlement (UE) 2022/858 sur un régime pilote pour les infrastructures de marché DLT, <a href="https://eur-lex.europa.eu/eli/reg/2022/858/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+                <li>Loi allemande sur les titres électroniques (eWpG), <a href="https://www.gesetze-im-internet.de/ewpg/" target="_blank" rel="noopener">gesetze-im-internet.de</a>.</li>
+                <li>CPMI-IOSCO, <a href="https://www.bis.org/cpmi/publ/d101.htm" target="_blank" rel="noopener">Principes pour les infrastructures de marchés financiers</a>, avril 2012 (principes 9 et 12).</li>
+                <li><a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">ERC-3643 : T-REX – Token for Regulated EXchanges</a>.</li>
+            </ul>
+            <p class="dd-src">Modèles détaillés : <a href="../../standards/blueprints/obligation-numerique.html">Blueprint obligation numérique</a> · <a href="../../standards/blueprints/monnaie-programmable.html">Blueprint monnaie programmable</a>.</p>
+        </section>
+
 
         <!-- CROSS-LINKS -->
         <div style="padding-top: 60px; border-top: 1px solid rgba(255,255,255,0.06);" data-aos="fade-up">

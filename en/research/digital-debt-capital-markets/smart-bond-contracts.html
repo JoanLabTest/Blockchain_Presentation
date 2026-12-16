@@ -170,6 +170,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
         }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
     <link rel="canonical" href="https://dcmcore.com/en/research/digital-debt-capital-markets/smart-bond-contracts.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/digital-debt-capital-markets/smart-bond-contracts.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/digital-debt-capital-markets/smart-bond-contracts.html" />
@@ -446,57 +470,84 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </p>
         </header>
 
-        <div class="feature-box" data-aos="fade-up">
-            <div class="feature-icon"><i class="fas fa-database"></i></div>
-            <div>
-                <h2 class="feature-title">Single Source of Bond Data</h2>
-                <p class="feature-desc">By housing both static data (legal terms) and dynamic state (coupon balances) in
-                    a single contract, market participants eliminate the need for cumbersome reconciliations between
-                    multiple systems.</p>
-            </div>
-        </div>
 
-        <div class="feature-box" data-aos="fade-up" data-aos-delay="100">
-            <div class="feature-icon"><i class="fas fa-magic"></i></div>
-            <div>
-                <h2 class="feature-title">Orchestrated Lifecycle Automation</h2>
-                <p class="feature-desc">The SBC automatically manages the transition through the 8 stages of the bond
-                    lifecycle, ensuring that corporate actions, interest payments, and redemptions occur instantaneously
-                    upon trigger events.</p>
-            </div>
-        </div>
+        <section class="dd-sec" style="margin-top:0" data-aos="fade-up">
+            <h2>What the contract holds</h2>
+            <p>A smart bond contract combines three things that are spread across several systems in a conventional issue:</p>
+            <ul class="dd-list">
+                <li><strong>Static terms</strong>: identifiers (ISIN, DTI), currency, denomination, coupon schedule, day-count convention, maturity.</li>
+                <li><strong>Dynamic state</strong>: holder balances, coupons paid, frozen positions, redemption status.</li>
+                <li><strong>Roles and permissions</strong>: issuer, registrar, paying or calculation agent, and the rules that decide who may hold or receive the bond.</li>
+            </ul>
+            <p>Holding these in one place reduces the reconciliation work between registrar, paying agent and custodians. It does not remove the legal documentation, which still defines what the code is supposed to do.</p>
+        </section>
 
         <div class="sbc-logic-block" data-aos="fade-up">
             <div class="code-header">
-                <span>// Conceptual Smart Bond Logic</span>
-                <span>v1.0.ddcm</span>
+                <span>// Illustrative pseudocode – not audited, not a real security</span>
+                <span>example</span>
             </div>
             <div class="code-content">
                 <span class="keyword">contract</span> SmartBond {<br>
-                &nbsp;&nbsp;<span class="comment">// Global identifiers</span><br>
-                &nbsp;&nbsp;string <span class="keyword">public</span> isin = <span
-                    class="string">"DZB-2026-TOKEN"</span>;<br>
-                &nbsp;&nbsp;uint256 <span class="keyword">public</span> maturity = 1.1124800;<br><br>
-
-                &nbsp;&nbsp;<span class="comment">// Automated Coupon logic</span><br>
-                &nbsp;&nbsp;<span class="keyword">function</span> triggerCouponPayment() <span
-                    class="keyword">external</span> {<br>
+                &nbsp;&nbsp;<span class="comment">// Set once at issuance (placeholder values)</span><br>
+                &nbsp;&nbsp;string <span class="keyword">public</span> isin = <span class="string">"XS0000000000"</span>; <span class="comment">// ISO 6166 format</span><br>
+                &nbsp;&nbsp;uint256 <span class="keyword">public</span> maturity = 1893456000; <span class="comment">// 1 Jan 2030, 00:00 UTC</span><br>
+                &nbsp;&nbsp;address <span class="keyword">public</span> cashToken; <span class="comment">// tokenized deposit, stablecoin or wholesale CBDC</span><br><br>
+                &nbsp;&nbsp;<span class="keyword">function</span> payCoupon() <span class="keyword">external</span> onlyPayingAgent {<br>
                 &nbsp;&nbsp;&nbsp;&nbsp;require(block.timestamp >= nextCouponDate);<br>
-                &nbsp;&nbsp;&nbsp;&nbsp;settlePayment(investorRegistry, amountPerToken);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// amount per unit comes from the terms or a calculation agent</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;distribute(cashToken, couponPerUnit);<br>
                 &nbsp;&nbsp;}<br>
                 }
             </div>
         </div>
 
-        <div class="feature-box" data-aos="fade-up" data-aos-delay="200">
-            <div class="feature-icon"><i class="fas fa-plug"></i></div>
-            <div>
-                <h2 class="feature-title">Modular Multi-Ledger Support</h2>
-                <p class="feature-desc">Modern SBC architectures prioritize interoperability, allowing the bond logic to
-                    interact with external cash ledgers (Wholesale CBDC, stablecoins) for atomic Delivery vs. Payment
-                    (DvP).</p>
-            </div>
-        </div>
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Lifecycle: what code can do, what stays off-chain</h2>
+            <table class="dd-tbl">
+                <thead><tr><th>Event</th><th>On the ledger</th><th>Still off-chain</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Event"><strong>Issuance</strong></td><td data-label="On the ledger">Mint units to allocated investors once the book closes.</td><td data-label="Off-chain">Bookbuilding, prospectus or offering documents, legal opinions.</td></tr>
+                    <tr><td data-label="Event"><strong>Primary settlement</strong></td><td data-label="On the ledger">Delivery versus payment if the cash leg is on the same ledger.</td><td data-label="Off-chain">The cash leg, when it is paid through a conventional payment system.</td></tr>
+                    <tr><td data-label="Event"><strong>Transfers</strong></td><td data-label="On the ledger">Check eligibility (allowlist, jurisdiction, lock-up) before each transfer.</td><td data-label="Off-chain">KYC checks themselves and sanctions screening data.</td></tr>
+                    <tr><td data-label="Event"><strong>Coupons</strong></td><td data-label="On the ledger">Compute and distribute the amount per unit on the payment date.</td><td data-label="Off-chain">Floating-rate fixings and business-day adjustments, supplied by a calculation agent or an oracle.</td></tr>
+                    <tr><td data-label="Event"><strong>Events and default</strong></td><td data-label="On the ledger">Freeze positions, record bondholder votes.</td><td data-label="Off-chain">The legal finding that an event of default has occurred.</td></tr>
+                    <tr><td data-label="Event"><strong>Redemption</strong></td><td data-label="On the ledger">Pay principal and burn the units.</td><td data-label="Off-chain">Funding of the redemption amount by the issuer.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Standards in use</h2>
+            <ul class="dd-list">
+                <li><strong>ERC-3643 (T-REX)</strong>: permissioned token standard on EVM ledgers; transfers are validated against an identity registry and compliance rules.</li>
+                <li><strong>ICMA Bond Data Taxonomy</strong>: a common, machine-readable description of a bond's terms, intended to be reused across platforms.</li>
+                <li><strong>ISO identifiers</strong>: ISIN (ISO 6166) for the security, CFI (ISO 10962) for its classification, LEI (ISO 17442) for the issuer, DTI (ISO 24165) for the token.</li>
+            </ul>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Risks that move into the code</h2>
+            <ul class="dd-list">
+                <li><strong>Bugs</strong>: a coding error can mis-pay coupons or lock funds. Independent audits and formal testing are standard practice before production use.</li>
+                <li><strong>Oracles</strong>: any external data, such as a reference rate, becomes an input whose integrity must be governed.</li>
+                <li><strong>Keys</strong>: issuer and agent keys control minting and freezing; their custody is an operational risk in its own right.</li>
+                <li><strong>Upgrades</strong>: upgradeable contracts allow fixes but also allow changes to terms; who may upgrade, and how, must match the bond documentation.</li>
+                <li><strong>Legal finality</strong>: the state on the ledger only matters if the applicable law recognises it as the register.</li>
+            </ul>
+        </section>
+
+        <section class="dd-sec" data-aos="fade-up">
+            <h2>Sources</h2>
+            <ul class="dd-src">
+                <li>European Investment Bank, <a href="https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain" target="_blank" rel="noopener">“EIB issues its first ever digital bond on a public blockchain”</a>, 27 April 2021.</li>
+                <li>Regulation (EU) 2022/858 on a pilot regime for market infrastructures based on DLT, <a href="https://eur-lex.europa.eu/eli/reg/2022/858/oj" target="_blank" rel="noopener">EUR-Lex</a>.</li>
+                <li>Gesetz über elektronische Wertpapiere (eWpG), <a href="https://www.gesetze-im-internet.de/ewpg/" target="_blank" rel="noopener">gesetze-im-internet.de</a>.</li>
+                <li>CPMI-IOSCO, <a href="https://www.bis.org/cpmi/publ/d101.htm" target="_blank" rel="noopener">Principles for financial market infrastructures</a>, April 2012 (Principles 9 and 12).</li>
+                <li><a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">ERC-3643: T-REX – Token for Regulated EXchanges</a>.</li>
+            </ul>
+            <p class="dd-src">Worked templates: <a href="../../standards/blueprints/digital-bond.html">Digital bond blueprint</a> · <a href="../../standards/blueprints/programmable-money.html">Programmable money blueprint</a>.</p>
+        </section>
 
         <p style="text-align: center; margin-top: 60px;">
             <a href="./" style="color:var(--accent-blue); text-decoration:none; font-weight:600;"><i
