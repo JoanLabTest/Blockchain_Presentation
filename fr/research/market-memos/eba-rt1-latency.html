@@ -11,8 +11,8 @@
     <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Latence EBA RT1 : Risques de Règlement Instantané SEPA | DCM Core</title>
-    <meta name="description" content="Accédez à l'audit de latence EBA Clearing RT1. Analysez l'impact des délais de règlement instantané SEPA sur la liquidité et l'arbitrage DLT." />
+    <title>EBA CLEARING RT1 : comment se règlent les paiements instantanés en euro | DCM Core</title>
+    <meta name="description" content="Note explicative sur RT1 d&#x27;EBA CLEARING : fonctionnement 24 h/24 depuis 2017, règle des 10 secondes pour les virements instantanés, TIPS, et rôle des horaires de T2 dans la liquidité." />
     
     <!-- Open Graph -->
     
@@ -21,24 +21,21 @@
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/market-memos/eba-rt1-latency.html" />
     <link rel="alternate" hreflang="x-default" href="https://dcmcore.com/fr/research/market-memos/eba-rt1-latency.html" />
 <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Dataset",
-      "name": "Dataset des Pics de Latence EBA RT1 en 2026",
-      "description": "Données quantitatives de latence du système de compensation EBA Clearing RT1, analysant l'asynchronisme du règlement instantané SEPA par rapport aux registres DLT.",
-      "url": "https://dcmcore.com/fr/research/market-memos/eba-rt1-latency.html",
-      "creator": {
-        "@type": "Organization",
-        "name": "DCM Core Institute",
-        "@id": "https://dcmcore.com/#organization"
-      },
-      "variableMeasured": [
-        "Latence RT1 99ème Centile",
-        "Pics de Règlement Instantané",
-        "Asynchronisme du Règlement Atomique"
-      ]
-    }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "EBA CLEARING RT1 : comment se règlent les paiements instantanés en euro",
+  "description": "Note explicative sur RT1 d'EBA CLEARING : fonctionnement 24 h/24 depuis 2017, règle des 10 secondes pour les virements instantanés, TIPS, et rôle des horaires de T2 dans la liquidité.",
+  "inLanguage": "fr",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "DCM Core",
+    "@id": "https://dcmcore.com/#organization"
+  },
+  "mainEntityOfPage": "https://dcmcore.com/fr/research/market-memos/eba-rt1-latency.html"
+}
+</script>
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com?display=swap" rel="preconnect" />
@@ -138,15 +135,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DCM Core Institute">
     <meta property="og:locale" content="fr_FR">
-    <meta property="og:title" content="Latence EBA RT1 : Risques de Règlement Instantané SEPA | DCM Core">
-    <meta property="og:description" content="Accédez à l&#x27;audit de latence EBA Clearing RT1. Analysez l&#x27;impact des délais de règlement instantané SEPA sur la liquidité et l&#x27;arbitrage DLT.">
+    <meta property="og:title" content="EBA CLEARING RT1 : comment se règlent les paiements instantanés en euro | DCM Core">
+    <meta property="og:description" content="Note explicative sur RT1 d&#x27;EBA CLEARING : fonctionnement 24 h/24 depuis 2017, règle des 10 secondes pour les virements instantanés, TIPS, et rôle des horaires de T2 dans la liquidité.">
     <meta property="og:url" content="https://dcmcore.com/fr/research/market-memos/eba-rt1-latency.html">
     <meta property="og:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Latence EBA RT1 : Risques de Règlement Instantané SEPA | DCM Core">
-    <meta name="twitter:description" content="Accédez à l&#x27;audit de latence EBA Clearing RT1. Analysez l&#x27;impact des délais de règlement instantané SEPA sur la liquidité et l&#x27;arbitrage DLT.">
+    <meta name="twitter:title" content="EBA CLEARING RT1 : comment se règlent les paiements instantanés en euro | DCM Core">
+    <meta name="twitter:description" content="Note explicative sur RT1 d&#x27;EBA CLEARING : fonctionnement 24 h/24 depuis 2017, règle des 10 secondes pour les virements instantanés, TIPS, et rôle des horaires de T2 dans la liquidité.">
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -370,80 +367,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </nav>
 
-    <div class="memo-container">
-        <header class="memo-header" style="border-bottom:2px solid #10b981; padding-bottom:15px; margin-bottom:25px;">
-            <span class="memo-badge" style="background:rgba(239, 68, 68, 0.1); color:#ef4444; border:1px solid rgba(239, 68, 68, 0.2);">NOTE DE BUREAU INTERNE // CONFIDENTIEL</span>
-            <h1 class="memo-title">Analyse de Latence EBA RT1 &amp; Files d'Attente de Pointe</h1>
-            <div class="memo-meta">Date: Mai 2026 • Bureau: Télémesures de Règlement &amp; Opérations Liquidités • Réf: LN-RT1-042</div>
-        </header>
-
-        <div class="memo-content">
-            <p>
-                <strong>Observation du Bureau :</strong> Les indicateurs de latence de règlement EBA Clearing RT1 révèlent une dégradation significative des performances lors des pics quotidiens de liquidation. Cette note présente les données empiriques brutes au 99,9ème centile, en dehors des moyennes globales lissées publiées par l'institution.
-            </p>
-
-            <div class="memo-data" style="background:#090d16; border:1px solid rgba(16, 185, 129, 0.15); border-left:3px solid #10b981;">
-                <span class="memo-data-title">Latence RT1 au 99,9ème Centile (Période de Pointe)</span>
-                <span class="memo-data-value" style="color:#ef4444;">1 842 ms</span>
-                <span style="display:block; font-size:11px; color:#64748b; margin-top:5px; font-family:'JetBrains Mono';">Cible SLA de base : &lt; 500 ms</span>
-            </div>
-
-            <h3 style="font-family:'Outfit'; font-size:18px; color:#fff; margin-bottom:10px;">Télémesures de Latence Empirique</h3>
-            <p>
-                Lors de la fenêtre de compensation de détail de 16h30 à 17h00 CET, les tampons de messagerie des participants directs subissent une congestion de mémoire. Les télémesures montrent une divergence claire entre la finalité théorique des transferts et l'atomicité on-chain. Un délai de 1,8 seconde, bien qu'insignifiant pour le détail, introduit un décalage d'arbitrage asymétrique pour les teneurs de marché DLT utilisant des passerelles API reliées aux infrastructures historiques.
-            </p>
-
-            <div style="margin:25px 0; border:1px solid rgba(255,255,255,0.05); border-radius:6px; overflow:hidden;">
-                <table style="width:100%; border-collapse:collapse; font-size:12px; font-family:'JetBrains Mono';">
-                    <thead>
-                        <tr style="background:rgba(255,255,255,0.02);">
-                            <th style="padding:10px; text-align:left; color:#64748b;">FENÊTRE (CET)</th>
-                            <th style="padding:10px; text-align:left; color:#64748b;">LATENCE MOYENNE</th>
-                            <th style="padding:10px; text-align:left; color:#64748b;">99,9ème CENTILE</th>
-                            <th style="padding:10px; text-align:left; color:#64748b;">FILE D'ATTENTE</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="padding:10px;">09:00 - 10:00</td>
-                            <td style="padding:10px;">124 ms</td>
-                            <td style="padding:10px; color:#10b981;">340 ms</td>
-                            <td style="padding:10px;">Basse</td>
-                        </tr>
-                        <tr>
-                            <td style="padding:10px;">13:00 - 14:00</td>
-                            <td style="padding:10px;">245 ms</td>
-                            <td style="padding:10px; color:#f59e0b;">980 ms</td>
-                            <td style="padding:10px;">Moyenne</td>
-                        </tr>
-                        <tr style="background:rgba(239, 68, 68, 0.03);">
-                            <td style="padding:10px; font-weight:700;">16:30 - 17:00</td>
-                            <td style="padding:10px;">612 ms</td>
-                            <td style="padding:10px; color:#ef4444; font-weight:700;">1 842 ms</td>
-                            <td style="padding:10px; font-weight:700;">Haute (Congestion)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <p>
-                S'appuyer sur des files d'attente de messagerie historiques pour le trading programmatique de DVP expose les pupitres de négociation à un risque de slippage élevé. En croisant ces données avec les <a href="https://dcmcore.com/fr/research/desk-notes/target2-weekend-liquidity.html" style="color:#10b981">frictions de liquidité TARGET2 le week-end</a>, il est évident que le bridging asynchrone génère des déséquilibres de règlement.
-            </p>
-
-            <div style="margin:20px 0; padding:15px; background:rgba(0,0,0,0.2); border:1px solid rgba(255,255,255,0.05); font-family:'JetBrains Mono', monospace; font-size:12px; color:#a1a1aa; border-radius:4px; line-height:1.4;">
-                <span style="color:#ef4444; font-weight:700;">[FLUX BRUT NON CONCILIÉ - FEED_RT1_DEV_B]</span><br>
-                03:14:22.102 | SEQ_ID: 981123 | EBA_REF: RT1-SCT-012 | STATUS: PENDING_QUEUE<br>
-                03:15:02.404 | SEQ_ID: 981124 | EBA_REF: RT1-SCT-013 | STATUS: TIMEOUT (RELOADED)<br>
-                03:15:45.912 | SEQ_ID: 981125 | EBA_REF: RT1-SCT-014 | STATUS: CLEAR_SUCCESS<br>
-                <br>
-                <span style="color:#eab308;">* AVIS DE TÉLÉMESURE :</span> Des divergences d'interprétation critiques entre les rapports officiels de la BCE et nos flux de terminaux privés RT1 empêchent d'établir une courbe de convergence stable. Les données ci-dessus sont préliminaires et sujettes à validation lors des pics de volatilité.
-            </div>
-
-            <div style="background:rgba(245, 158, 11, 0.03); border:1px dashed rgba(245, 158, 11, 0.2); padding:15px; border-radius:6px; font-size:12px; color:#94a3b8; line-height:1.5; margin-top:20px; font-family:'JetBrains Mono';">
-                <strong>LIMITES DE TÉLÉMESURE :</strong>
-                Les données sont compilées par capture passive de paquets au niveau de passerelles sélectionnées. Les performances réelles dépendent de la vitesse des processeurs des participants, de la configuration du middleware local et des cartes d'accélération matérielle. EBA Clearing ne distribue pas de métriques millisecondes en temps réel aux participants indirects.
-            </div>
-        </div>
+    <div class="memo-container" style="background:#0f172a; padding:30px; border-radius:8px; border:1px solid rgba(255,255,255,0.05); max-width:860px; margin:40px auto;">
+        <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:#64748b; margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">NOTE EXPLICATIVE • MISE À JOUR LE 16 DÉCEMBRE 2026 • SOURCES PUBLIQUES</div>
+        <h1 style="font-family:'Outfit', sans-serif; font-size:26px; font-weight:800; color:#fff; margin-bottom:20px; line-height:1.2;">EBA CLEARING RT1 : comment se règlent les paiements instantanés en euro</h1>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">RT1 est le système paneuropéen de paiement instantané exploité par EBA CLEARING. Il fonctionne depuis le 21 novembre 2017 et traite les virements SEPA instantanés (SCT Inst) 24 heures sur 24, tous les jours de l'année. Selon EBA CLEARING, les transactions RT1 sont réglées en temps réel, avec finalité immédiate, en une seconde environ.</p>
+        <table style="width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 20px 0; background:#090d16; border:1px solid rgba(16,185,129,0.15);"><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Opérateur</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">EBA CLEARING</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">En service depuis</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">21 novembre 2017</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Horaires</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">24 h/24, 365 jours par an</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Schéma</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">Virement SEPA instantané (EPC)</td></tr><tr><th style="text-align:left; padding:8px 12px; color:#94a3b8; font-weight:600; border-bottom:1px solid rgba(255,255,255,0.06); width:42%;">Délai légal</th><td style="padding:8px 12px; color:#e2e8f0; border-bottom:1px solid rgba(255,255,255,0.06);">Fonds mis à disposition du bénéficiaire en 10 secondes (règlement (UE) 2024/886)</td></tr></table>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">Deux infrastructures de paiement instantané</h2>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">Les paiements instantanés en euro passent par deux infrastructures. RT1 est exploité par EBA CLEARING, un acteur privé. TIPS (TARGET Instant Payment Settlement), lancé par l'Eurosystème en novembre 2018, règle les paiements instantanés en monnaie de banque centrale. Les deux fonctionnent 24 h/24 et 7 j/7.</p>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">Pourquoi les horaires de T2 comptent encore</h2>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">Les systèmes de paiement instantané tournent en continu, mais la liquidité qui les alimente est gérée en monnaie de banque centrale via T2, le système de règlement brut en temps réel de l'Eurosystème (il a remplacé TARGET2 le 20 mars 2023). T2 est fermé le week-end et les jours fériés TARGET. Les participants doivent donc constituer assez de liquidité avant la fermeture de T2 pour couvrir les flux instantanés jusqu'à sa réouverture. Voir notre note sur <a href="/fr/research/desk-notes/target2-weekend-liquidity.html" style="color:#10b981;">T2 le week-end</a>.</p>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">Enjeu pour le règlement tokenisé</h2>
+        <p style="font-size:15px; line-height:1.7; color:#cbd5e1; margin:0 0 16px 0;">Un titre tokenisé peut en principe être réglé à toute heure. La contrainte vient de la jambe espèces : le règlement en monnaie de banque centrale dépend des horaires de T2, tandis que les rails de paiement instantané permettent des virements en monnaie commerciale 24 h/24, dans la limite de la liquidité disponible. Cet écart explique en partie les travaux des banques centrales sur le règlement DLT en monnaie de banque centrale, comme l'initiative <a href="/fr/research/bce-pontes-cbdc-wholesale-2026.html" style="color:#10b981;">Pontes</a> de l'Eurosystème.</p>
+        <p style="font-size:12px; line-height:1.6; color:#64748b; border-top:1px dashed rgba(255,255,255,0.1); padding-top:14px; margin-top:24px;">Correction : une version antérieure de cette page affichait des latences, des files d'attente et des journaux de messages présentés comme des mesures de DCM Core. DCM Core ne mesure pas le trafic RT1 ; ces chiffres n'étaient pas réels et ont été supprimés.</p>
+        <h2 style="font-family:'Outfit', sans-serif; font-size:18px; font-weight:700; color:#fff; margin:28px 0 12px 0;">Sources</h2><ul style="font-size:13px; line-height:1.6; color:#94a3b8; padding-left:18px;"><li style="margin-bottom:6px;"><a href="https://www.ebaclearing.eu/services-instant-payments/rt1-sct-inst/" target="_blank" rel="noopener" style="color:#10b981;">EBA CLEARING : présentation de RT1 SCT Inst</a></li><li style="margin-bottom:6px;"><a href="https://www.ecb.europa.eu/paym/target/tips/html/index.en.html" target="_blank" rel="noopener" style="color:#10b981;">BCE : TARGET Instant Payment Settlement (TIPS)</a></li><li style="margin-bottom:6px;"><a href="https://www.ecb.europa.eu/paym/target/t2/html/index.en.html" target="_blank" rel="noopener" style="color:#10b981;">BCE : T2 (RTGS)</a></li><li style="margin-bottom:6px;"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R0886" target="_blank" rel="noopener" style="color:#10b981;">Règlement (UE) 2024/886 relatif aux virements instantanés en euros</a></li><li style="margin-bottom:6px;"><a href="https://www.europeanpaymentscouncil.eu/what-we-do/epc-payment-schemes/sepa-instant-credit-transfer/sepa-instant-credit-transfer-rulebook" target="_blank" rel="noopener" style="color:#10b981;">EPC : rulebook SCT Inst</a></li></ul>
     </div>
 
                                                         <footer class="super-footer">
