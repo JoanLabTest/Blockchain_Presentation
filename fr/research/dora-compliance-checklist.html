@@ -180,6 +180,30 @@
         .breadcrumb { font-size: 12px; color: #475569; display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; }
         .breadcrumb a { color: #475569; text-decoration: none; }
     </style>
+    <style>
+        .dd-sec{margin:64px auto 0;max-width:900px;color:#94a3b8;font-size:16px;line-height:1.7}
+        .dd-sec h2{color:#fff;font-size:26px;margin:0 0 14px}
+        .dd-sec h3{color:#e2e8f0;font-size:18px;margin:22px 0 8px}
+        .dd-sec p{margin:0 0 14px}
+        .dd-sec strong{color:#e2e8f0}
+        .dd-sec a{color:#60a5fa}
+        .dd-tbl{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+        .dd-tbl th{text-align:left;color:#e2e8f0;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 8px;font-weight:600}
+        .dd-tbl td{border-bottom:1px solid rgba(255,255,255,.07);padding:10px 8px;vertical-align:top}
+        .dd-list{margin:0 0 14px;padding-left:20px}
+        .dd-list li{margin-bottom:8px}
+        .dd-note{border-left:3px solid #f59e0b;background:rgba(245,158,11,.06);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:16px 0}
+        .dd-src{font-size:14px}
+        .dd-src li{margin-bottom:6px}
+        @media (max-width:640px){
+            .dd-sec{padding:0 4px}
+            .dd-tbl thead{display:none}
+            .dd-tbl tr{display:block;border:1px solid rgba(255,255,255,.08);border-radius:10px;margin-bottom:12px;padding:6px 10px}
+            .dd-tbl td{display:block;border:0;padding:6px 0}
+            .dd-tbl td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:2px}
+        }
+    </style>
+
 
     <link href="../styles-megamenu.css" rel="stylesheet" />
     <link rel="stylesheet" href="/css/mobile-fixes.css">
@@ -450,7 +474,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <span><i class="far fa-calendar"></i> Publié le : 17 Mars 2026</span>
                 <span><i class="far fa-user"></i> Auteur : <a href="/fr/a-propos/charte-editoriale.html" style="color:var(--dora-accent); text-decoration:none;">DCM Core Institute</a></span>
             </div>
-            <p style="font-size: 20px; color: #94a3b8;">Préparation stratégique pour le Digital Operational Resilience Act (DORA).</p>
+            <p style="font-size: 20px; color: #94a3b8;">Une checklist pratique pour le règlement DORA, applicable depuis le 17 janvier 2025, avec les délais de notification en vigueur.</p>
         </header>
 
         <!-- PILLAR 1 -->
@@ -494,6 +518,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div class="check-box"><i class="fas fa-check"></i></div>
                     <div class="check-text">Établir des procédures d'escalade interne pour les incidents prioritaires.</div>
                 </div>
+                <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <div class="check-text">Être en mesure de notifier un incident majeur dans les 4 heures suivant sa classification (24 heures au plus après en avoir eu connaissance).</div>
+                </div>
             </div>
         </div>
 
@@ -511,6 +539,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="check-item" onclick="toggleCheck(this)">
                     <div class="check-box"><i class="fas fa-check"></i></div>
                     <div class="check-text">Réaliser des tests TLPT (Threat Led Penetration Testing) avancés pour les systèmes critiques.</div>
+                </div>
+                <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <div class="check-text">Si l'autorité compétente vous désigne, réaliser un TLPT au moins tous les trois ans (art. 26).</div>
                 </div>
             </div>
         </div>
@@ -530,10 +562,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div class="check-box"><i class="fas fa-check"></i></div>
                     <div class="check-text">S'assurer que des « stratégies de sortie » sont documentées pour tous les services externalisés critiques.</div>
                 </div>
+                <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box"><i class="fas fa-check"></i></div>
+                    <div class="check-text">Tenir à jour le registre d'informations sur tous les accords avec des prestataires tiers ICT (art. 28, par. 3).</div>
+                </div>
             </div>
         </div>
     </div>
 
+
+    <div class="dd-sec" style="padding:0 16px 40px">
+        <section>
+            <h2>DORA en pratique : dates et délais</h2>
+            <p>Le règlement sur la résilience opérationnelle numérique (règlement (UE) 2022/2554) s'applique depuis le <strong>17 janvier 2025</strong>. Il couvre notamment les banques, entreprises d'investissement, assureurs, plateformes de négociation, dépositaires centraux, prestataires de services sur crypto-actifs agréés au titre de MiCA et infrastructures de marché DLT du régime pilote. Les plus petites entités peuvent appliquer un cadre simplifié de gestion du risque ICT (article 16).</p>
+            <table class="dd-tbl">
+                <thead><tr><th>Obligation</th><th>Ce que prévoit le texte</th><th>Référence</th></tr></thead>
+                <tbody>
+                    <tr><td data-label="Obligation"><strong>Notification initiale d'un incident majeur</strong></td><td data-label="Exigence">Dans les 4 heures suivant la classification de l'incident comme majeur, et au plus tard 24 heures après en avoir eu connaissance.</td><td data-label="Référence">Art. 19 DORA ; <a href="https://eur-lex.europa.eu/eli/reg_del/2025/301/oj" target="_blank" rel="noopener">règlement délégué (UE) 2025/301</a>, art. 5</td></tr>
+                    <tr><td data-label="Obligation"><strong>Rapport intermédiaire</strong></td><td data-label="Exigence">Dans les 72 heures suivant la notification initiale, même sans évolution ; mis à jour dès le retour à un fonctionnement normal.</td><td data-label="Référence">Règlement délégué (UE) 2025/301, art. 5</td></tr>
+                    <tr><td data-label="Obligation"><strong>Rapport final</strong></td><td data-label="Exigence">Au plus tard un mois après le dernier rapport intermédiaire.</td><td data-label="Référence">Règlement délégué (UE) 2025/301, art. 5</td></tr>
+                    <tr><td data-label="Obligation"><strong>Tests de pénétration fondés sur la menace (TLPT)</strong></td><td data-label="Exigence">Au moins tous les trois ans, pour les entités désignées par leur autorité compétente.</td><td data-label="Référence">Art. 26 DORA</td></tr>
+                    <tr><td data-label="Obligation"><strong>Registre d'informations</strong></td><td data-label="Exigence">Tenir un registre de tous les accords contractuels avec des prestataires tiers ICT et le transmettre à l'autorité compétente.</td><td data-label="Référence">Art. 28, par. 3, DORA</td></tr>
+                    <tr><td data-label="Obligation"><strong>Prestataires tiers ICT critiques</strong></td><td data-label="Exigence">Les autorités européennes de surveillance ont désigné les 19 premiers prestataires critiques le <a href="https://www.eba.europa.eu/publications-and-media/press-releases/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital" target="_blank" rel="noopener">18 novembre 2025</a> ; ils relèvent désormais d'une surveillance directe au niveau de l'UE. La liste est mise à jour chaque année.</td><td data-label="Référence">Art. 31 DORA</td></tr>
+                </tbody>
+            </table>
+            <div class="dd-note"><strong>Pourquoi c'est important pour la tokenisation.</strong> Une plateforme de tokenisation, un conservateur de crypto-titres ou un opérateur de nœuds est généralement un prestataire tiers ICT pour l'entité réglementée qui l'utilise. Son contrat doit respecter l'article 30 et figurer dans le registre d'informations de cette entité.</div>
+        </section>
+        <section class="dd-sec">
+            <h2>Base juridique et sources</h2>
+            <ul class="dd-src">
+                <li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R2554" target="_blank" rel="noopener">Règlement (UE) 2022/2554 (DORA)</a>, EUR-Lex.</li>
+                <li><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022L2556" target="_blank" rel="noopener">Directive (UE) 2022/2556 (directive modificative DORA)</a>, EUR-Lex.</li>
+                <li><a href="https://eur-lex.europa.eu/eli/reg_del/2025/301/oj" target="_blank" rel="noopener">Règlement délégué (UE) 2025/301 (délais de notification des incidents)</a>, EUR-Lex.</li>
+                <li><a href="https://www.eba.europa.eu/publications-and-media/press-releases/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital" target="_blank" rel="noopener">Désignation des prestataires tiers ICT critiques</a>, ABE, 18 novembre 2025.</li>
+            </ul>
+            <p class="dd-src">Cette checklist est une aide à la lecture, pas un conseil juridique. Seul le texte publié au Journal officiel fait foi.</p>
+        </section>
+    </div>
     <div class="progress-bar-container">
         <div class="progress-bar-inner">
             <div id="progress-fill"></div>
