@@ -19,7 +19,7 @@
             colorRgb: '59,130,246',
             label: 'ANALYSTE',
             title: 'Analyste / Chercheur',
-            desc: 'Accédez aux données de marché en direct, au registre GTSR, au terminal de requêtes et aux rapports institutionnels.',
+            desc: 'Des instantanés de marché datés et sourcés, le moniteur mondial et le rapport annuel sur la tokenisation.',
             links: [
                 { text: 'Observatoire des Marchés', href: 'observatory/tokenized-markets.html', icon: 'fa-chart-line' },
                 { text: 'Global Monitor (TVL/RWA)', href: 'observatory/global-tokenization-monitor.html', icon: 'fa-globe' },
@@ -33,7 +33,7 @@
             colorRgb: '212,175,55',
             label: 'INSTITUTION',
             title: 'Banque / Institution',
-            desc: 'Explorez les blueprints techniques, les standards TFIN-ID et les cadres de conformité MiCA / DORA pour votre déploiement.',
+            desc: 'Des guides de référence sur les obligations numériques et le règlement, des propositions d'identifiants et des analyses MiCA / DORA.',
             links: [
                 { text: 'Galerie des Blueprints', href: 'standards/blueprints/index.html', icon: 'fa-layer-group' },
                 { text: 'Standard TFIN-ID', href: 'standards/tfin-id.html', icon: 'fa-id-card' },
@@ -47,7 +47,7 @@
             colorRgb: '16,185,129',
             label: 'INVESTISSEUR',
             title: 'Investisseur / Gestionnaire',
-            desc: 'Découvrez les stratégies institutionnelles RWA, les analyses de produits tokenisés et les outils de rendement optimisé.',
+            desc: 'Des analyses de fonds et produits tokenisés, et des simulateurs pédagogiques de rendement sur données simulées.',
             links: [
                 { text: 'Stratégies BlackRock ETHB', href: 'strategies/blackrock-ethb-staked-ethereum-etf.html', icon: 'fa-gem' },
                 { text: 'Hasnote USYC (T-Bills)', href: 'strategies/usyc-tresor-tokenise.html', icon: 'fa-vault' },
