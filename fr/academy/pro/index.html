@@ -1774,10 +1774,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <div class="results-actions"><button class="btn-cert" id="res-cert-btn"
                                     style="display:none;" onclick="QuizUI.downloadCertificate()"><i
                                         class="fas fa-file-pdf"></i>Télécharger mon Certificat </button>
-                                <button class="btn-mint" id="res-mint-btn"
-                                    style="display:none;" onclick="QuizUI.mintBadge()">
-                                    <i class="fab fa-ethereum"></i>Mintez votre Badge (On-Chain)
-                                </button>
                                 <button
                                     class="btn-primary" id="next-level-btn" style="display:none;"
                                     onclick="QuizUI.goToNextLevel()"><i class="fas fa-arrow-up"></i>Niveau suivant
@@ -2388,19 +2384,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                     ,
 
                                     mintBadge() {
-                                        const mintBtn = document.getElementById('res-mint-btn');
-                                        if(!mintBtn || mintBtn.disabled) return;
-                                        
-                                        mintBtn.disabled = true;
-                                        mintBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>CONNEXION DU WALLET...';
-                                        
-                                        setTimeout(() => {
-                                            mintBtn.innerHTML = '<i class="fas fa-hammer"></i>MINT DU BADGE EN COURS (TESTNET)...';
-                                            setTimeout(() => {
-                                                mintBtn.innerHTML = '<i class="fas fa-check-circle"></i>BADGE MINTÉ ON-CHAIN !';
-                                                mintBtn.style.background = 'linear-gradient(135deg, #10b981, #047857)';
-                                            }, 2500);
-                                        }, 1500);
+                                        // No on-chain badge exists: the certificate is a PDF generated in the browser.
+                                        return;
                                     },
 
                                     downloadCertificate() {
