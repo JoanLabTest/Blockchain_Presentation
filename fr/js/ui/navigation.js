@@ -21,7 +21,7 @@ const NavigationManager = {
                 { id: 'nav-dash', name: 'Dashboard', link: 'dashboard.html', icon: 'fa-chart-pie', active: true },
                 { id: 'nav-ecb', name: 'ECB DLT Trials', link: 'ecb-dlt-trials.html', icon: 'fa-globe-europe' },
                 { id: 'nav-rwa', name: 'RWA Vertical', link: 'rwa-analytics.html', icon: 'fa-layer-group', feature: 'ORG_MANAGEMENT' },
-                { id: 'nav-risk', name: 'Risk Engine', link: 'dashboard.html#risk-card', icon: 'fa-shield-virus' },
+                { id: 'nav-risk', name: 'Risk Engine', link: 'risk-engine.html', icon: 'fa-shield-virus' },
                 { id: 'nav-insights', name: 'Centre de Ressources', link: 'insights/index.html', icon: 'fa-book-atlas' },
                 { id: 'nav-yield', name: 'Yield Lab', link: 'yield-mechanics.html', icon: 'fa-flask-vial' }
             ]
@@ -85,7 +85,7 @@ const NavigationManager = {
         const brandHtml = `
             <div class="brand">
                 <div class="brand-icon"><i class="fas fa-cube"></i></div>
-                <div class="brand-text">DCM <span>DIGITAL</span></div>
+                <div class="brand-text">DCM <span>Core</span></div>
             </div>
             <ul class="nav-menu" id="side-nav-menu" style="list-style: none; padding: 0;">
         `;
