@@ -1,35 +1,36 @@
 <!DOCTYPE html>
-
-<html lang="fr">
-
+<html lang="fr" class="notranslate">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-52J5C3HC');</script>
-<!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+    <meta name="google" content="notranslate" />
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-52J5C3HC');</script>
+    <!-- End Google Tag Manager -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Tableau de bord | DCM Core</title>
+    <meta name="description" content="Votre espace DCM Core : progression aux évaluations, calendrier réglementaire, instantané du marché de la tokenisation, analyses et outils." />
+    <meta name="theme-color" content="#020617" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="https://dcmcore.com/fr/dashboard.html" />
     <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/dashboard.html" />
     <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/dashboard.html" />
     <link rel="alternate" hreflang="x-default" href="https://dcmcore.com/fr/dashboard.html" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <!-- DEV MASTER UNLOCK -->
-    <script src="js/dev-unlock.js"></script>
-    <meta charset="utf-8" />
-    <meta name="robots" content="noindex, follow">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <!-- PWA (Phase 30) -->
-    <link href="./manifest.json" rel="manifest" />
-    <meta content="#020617" name="theme-color" />
-    <title>DCM Intelligence - Cockpit</title>
-    <!-- SECURITY ENFORCER (Phase 48) -->
-    <script src="js/security-enforcer.js"></script>
-    <script src="js/error-monitor.js" type="module"></script>
+    <!-- Security & session -->
+    <script src="./js/dev-unlock.js?v=130"></script>
+    <script src="./js/security-enforcer.js?v=130"></script>
+    <script src="./js/error-monitor.js?v=130" type="module"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="../config.js?v=3"></script>
-    <!-- INIT SUPABASE CLIENT -->
+    <script src="../config.js?v=130"></script>
     <script>
         (function () {
             const url = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl)
@@ -43,2559 +44,249 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
         })();
     </script>
-    <!-- AUTH GUARD (Phase 7): immediate execution to prevent flash -->
+    <!-- AUTH GUARD: verifies the session server-side once; the dashboard waits on window.DCM_AUTH -->
     <script>
-        // AUTH GUARD (Hardened Iteration 4)
-        window.addEventListener('DOMContentLoaded', async () => {
-            // Failsafe: Ensure page is shown after 8 seconds even if script hangs
-            const failsafe = setTimeout(() => {
-                document.documentElement.style.visibility = '';
-                console.warn('⚠️ Auth guard timeout: Failsafe triggered.');
-            }, 8000);
-    if (window.SessionManager) {
-                await window.SessionManager.protectRoute();
+        window.DCM_AUTH = new Promise(function (resolve) {
+            window.addEventListener('DOMContentLoaded', async function () {
+                const failsafe = setTimeout(function () { document.documentElement.style.visibility = ''; }, 8000);
+                let profile = null;
+                if (window.SessionManager) {
+                    try { profile = await window.SessionManager.protectRoute(); } catch (e) { profile = null; }
+                }
                 clearTimeout(failsafe);
-            }
+                resolve(profile);
+            });
         });
     </script>
-    <script src="js/config.js"></script>
-    <script src="js/core/tenant-manager.js"></script>
-    <script src="js/core/workflow-engine.js"></script>
-    <script src="js/core/report-engine.js"></script>
-    <script src="js/core/scoring-engine.js"></script>
-    <script src="js/core/stress-testing-engine.js"></script>
-    <script src="js/core/feature-flags.js"></script>
-    <script src="js/session-manager.js?v=128"></script>
-    <script src="js/quiz-analytics.js?v=128"></script>
-    <script src="js/dashboard-engine.js?v=128"></script>
-    <script src="js/market-ticker.js?v=128"></script>
-    <script src="js/ui/audit-logger.js?v=128"></script>
-    <script src="js/ui/navigation.js?v=128"></script>
-    <script src="js/navigation-orchestrator.js?v=128"></script>
-    <script src="js/dashboard-tour.js"></script>
-    <!-- FONTS -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
-        rel="stylesheet" />
-    <!-- ICONS -->
+    <script src="./js/config.js?v=130"></script>
+    <script src="./js/core/feature-flags.js?v=130"></script>
+    <script src="./js/session-manager.js?v=130"></script>
+    <script src="./js/market-ticker.js?v=130"></script>
+    <script src="./js/ui/audit-logger.js?v=130"></script>
+    <script src="./js/ui/navigation.js?v=130"></script>
+    <script src="./js/navigation-orchestrator.js?v=130"></script>
+    <script src="./js/cookie-consent.js"></script>
+    <script src="./js/cta-tracker.js"></script>
+
+    <!-- Fonts, icons, styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
-    <!-- PWA (Phase 30) -->
-    <link href="./manifest.json" rel="manifest" />
-    <meta content="#020617" name="theme-color" />
-    <!-- ANIMATIONS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <link href="styles-sidebar.css" rel="stylesheet" />
-    <!-- SCHEMA.ORG JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "name": "DCM Intelligence Dashboard",
-      "description": "User personalized dashboard featuring research maturity, performance analytics, and compliance tracking.",
-      "mainEntity": {
-        "@type": "Person",
-        "name": "Utilisateur DCM",
-        "interactionStatistic": {
-          "@type": "InteractionCounter",
-          "interactionType": "https://schema.org/ReadAction",
-          "userInteractionCount": 14
-        }
-      }
-    }
-    </script>
-    <!-- CHARTS -->
-    <script defer="" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        :root {
-            --bg-dark: #020617;
-            --bg-card: rgba(15, 23, 42, 0.6);
-            --bg-glass: rgba(30, 41, 59, 0.4);
-            --border: rgba(255, 255, 255, 0.5);
-            --border-highlight: rgba(59, 130, 246, 0.5);
-    --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-    --accent-blue: #3b82f6;
-            --accent-cyan: #06b6d4;
-            --accent-purple: #a855f7;
-            --accent-gold: #f59e0b;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-    --gradient-main: linear-gradient(135deg, #3b82f6, #a855f7);
-            --segment-color: var(--accent-blue);
-        }
-    /* --- SEGMENT THEMES (Phase 73) --- */
-        body[data-segment="student"] {
-            --segment-color: var(--accent-cyan);
-            --gradient-main: linear-gradient(135deg, #06b6d4, #10b981);
-        }
-    body[data-segment="pro"] {
-            --segment-color: var(--accent-purple);
-            --gradient-main: linear-gradient(135deg, #3b82f6, #a855f7);
-        }
-    body[data-segment="enterprise"] {
-            --segment-color: var(--accent-gold);
-            --gradient-main: linear-gradient(135deg, #f59e0b, #b45309);
-        }
-    * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            outline: none;
-        }
-    body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Urbanist', sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: block;
-            opacity: 1;
-            transition: opacity 0.8s ease-in-out;
-        }
-    body.loaded {
-            opacity: 1;
-        }
-    .main-content {
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
-        }
-    .main-content.tab-switching {
-            opacity: 0.5;
-            transform: translateY(10px);
-        }
-    /* --- SEARCH BAR (Phase 56) --- */
-        .header-search {
-            position: relative;
-            flex-grow: 1;
-            max-width: 350px;
-            margin: 0 30px 0 0;
-            display: flex;
-            align-items: center;
-        }
-    .header-search-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 15px 10px 40px;
-            color: white;
-            font-size: 14px;
-            font-family: 'Urbanist', sans-serif;
-            transition: all 0.3s;
-        }
-    .header-search-input:focus {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: var(--accent-blue);
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
-        }
-    .header-search-icon {
-            position: absolute;
-            left: 15px;
-            color: var(--text-muted);
-            pointer-events: none;
-        }
-    .search-results-dash {
-            position: absolute;
-            top: calc(100% + 10px);
-            left: 0;
-            width: 100%;
-            background: #0f172a;
-            border: 1px solid var(--border-highlight);
-            border-radius: 12px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            z-index: 2000;
-        }
-    .search-results-dash.active {
-            display: flex;
-        }
-    .search-item-dash {
-            padding: 12px 15px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transition: all 0.2s;
-            border-bottom: 1px solid var(--border);
-        }
-    .search-item-dash:hover {
-            background: rgba(59, 130, 246, 0.1);
-            color: white;
-        }
-    .search-item-dash i {
-            color: var(--accent-blue);
-        }
-    /* --- TOOLTIPS (Phase 58) --- */
-        .tooltip-trigger {
-            cursor: help;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            margin-left: 8px;
-            transition: color 0.2s;
-            display: inline-block;
-        }
-    .tooltip-trigger:hover {
-            color: var(--accent-blue);
-        }
-    [data-tooltip] {
-            position: relative;
-            z-index: 10;
-        }
-    [data-tooltip]::before {
-            content: attr(data-tooltip);
-            position: absolute;
-            bottom: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            padding: 10px 15px;
-            background: #0f172a;
-            border: 1px solid rgba(59, 130, 246, 0.4);
-            color: #e2e8f0;
-            font-size: 12px;
-            line-height: 1.5;
-            border-radius: 10px;
-            width: 240px;
-            text-align: left;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 9999;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-            pointer-events: none;
-            white-space: normal;
-            font-weight: 400;
-            text-transform: none;
-            letter-spacing: 0;
-        }
-    [data-tooltip]::after {
-            content: '';
-            position: absolute;
-            bottom: calc(100% + 6px);
-            left: 50%;
-            transform: translateX(-50%);
-            border: 5px solid transparent;
-            border-top-color: rgba(59, 130, 246, 0.4);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.2s ease;
-            z-index: 9999;
-        }
-    [data-tooltip]:hover::before {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-    [data-tooltip]:hover::after {
-            opacity: 1;
-            visibility: visible;
-        }
-    /* --- MAIN CONTENT - Handled by styles-sidebar.css --- */
-        .main-content {
-            background: radial-gradient(circle at top right, #1e1b4b 0%, #020617 40%);
-        }
-    /* --- LIVE MARKET TICKER (Phase 52) --- */
-        #market-ticker {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 8px;
-            padding: 10px 20px;
-            margin-bottom: 28px;
-            gap: 12px;
-            overflow: hidden;
-        }
-    .ticker-coins {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-        }
-    .ticker-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 14px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.04);
-            white-space: nowrap;
-        }
-    .ticker-icon {
-            font-size: 14px;
-            color: #f0c040;
-        }
-    /* --- ADVISOR INSIGHTS (Phase 63) --- */
-        .advisor-strip {
-            background: linear-gradient(90deg, rgba(34, 197, 94, 0.05), rgba(59, 130, 246, 0.05));
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 20px;
-            position: relative;
-        }
-    .insight-card-mini:hover {
-            background: rgba(255, 255, 255, 0.06) !important;
-            border-color: rgba(34, 197, 94, 0.3) !important;
-            transform: translateY(-2px);
-        }
-    .insight-card-mini .trace-badge {
-            font-size: 10px;
-            color: #22c55e;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            margin-top: 10px;
-            opacity: 0.7;
-            transition: opacity 0.3s;
-        }
-    .insight-card-mini:hover .trace-badge {
-            opacity: 1;
-        }
-    .ticker-symbol {
-            font-size: 12px;
-            color: #888;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-        }
-    .ticker-price {
-            font-size: 13px;
-            color: #e2e8f0;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-        }
-    .ticker-change {
-            font-size: 11px;
-            font-weight: 600;
-        }
-    .ticker-sep {
-            color: #333;
-            padding: 0 4px;
-        }
-    .ticker-meta {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-    .ticker-live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #10b981;
-            animation: blink 1.6s infinite;
-        }
-    @keyframes blink {
-    0%,
-            100% {
-                opacity: 1;
-            }
-    50% {
-                opacity: 0.2;
-            }
-        }
-    .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 40px;
-        }
-    .page-title h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-    .page-title p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-    .actions {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-        }
-    .user-meta {
-            display: flex;
-            gap: 15px;
-            font-size: 13px;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.05);
-            padding: 8px 15px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-        }
-    .btn-glass {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-    .btn-glass:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: var(--accent-blue);
-        }
-    .btn-primary {
-            background: var(--accent-blue);
-            border: none;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-    .btn-primary:hover {
-            background: #2563eb;
-            transform: translateY(-2px);
-        }
-    /* --- DASHBOARD GRID --- */
-        .dash-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-    .span-2 {
-            grid-column: span 2;
-        }
-    .span-4 {
-            grid-column: span 4;
-        }
-    .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 25px;
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-            position: relative;
-            overflow: visible;
-            /* Keep visible so tooltips can escape the card */
-            display: flex;
-            flex-direction: column;
-        }
-    /* Re-clip decorative overflow only on specific cards that need it */
-        .card.clip-content {
-            overflow: hidden;
-        }
-    .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-    .card-title {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            position: relative;
-            /* ensure tooltip child can escape */
-        }
-    .metric-val {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 32px;
-            font-weight: 700;
-            color: white;
-            margin: 10px 0;
-        }
-    .metric-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-    /* --- SPECIFIC WIDGETS --- */
-        .score-circle {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 6px solid var(--bg-glass);
-            display: grid;
-            place-items: center;
-            font-size: 24px;
-            font-weight: 700;
-            border-top-color: var(--accent-green);
-            margin: 0 auto;
-        }
-    .timeline-item {
-            padding-left: 15px;
-            border-left: 2px solid var(--border);
-            margin-bottom: 15px;
-            position: relative;
-        }
-    .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 5px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--accent-blue);
-        }
-    .timeline-date {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 2px;
-        }
-    .timeline-content {
-            font-size: 13px;
-            color: white;
-        }
-    /* TABLE */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-    th {
-            text-align: left;
-            padding: 10px;
-            color: var(--text-muted);
-            font-size: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-    td {
-            padding: 15px 10px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-        }
-    tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-    .status-badge {
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-    /* COMPLIANCE WIDGET */
-        #compliance-bar-fill {
-            transition: width 1s ease-in-out;
-        }
-    /* BREADCRUMBS (Phase 73) */
-        .breadcrumbs {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-    .breadcrumbs a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-    .breadcrumbs a:hover {
-            color: white;
-        }
-    .breadcrumbs i {
-            font-size: 8px;
-            opacity: 0.5;
-        }
-    .breadcrumb-segment {
-            color: var(--segment-color) !important;
-            font-weight: 800;
-        }
-        
-    /* INSTITUTIONAL MONITOR STYLES */
-    .monitor-section {
-        margin-top: 40px;
-        margin-bottom: 40px;
-    }
-    .monitor-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        margin-bottom: 20px;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 15px;
-    }
-    .monitor-title h2 {
-        font-family: 'Outfit', sans-serif;
-        font-size: 24px;
-        font-weight: 700;
-        color: white;
-        margin-bottom: 5px;
-    }
-    .monitor-meta {
-        font-size: 12px;
-        color: var(--text-muted);
-        display: flex;
-        gap: 15px;
-        align-items: center;
-    }
-    .market-pulse-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 15px;
-        margin-bottom: 30px;
-    }
-    .pulse-card {
-        background: rgba(15, 23, 42, 0.6);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        overflow: hidden;
-    }
-    .pulse-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 4px; height: 100%;
-        background: var(--accent-blue);
-    }
-    .pulse-label {
-        font-size: 12px;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 8px;
-    }
-    .pulse-value {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 28px;
-        font-weight: 800;
-        color: white;
-    }
-    .intelligence-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-    .intel-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 25px;
-    }
-    .intel-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-    .intel-title {
-        font-size: 16px;
-        font-weight: 700;
-        color: white;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    .intel-link {
-        font-size: 12px;
-        color: var(--accent-blue);
-        text-decoration: none;
-        font-weight: 600;
-        transition: 0.2s;
-    }
-    .intel-link:hover {
-        color: var(--accent-cyan);
-        text-decoration: underline;
-    }
-    .intel-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-    .intel-list li {
-        padding: 15px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .intel-list li:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
-    .research-item-title {
-        font-size: 14px;
-        font-weight: 600;
-        color: white;
-        margin-bottom: 4px;
-    }
-    .research-item-meta {
-        font-size: 12px;
-        color: var(--text-muted);
-    }
-    .inst-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 15px;
-    }
-    .inst-logo {
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        background: rgba(255,255,255,0.05);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        color: var(--accent-gold);
-        flex-shrink: 0;
-    }
-    .inst-info h4 {
-        font-size: 14px;
-        color: white;
-        margin-bottom: 4px;
-    }
-    .inst-info p {
-        font-size: 13px;
-        color: var(--text-muted);
-    }
-    </style>
-    <title>Hub de Gestion des Risques de Modèle Blockchain (MRM) | DCM Core</title>
-    <meta name="description"
-        content="Framework avancé de gestion des risques de modèle adapté aux actifs numériques, aux infrastructures DLT et aux contrôles de risques institutionnels.">
-    <script src="js/cookie-consent.js"></script>
-    <script src="js/cta-tracker.js"></script>
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    
-    
-
+    <link href="../styles-sidebar.css?v=130" rel="stylesheet" />
     <link href="./styles-footer.css" rel="stylesheet" />
-<link href="../css/navigation-hub.css" rel="stylesheet" />
-    <script src="../js/navigation-hub.js"></script>
-
-    <link href="./styles-megamenu.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/mobile-fixes.css">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link href="/css/mobile-fixes.css" rel="stylesheet" />
+    <link href="../css/dashboard.css?v=1" rel="stylesheet" />
 </head>
 
-<body>
+<body class="dcm-dash">
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52J5C3HC"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="brand">
-            <div class="brand-icon">
-                <i class="fas fa-cube"></i>
-            </div>
-            <div class="brand-text">
-                DCM <span>DIGITAL</span>
-            </div>
-        </div>
-        <ul class="nav-menu" id="side-nav-menu">
-            <!-- Dynamically Rendered by NavigationManager -->
-        </ul>
-    </aside>
-    <!-- UPGRADE LADDER MODAL (Phase 74) -->
-    <div class="modal-overlay" id="upgrade-modal"
-        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(2,6,23,0.9); z-index:10000; backdrop-filter:blur(8px); place-items:center;">
-        <div class="modal-content"
-            style="background:var(--bg-card); border:1px solid var(--border-highlight); padding:40px; border-radius:15px; max-width:500px; text-align:center; box-shadow:0 0 40px rgba(59,130,246,0.3);">
-            <div id="upgrade-icon" style="font-size:50px; margin-bottom:20px; color:var(--accent-gold);">
-                <i class="fas fa-rocket"></i>
-            </div>
-            <h2 id="upgrade-title" style="margin-bottom:15px; color:white;">Rocket Power!</h2>
-            <p id="upgrade-message" style="color:var(--text-muted); line-height:1.6; margin-bottom:30px;">Prêt pour la
-                suite ?</p>
-            <div style="display:flex; flex-direction:column; gap:12px;">
-                <a class="cta-primary" href="pricing.html"
-                    style="text-decoration:none; display:block; padding:15px; font-weight:700;">DÉCOUVRIR LE PLAN
-                    PRO</a>
-                <button onclick="window.closeUpgradeModal()"
-                    style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:1px;">Plus
-                    tard</button>
-            </div>
-        </div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52J5C3HC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="sr-only" href="#db-main">Aller au contenu</a>
+
+<aside class="sidebar" aria-label="Navigation">
+    <div class="brand">
+        <div class="brand-icon"><i class="fas fa-cube" aria-hidden="true"></i></div>
+        <div class="brand-text">DCM <span>Core</span></div>
     </div>
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-        <!-- LIVE MARKET TICKER (Phase 52) -->
-        <div id="market-ticker">
-            <span style="color:#555;font-size:12px;"><i class="fas fa-circle-notch fa-spin"></i> Chargement des
-                prix...</span>
-        </div>
-        <!-- HEADER -->
-        <header class="header" data-aos="fade-down">
-            <div class="page-title">
-                <div class="breadcrumbs" id="dash-breadcrumbs">
-                    <a href="./">DCM Core</a>
-                    <i class="fas fa-chevron-right"></i>
-                    <span class="breadcrumb-segment" id="bc-role">Segment</span>
-                    <i class="fas fa-chevron-right"></i>
-                    <span id="bc-module">Cockpit</span>
-                </div>
-                <h1 id="user-greeting">Bienvenue...</h1>
-                <p id="segment-branding">Suivi de progression et conformité réglementaire.</p>
-            </div>
-            <!-- GLOBAL SEARCH BAR (Phase 56) -->
-            <div class="header-search">
-                <i class="fas fa-search header-search-icon"></i>
-                <input class="header-search-input" id="dashSearchInput" placeholder="Search research, docs, risks..."
-                    type="text" />
-                <div class="search-results-dash" id="dashSearchResults"></div>
-            </div>
-            <div class="actions">
-            <div style="display: flex; gap: 8px; align-items: center; margin-right: 15px; padding-right: 15px; border-right: 1px solid rgba(255,255,255,0.1);">
-                <a href="#" style="text-decoration: none; opacity: 1; filter: none;" title="Français"><span style="font-size: 18px;">🇫🇷</span></a>
-                <a href="../en/dashboard.html" style="text-decoration: none; opacity: 0.5; filter: grayscale(1); transition: 0.3s;" onmouseover="this.style.opacity='1'; this.style.filter='none'" onmouseout="this.style.opacity='0.5'; this.style.filter='grayscale(1)'" title="English"><span style="font-size: 18px;">🇬🇧</span></a>
-            </div>
-                <button class="btn-glass" onclick="alert('Export CSV en cours...')" title="Export Raw Data">
-                    <i class="fas fa-file-csv"></i> CSV
-                </button>
-                <button aria-label="Bouton" class="btn-primary" onclick="generateReport()" title="Export PDF Brief">
-                    <i class="fas fa-file-pdf"></i> PDF
-                </button>
-                <button aria-label="Deck" class="btn-primary" onclick="generateDeck()"
-                    style="background: linear-gradient(135deg, #3b82f6, #06b6d4); color:white;"
-                    title="Export High-Fidelity Consultant Deck">
-                    <i class="fas fa-project-diagram"></i> Deck
-                </button>
-                <button aria-label="Certificat" class="btn-primary" onclick="openDiploma()"
-                    style="background: linear-gradient(135deg, #c9a84c, #f0c060); color:#08090d;"
-                    title="Obtenir mon Certificat">
-                    <i class="fas fa-graduation-cap"></i> Certificat
-                </button>
-            </div>
-        </header>
+    <ul class="nav-menu" id="side-nav-menu"></ul>
+</aside>
+<div class="db-backdrop" id="db-backdrop"></div>
 
-        <!-- DATA TRUST BADGE B7 (Phase 23 — Mise à niveau) -->
-        <style>
-            .dtb-wrap {
-                margin-bottom: 28px; border-radius: 20px;
-                background: rgba(10, 18, 38, 0.85);
-                border: 1px solid rgba(16, 185, 129, 0.25);
-                box-shadow: 0 0 40px rgba(16, 185, 129, 0.06), 0 8px 32px rgba(0,0,0,0.25);
-                backdrop-filter: blur(12px); overflow: hidden; transition: border-color 0.3s;
-            }
-            .dtb-wrap:hover { border-color: rgba(16, 185, 129, 0.45); }
-            .dtb-main {
-                display: flex; align-items: center; justify-content: space-between;
-                padding: 16px 24px; gap: 20px; flex-wrap: wrap;
-            }
-            .dtb-brand { display: flex; align-items: center; gap: 14px; }
-            .dtb-ring-wrap { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
-            .dtb-ring-wrap svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-            .dtb-ring-bg { stroke: rgba(16,185,129,0.12); }
-            .dtb-ring-fill {
-                stroke: #10b981; stroke-dasharray: 138; stroke-dashoffset: 138;
-                animation: dtbRingFill 1.6s cubic-bezier(.4,0,.2,1) 0.5s forwards;
-                filter: drop-shadow(0 0 4px #10b981);
-            }
-            @keyframes dtbRingFill { to { stroke-dashoffset: 8.28; } }
-            .dtb-score {
-                position: absolute; inset: 0;
-                display: flex; flex-direction: column; align-items: center; justify-content: center;
-                font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; color: #10b981; line-height: 1.1;
-            }
-            .dtb-score span { font-size: 9px; color: #64748b; font-weight: 600; }
-            .dtb-level {
-                font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; color: #fff;
-                display: flex; align-items: center; gap: 8px;
-            }
-            .dtb-level-chip {
-                font-size: 10px; padding: 2px 8px; border-radius: 20px;
-                background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
-                color: #10b981; font-weight: 800; letter-spacing: 1px;
-            }
-            .dtb-sub { font-size: 11px; color: #475569; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
-            .dtb-pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-            .dtb-pill {
-                display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-                background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
-                font-size: 11px; color: #94a3b8; font-family: 'JetBrains Mono', monospace; transition: 0.2s;
-            }
-            .dtb-pill:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); }
-            .dtb-pill i { font-size: 12px; }
-            .dtb-pill-live i { color: #10b981; animation: dtbPulse 2s infinite; }
-            @keyframes dtbPulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-            .dtb-right { display: flex; align-items: center; gap: 12px; }
-            .dtb-tfin {
-                display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px;
-                background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);
-                cursor: pointer; transition: 0.2s; text-decoration: none;
-            }
-            .dtb-tfin:hover { background: rgba(59,130,246,0.14); border-color: rgba(59,130,246,0.4); }
-            .dtb-tfin-id { font-family: 'JetBrains Mono'; font-size: 11px; font-weight: 800; color: #60a5fa; }
-            .dtb-tfin-sub { font-size: 10px; color: #475569; }
-            .dtb-expand-btn {
-                background: none; border: 1px solid rgba(255,255,255,0.07); border-radius: 8px;
-                color: #475569; cursor: pointer; padding: 8px 12px; font-size: 11px;
-                display: flex; align-items: center; gap: 5px; transition: 0.2s;
-                font-family: 'JetBrains Mono', monospace;
-            }
-            .dtb-expand-btn:hover { border-color: rgba(255,255,255,0.15); color: #94a3b8; }
-            .dtb-detail {
-                border-top: 1px solid rgba(255,255,255,0.05); padding: 16px 24px;
-                display: none; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
-            }
-            .dtb-detail.open { display: grid; }
-            .dtb-detail-label { font-size: 10px; color: #475569; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 8px; }
-            .dtb-detail-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12px; }
-            .dtb-detail-row:last-child { border: none; }
-            .dtb-detail-key { color: #64748b; }
-            .dtb-detail-val { color: #e2e8f0; font-family: 'JetBrains Mono'; font-weight: 700; font-size: 11px; }
-            .dtb-detail-val.green { color: #10b981; }
-            .dtb-detail-val.blue { color: #60a5fa; }
-            @media (max-width: 900px) {
-                .dtb-main { flex-direction: column; align-items: flex-start; }
-                .dtb-detail { grid-template-columns: 1fr; }
-            }
-        </style>
-        <div class="dtb-wrap" data-aos="fade-down" data-aos-delay="50" id="dataTrustBadge">
-            <div class="dtb-main">
-                <div class="dtb-brand">
-                    <div class="dtb-ring-wrap">
-                        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle class="dtb-ring-bg" cx="26" cy="26" r="22" stroke-width="4" fill="none"/>
-                            <circle class="dtb-ring-fill" cx="26" cy="26" r="22" stroke-width="4" fill="none" stroke-linecap="round"/>
-                        </svg>
-                        <div class="dtb-score">99.4%<span>CONF</span></div>
-                    </div>
-                    <div>
-                        <div class="dtb-level"><i class="fas fa-shield-halved" style="color:#10b981;font-size:14px;"></i> Grade Institutionnel <span class="dtb-level-chip">L3</span></div>
-                        <div class="dtb-sub">DCM Data Trust Protocol v2.1 · Audit : <span id="dtb-timestamp">—</span></div>
-                    </div>
-                </div>
-                <div class="dtb-pills">
-                    <div class="dtb-pill dtb-pill-live"><i class="fas fa-bolt"></i> Live (Block-Synchronisé)</div>
-                    <div class="dtb-pill"><i class="fas fa-server" style="color:#3b82f6;"></i> Multi-Nœud (SG Forge + Oracle)</div>
-                    <div class="dtb-pill"><i class="fas fa-database" style="color:#8b5cf6;"></i> GTSR v3.2 · <a href="https://app.rwa.xyz/" target="_blank" rel="noopener">RWA.xyz</a></div>
-                    <div class="dtb-pill"><i class="fas fa-network-wired" style="color:#f59e0b;"></i> 14ms Paris-1</div>
-                </div>
-                <div class="dtb-right">
-                    <a class="dtb-tfin" href="observatory/gtsr-time-series.html" title="Voir GTSR Time-Series">
-                        <i class="fas fa-fingerprint" style="color:#60a5fa;font-size:16px;"></i>
-                        <div>
-                            <div class="dtb-tfin-id">TFIN-ID : DCM-L3-2026</div>
-                            <div class="dtb-tfin-sub">Observatoire →</div>
-                        </div>
-                    </a>
-                    <button class="dtb-expand-btn" onclick="toggleDTBDetail()" id="dtb-expand-btn"><i class="fas fa-chevron-down" id="dtb-chevron"></i> Détails</button>
+<main class="main-content" id="db-main">
+<div class="db-wrap">
+
+    <header class="db-topbar">
+        <button class="db-btn db-menu-btn" id="db-menu-btn" type="button" aria-expanded="false" data-i18n-label="menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        <div class="db-title-block">
+            <nav class="db-crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="crumbs_home">Home</a> / <span data-i18n="crumbs_ws">Workspace</span> / <span data-i18n="crumbs_page">Overview</span></nav>
+            <h1><span id="db-greeting">&nbsp;</span><span class="db-tier" id="db-tier"></span></h1>
+            <div class="db-subtitle" id="db-subtitle">&nbsp;</div>
+        </div>
+        <div class="db-actions">
+            <button class="db-btn db-search-trigger" id="db-search" type="button" aria-haspopup="dialog"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span data-i18n="search">Search</span><kbd class="db-hide-sm">Ctrl K</kbd></button>
+            <div class="db-menu">
+                <button class="db-btn" type="button" data-menu="db-export-menu" aria-haspopup="true" aria-expanded="false"><i class="fas fa-download" aria-hidden="true"></i><span data-i18n="export">Export</span></button>
+                <div class="db-menu-list" id="db-export-menu" role="menu">
+                    <button type="button" role="menuitem" id="db-exp-quiz"><i class="fas fa-file-csv" aria-hidden="true"></i><span data-i18n="exp_quiz"></span></button>
+                    <button type="button" role="menuitem" id="db-exp-sims"><i class="fas fa-file-csv" aria-hidden="true"></i><span data-i18n="exp_sims"></span></button>
+                    <button type="button" role="menuitem" id="db-exp-cal"><i class="far fa-calendar-plus" aria-hidden="true"></i><span data-i18n="exp_cal"></span></button>
+                    <button type="button" role="menuitem" id="db-exp-all"><i class="fas fa-file-code" aria-hidden="true"></i><span data-i18n="exp_all"></span></button>
+                    <div class="db-menu-sep" role="separator"></div>
+                    <button type="button" role="menuitem" id="db-exp-print"><i class="fas fa-print" aria-hidden="true"></i><span data-i18n="exp_print"></span></button>
                 </div>
             </div>
-            <div class="dtb-detail" id="dtb-detail">
-                <div>
-                    <div class="dtb-detail-label"><i class="fas fa-list-check"></i> Journal d'Audit</div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Dernier Audit Complet</span><span class="dtb-detail-val green">Il y a 2h</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Vérification Hash</span><span class="dtb-detail-val green">Réussi ✓</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Version Schéma</span><span class="dtb-detail-val">GTDS v2.1</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Prochain Audit</span><span class="dtb-detail-val">12h</span></div>
-                </div>
-                <div>
-                    <div class="dtb-detail-label"><i class="fas fa-server"></i> Infrastructure Nœuds</div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Nœud Principal</span><span class="dtb-detail-val blue">Paris-1 (EU)</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Nœud Failover</span><span class="dtb-detail-val">Francfort-2</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Latence</span><span class="dtb-detail-val green">14ms</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Disponibilité 30j</span><span class="dtb-detail-val green">99.97%</span></div>
-                </div>
-                <div>
-                    <div class="dtb-detail-label"><i class="fas fa-scale-balanced"></i> Attestations de Conformité</div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">MiCA Art. 88</span><span class="dtb-detail-val green">Conforme ✓</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">DORA Résilience</span><span class="dtb-detail-val green">Niveau 3 ✓</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">Standard GTDS</span><span class="dtb-detail-val blue">v2.1 Certifié</span></div>
-                    <div class="dtb-detail-row"><span class="dtb-detail-key">ISO 27001</span><span class="dtb-detail-val green">Actif ✓</span></div>
-                </div>
+            <a class="db-btn primary" href="report.html" data-report="1"><i class="fas fa-file-signature" aria-hidden="true"></i><span data-i18n="report">Report</span></a>
+            <div class="db-lang" role="group" aria-label="Langue">
+                <a href="../en/dashboard.html" hreflang="en" lang="en" aria-current="false">EN</a><a href="../fr/dashboard.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
             </div>
         </div>
-        <script>
-            (function(){
-                const el = document.getElementById('dtb-timestamp');
-                if (el) {
-                    const now = new Date();
-                    el.textContent = now.toUTCString().replace(' GMT','') + ' UTC';
-                }
-            })();
-            function toggleDTBDetail() {
-                const panel = document.getElementById('dtb-detail');
-                const chevron = document.getElementById('dtb-chevron');
-                const btn = document.getElementById('dtb-expand-btn');
-                const isOpen = panel.classList.toggle('open');
-                chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
-                chevron.style.transition = '0.25s';
-                btn.style.color = isOpen ? '#10b981' : '';
-            }
-        </script>
-        <!-- END DATA TRUST BADGE B7 -->
+    </header>
 
-        <!-- PHASE 63: ADVISOR RECOMMENDATION STRIP -->
-        <section class="advisor-strip" data-aos="fade-up" style="margin-bottom: 30px;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
-                <div
-                    style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px #22c55e;">
-                </div>
-                <h2
-                    style="font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: white; font-weight: 800;">
-                    Advisor AI Recommendations</h2>
-            </div>
-            <div id="advisor-insights" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
-                <!-- STRATEGIC HUB CARD -->
-                <a href="insights/" class="insight-card-mini"
-                    style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); padding: 15px; border-radius: 12px; text-decoration: none; color: inherit; transition: all 0.3s; display: block; border-left: 4px solid #6366f1;">
-                    <div
-                        style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #818cf8; font-weight: 800; margin-bottom: 5px;">
-                        <i class="fas fa-star"></i> Nouveau : Hub Stratégique</div>
-                    <div style="font-size: 14px; font-weight: 700; color: white; margin-bottom: 5px;">Gouvernance & MiCA
-                        2026</div>
-                    <div style="font-size: 12px; color: #94a3b8;">Accédez à nos analyses d'autorité pour CRO et Risk
-                        Officers.</div>
-                </a>
-                <!-- JS Injected Recommendations -->
-                <div
-                    style="color: #475569; font-size: 13px; font-style: italic; display: flex; align-items: center; justify-content: center;">
-                    Génération de l'intelligence contextuelle...</div>
-            </div>
-        </section>
-        <!-- KPI GRID (EDUCATION & RESEARCH) -->
-        <div class="dash-grid" data-aos="fade-up">
-            <!-- 1. RESEARCH MATURITY -->
-            <div class="card" style="border-top: 3px solid var(--accent-purple);">
-                <div class="card-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
-                    <div class="card-title">
-                        <i class="fas fa-brain"></i> Research Maturity
-                        <span class="tooltip-trigger"
-                            data-tooltip="Score combinant vos lectures, vos quiz et vos simulations. Un score &gt; 80 indique un niveau expert."><i
-                                class="fas fa-question-circle"></i></span>
-                    </div>
-                    <select id="benchmarkSelector" onchange="DashboardEngine.updateBenchmark(this.value)"
-                        style="background:rgba(255,255,255,0.05); border:1px solid var(--border); color:var(--text-muted); font-size:10px; padding:2px 5px; border-radius:4px;">
-                        <option value="none">SANS BENCHMARK</option>
-                        <option value="tier1">TIER 1 BANKS</option>
-                        <option value="crypto">CRYPTO NATIVES</option>
-                        <option value="consultants">CONSULTANTS</option>
-                    </select>
-                </div>
-                <div class="metric-val score-val">--</div>
-                <div class="metric-sub"><span class="status-badge"
-                        style="background:rgba(168, 85, 247, 0.1); color:var(--accent-purple)">INSTITUTIONNEL</span>
-                </div>
-                <div style="height:120px; width:100%; margin-top:auto;">
-                    <canvas id="radarChart"></canvas>
-                </div>
-            </div>
-            <!-- 7. RISK EXPOSURE -->
-            <div class="card" style="border-top: 3px solid var(--accent-red);">
-                <div class="card-title">
-                    <i class="fas fa-biohazard"></i> Risk Exposure (Live)
-                    <span class="tooltip-trigger"
-                        data-tooltip="Analyse prédictive du risque de contrepartie et de la volatilité on-chain."><i
-                            class="fas fa-question-circle"></i></span>
-                </div>
-                <!-- Dynamic Recommendation Placeholder -->
-                <div id="riskRecommendation"
-                    style="margin-top:15px; padding:12px; background:rgba(239, 44, 44, 0.05); border: 1px solid rgba(239, 44, 44, 0.1); border-radius:8px; font-size:12px; color:var(--text-muted); min-height:60px;">
-                    <i class="fas fa-robot"></i> Analyse en cours...
-                </div>
-            </div>
-            <!-- 2. QUIZ PERFORMANCE -->
-            <div class="card" id="quiz-card" style="border-top: 3px solid var(--accent-gold);">
-                <div class="card-title">
-                    <i class="fas fa-trophy"></i> Quiz Performance
-                    <span class="tooltip-trigger"
-                        data-tooltip="Moyenne pondérée de vos résultats aux examens thématiques (MiCA, DeFi, RWA)."><i
-                            class="fas fa-question-circle"></i></span>
-                </div>
-                <div style="display:flex; align-items:center; gap:20px; margin-top:10px;">
-                    <div class="score-circle"
-                        style="width:60px; height:60px; font-size:16px; border-color:var(--accent-gold);">85%</div>
-                    <div>
-                        <div style="font-size:24px; font-weight:700;">A-</div>
-                        <div class="metric-sub">4 Modules validés</div>
-                    </div>
-                </div>
-                <button aria-label="Bouton" class="btn-glass" onclick="window.location.href='quiz.html'"
-                    style="margin-top:auto; width:100%; justify-content:center;">
-                    <i class="fas fa-play"></i> Continuer
-                </button>
-            </div>
-            <!-- 3. COVERAGE R&D -->
-            <div class="card" id="coverage-card" style="border-top: 3px solid var(--accent-cyan);">
-                <div class="card-title">
-                    <i class="fas fa-microscope"></i> Couverture R&amp;D
-                    <span class="tooltip-trigger"
-                        data-tooltip="Pourcentage des protocoles majeurs analysés par rapport à l'indice DCM Global 100."><i
-                            class="fas fa-question-circle"></i></span>
-                </div>
-                <div class="metric-val coverage-val">65%</div>
-                <div
-                    style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; margin:10px 0;">
-                    <div id="coverage-bar"
-                        style="width:65%; height:100%; background:var(--accent-green); border-radius:3px; transition:width 1s;">
-                    </div>
-                </div>
-                <div class="metric-sub" style="margin-top:auto;">
-                    <i class="fas fa-lightbulb" style="color:var(--accent-gold)"></i> Gap: Smart Contracts
-                </div>
-            </div>
-            <!-- 4. LIVE ACTIVITY (Phase 52) -->
-            <div class="card" style="border-top: 3px solid var(--accent-cyan);">
-                <div class="card-title">
-                    <i class="fas fa-satellite-dish"></i> Live Activity
-                    <span class="tooltip-trigger"
-                        data-tooltip="Flux en temps réel des transactions institutionnelles détectées sur les réseaux compatibles (Polygon, Mainnet)."><i
-                            class="fas fa-question-circle"></i></span>
-                </div>
-                <div id="activity-timeline"
-                    style="margin-top:15px; overflow-y:auto; max-height:150px; padding-right:5px;">
-                    <!-- JS Injected -->
-                </div>
-            </div>
-        </div>
-        <!-- DEEP DIVE SECTION -->
-        <div class="dash-grid" data-aos="fade-up" data-aos-delay="100">
-            <!-- 5. DYNAMIQUE D'APPRENTISSAGE -->
-            <div class="card" id="learning-velocity-card" style="border-top: 3px solid var(--accent-purple);">
-                <div class="card-header">
-                    <div class="card-title">
-                        <i class="fas fa-chart-line"></i> Dynamique d'Apprentissage
-                        <span class="tooltip-trigger"
-                            data-tooltip="Historique de votre 'Learning Velocity'. Des pics de progression indiquent une maîtrise rapide des nouveaux concepts."><i
-                                class="fas fa-question-circle"></i></span>
-                    </div>
-                    <select
-                        style="background:transparent; border:1px solid var(--border); color:white; padding:5px 10px; border-radius:5px;">
-                        <option>30 derniers jours</option>
-                    </select>
-                </div>
-                <div style="height:250px; width:100%;">
-                    <canvas id="evolutionChart"></canvas>
-                </div>
-            </div>
-            <!-- 6. COMPLIANCE (MiCA) -->
-            <div class="card" style="border-top: 3px solid var(--accent-blue);">
-                <div class="card-header">
-                    <div class="card-title">
-                        <i class="fas fa-scale-balanced"></i> Compliance (MiCA)
-                        <span class="tooltip-trigger"
-                            data-tooltip="Score de conformité basé sur les standards européens MiCA. Crucial pour les projets visant le marché institutionnel."><i
-                                class="fas fa-question-circle"></i></span>
-                    </div>
-                </div>
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <div style="font-size:32px;">🇪🇺</div>
-                        <div>
-                            <div style="font-weight:700; color:white; font-size:13px;">Zone Euro</div>
-                        </div>
-                    </div>
-                </div>
-                <div style="margin-bottom:15px; text-align:center;">
-                    <div id="compliance-score-val" style="font-size:32px; font-weight:700; color:var(--accent-gold);">--
-                    </div>
-                    <div class="metric-sub" style="justify-content:center;">Friction Réglementaire</div>
-                </div>
-                <div
-                    style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:3px; margin-bottom:15px;">
-                    <div id="compliance-bar-fill"
-                        style="width:0%; height:100%; background:var(--accent-gold); border-radius:3px;"></div>
-                </div>
-                <div id="compliance-alerts" style="display:flex; flex-direction:column; gap:5px;">
-                    <!-- JS Injected Alerts -->
-                </div>
-            </div>
-            <!-- RISK EXPOSURE INDEX -->
-            <div class="card span-1" id="risk-card" style="border-top: 3px solid var(--accent-red);">
-                <div class="card-header">
-                    <div class="card-title"><i class="fas fa-exclamation-triangle"></i> Risk Exposure</div>
-                </div>
-                <div
-                    style="display:flex; align-items:center; justify-content:center; flex-grow:1; flex-direction:column;">
-                    <div class="score-circle" id="risk-score-circle"
-                        style="width:80px; height:80px; font-size:20px; border-color:var(--accent-red); color:var(--accent-red); margin-bottom:15px;">
-                        High</div>
-                    <div id="risk-score-label" style="font-size:12px; color:var(--text-muted); text-align:center;">
-                        Volatilité &amp; Smart
-                        Contracts</div>
-                    <div id="risk-alerts"
-                        style="display:flex; flex-direction:column; gap:4px; margin-top:10px; width:100%;">
-                        <!-- JS Injected Alerts -->
-                    </div>
-                </div>
-                <div id="copilot-btn-container" style="display:none; width:100%;">
-                    <button class="btn-glass" onclick="DashboardEngine.toggleCopilot()"
-                        style="margin-top:auto; width:100%; justify-content:center; background:rgba(59, 130, 246, 0.1); border-color:var(--accent-blue); color:var(--accent-blue); margin-bottom: 10px;">
-                        <i class="fas fa-robot"></i> Ask AI Copilot
-                    </button>
-                </div>
-                <button class="btn-glass" onclick="window.location.href='flux-comparison.html'"
-                    style="margin-top:auto; width:100%; justify-content:center;">
-                    Gérer le collatéral
-                </button>
-            </div>
-            <!-- NEW: STRESS TEST FACTORY (Phase 127) -->
-            <div class="card" id="stress-test-factory"
-                style="display:none; border-top: 2px solid var(--accent-red); background: rgba(239, 68, 68, 0.03);">
-                <div class="card-header">
-                    <div class="card-title"><i class="fas fa-microchip"></i> Stress Test Factory</div>
-                    <span class="status-badge" style="background:#ef4444; color:white; font-size:9px;">BETA</span>
-                </div>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:15px;">Simulez des défaillances
-                    d'infrastructure réseau sur vos positions.</p>
-                <div style="display:grid; grid-template-columns: 1fr; gap:10px;">
-                    <button class="btn-glass" onclick="DashboardEngine.runInstitutionalStressTest('swiat')"
-                        style="font-size:11px; padding:12px; border-color:var(--accent-blue); color:white;">
-                        <i class="fas fa-link"></i> Simulateur SWIAT (DvP)
-                    </button>
-                    <button class="btn-glass" onclick="DashboardEngine.runInstitutionalStressTest('canton')"
-                        style="font-size:11px; padding:12px; border-color:var(--accent-purple); color:white;">
-                        <i class="fas fa-network-wired"></i> Simulateur Canton (Notary)
-                    </button>
-                </div>
-            </div>
-        </div>
-        
-        <!-- NEW BLOCK: INSTITUTIONAL INTELLIGENCE LAYERS -->
-        <section class="monitor-section" data-aos="fade-up">
-            <div class="monitor-header">
-                <div class="monitor-title">
-                    <h2>Global Digital Capital Markets Monitor</h2>
-                    <div class="monitor-meta">
-                        <span><i class="fas fa-clock"></i> Last updated: <span id="monitor-timestamp">18:42 UTC</span></span>
-                        <span><i class="fas fa-database"></i> Sources: DeFiLlama, CoinGecko, FRED</span>
-                    </div>
-                </div>
-            </div>
+    <div id="market-ticker" aria-label="Prix indicatifs des crypto-actifs"></div>
+    <div class="db-status" id="db-status" aria-live="polite"></div>
 
-            <!-- LAYER 1: Market Pulse -->
-            <div class="market-pulse-grid">
-                <div class="pulse-card" style="border-left-color: #f7931a;">
-                    <div class="pulse-label">BTC Price</div>
-                    <div class="pulse-value" id="pulse-btc">$92,310</div>
-                </div>
-                <div class="pulse-card" style="border-left-color: #627eea;">
-                    <div class="pulse-label">ETH Price</div>
-                    <div class="pulse-value" id="pulse-eth">$3,110</div>
-                </div>
-                <div class="pulse-card" style="border-left-color: #8b5cf6;">
-                    <div class="pulse-label">TVL DeFi</div>
-                    <div class="pulse-value">$104B</div>
-                </div>
-                <div class="pulse-card" style="border-left-color: #10b981;">
-                    <div class="pulse-label">Stablecoin Supply</div>
-                    <div class="pulse-value">$165B</div>
-                </div>
-            </div>
+    <!-- OVERVIEW -->
+    <h2 class="db-section-title" id="overview" data-i18n="sec_overview">Overview</h2>
+    <section class="db-grid" aria-labelledby="overview">
+        <div class="db-card db-kpi c-3" id="k-avg"><div class="db-kpi-label"><i class="fas fa-bullseye" aria-hidden="true"></i><span data-i18n="k_avg"></span></div><div class="db-kpi-value"><span class="db-skel" style="display:inline-block;width:80px;height:30px"></span></div><div class="db-kpi-meta"></div><div class="db-meter" hidden><span></span></div></div>
+        <div class="db-card db-kpi c-3" id="k-pass"><div class="db-kpi-label"><i class="fas fa-circle-check" aria-hidden="true"></i><span data-i18n="k_pass"></span></div><div class="db-kpi-value"><span class="db-skel" style="display:inline-block;width:80px;height:30px"></span></div><div class="db-kpi-meta"></div><div class="db-meter" hidden><span></span></div></div>
+        <div class="db-card db-kpi c-3" id="k-sims"><div class="db-kpi-label"><i class="fas fa-flask-vial" aria-hidden="true"></i><span data-i18n="k_sims"></span></div><div class="db-kpi-value"><span class="db-skel" style="display:inline-block;width:80px;height:30px"></span></div><div class="db-kpi-meta"></div></div>
+        <div class="db-card db-kpi c-3" id="k-time"><div class="db-kpi-label"><i class="far fa-clock" aria-hidden="true"></i><span data-i18n="k_time"></span></div><div class="db-kpi-value"><span class="db-skel" style="display:inline-block;width:80px;height:30px"></span></div><div class="db-kpi-meta"></div></div>
+    </section>
 
-            <!-- LAYER 2 & 3: Research & Institutional Tracker -->
-            <div class="intelligence-grid">
-                <!-- Research Highlights -->
-                <div class="intel-card">
-                    <div class="intel-header">
-                        <div class="intel-title"><i class="fas fa-book-open" style="color:var(--accent-cyan);"></i> Research Highlights</div>
-                        <a href="research-papers/" class="intel-link">View All Research &rarr;</a>
-                    </div>
-                    <ul class="intel-list">
-                        <li>
-                            <div class="research-item-title">Tokenized Bonds 2026 Outlook</div>
-                            <div class="research-item-meta">Macro-Economic Research &bull; Published Today</div>
-                        </li>
-                        <li>
-                            <div class="research-item-title">CBDC Infrastructure Analysis</div>
-                            <div class="research-item-meta">Infrastructure &bull; Jan 2026</div>
-                        </li>
-                        <li>
-                            <div class="research-item-title">Digital Securities Framework</div>
-                            <div class="research-item-meta">Policy &amp; Regulation &bull; Dec 2025</div>
-                        </li>
-                    </ul>
+    <section class="db-grid split">
+        <article class="db-card c-4" id="next">
+            <div class="db-card-head"><div><h2><i class="fas fa-route" aria-hidden="true"></i><span data-i18n="next_title"></span></h2><p data-i18n="next_sub"></p></div></div>
+            <div class="db-progress-head" id="db-next-progress"></div>
+            <div class="db-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="db-next-meter" style="width:0"></span></div>
+            <ul class="db-checklist" id="db-checklist"></ul>
+        </article>
+        <article class="db-card c-8" id="progress">
+            <div class="db-card-head">
+                <div><h2><i class="fas fa-chart-line" aria-hidden="true"></i><span data-i18n="prog_title"></span></h2><p data-i18n="prog_sub"></p></div>
+                <div class="db-seg" id="db-period" role="group" aria-label="Period">
+                    <button type="button" data-v="30" data-i18n="p30"></button><button type="button" data-v="90" data-i18n="p90"></button><button type="button" data-v="365" data-i18n="p365"></button><button type="button" data-v="all" data-i18n="pall"></button>
                 </div>
+            </div>
+            <div class="db-legend" id="db-prog-legend" hidden><span><i class="sw" style="background:#338ced" aria-hidden="true"></i><span data-i18n="score"></span></span><span><i class="sw dash" aria-hidden="true"></i><span data-i18n="pass_line"></span></span></div>
+            <div class="db-chart" id="db-prog-chart"></div>
+            <details class="db-table-toggle"><summary data-i18n="show_table"></summary><div id="db-prog-table"></div></details>
+        </article>
+    </section>
 
-                <!-- Institutional Adoption Monitor -->
-                <div class="intel-card">
-                    <div class="intel-header">
-                        <div class="intel-title"><i class="fas fa-building" style="color:var(--accent-gold);"></i> Institutional Adoption Monitor</div>
-                        <a href="observatory/" class="intel-link">More initiatives &rarr;</a>
-                    </div>
-                    <div class="intel-list">
-                        <div class="inst-item" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-                            <div class="inst-logo"><i class="fas fa-landmark"></i></div>
-                            <div class="inst-info">
-                                <h4>BlackRock</h4>
-                                <p>Tokenized fund initiative expansion (BUIDL)</p>
-                            </div>
-                        </div>
-                        <div class="inst-item" style="padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-                            <div class="inst-logo"><i class="fas fa-network-wired"></i></div>
-                            <div class="inst-info">
-                                <h4>JPMorgan</h4>
-                                <p>Expansion of Onyx blockchain settlement network</p>
-                            </div>
-                        </div>
-                        <div class="inst-item" style="padding: 15px 0;">
-                            <div class="inst-logo"><i class="fas fa-file-contract"></i></div>
-                            <div class="inst-info">
-                                <h4>DTCC</h4>
-                                <p>Tokenized collateral pilot completion</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- REGULATION & MARKETS -->
+    <h2 class="db-section-title" id="reg" data-i18n="sec_reg">Regulation & markets</h2>
+    <section class="db-grid">
+        <article class="db-card c-7" id="calendar">
+            <div class="db-card-head">
+                <div><h2><i class="far fa-calendar" aria-hidden="true"></i><span data-i18n="cal_title"></span></h2><p data-i18n="cal_sub"></p></div>
+                <button class="db-btn sm" type="button" id="db-cal-ics"><i class="far fa-calendar-plus" aria-hidden="true"></i><span data-i18n="ics_all"></span></button>
             </div>
-        </section>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:6px">
+                <div class="db-seg" id="db-cal-mode" role="group" aria-label="Timeframe"><button type="button" data-v="upcoming" data-i18n="upcoming"></button><button type="button" data-v="past" data-i18n="past"></button></div>
+                <div class="db-chips" id="db-cal-jur" role="group" aria-label="Jurisdiction"><button class="db-chip" type="button" data-v="all" data-i18n="all"></button><button class="db-chip" type="button" data-v="EU">UE</button><button class="db-chip" type="button" data-v="US">É-U</button><button class="db-chip" type="button" data-v="UK">R-U</button><button class="db-chip" type="button" data-v="APAC">APAC</button></div>
+            </div>
+            <ul class="db-list" id="db-cal-list"><li class="db-skel-wrap"><div class="db-skel" style="height:180px;margin-top:10px"></div></li></ul>
+        </article>
+        <article class="db-card c-5" id="competency">
+            <div class="db-card-head"><div><h2><i class="fas fa-layer-group" aria-hidden="true"></i><span data-i18n="comp_title"></span></h2><p data-i18n="comp_sub"></p></div></div>
+            <div id="db-comp-chart"></div>
+            <details class="db-table-toggle"><summary data-i18n="show_table"></summary><div id="db-comp-table"></div></details>
+        </article>
+        <article class="db-card c-12" id="market">
+            <div class="db-card-head">
+                <div><h2><i class="fas fa-chart-bar" aria-hidden="true"></i><span data-i18n="mk_title"></span></h2><p data-i18n="mk_sub"></p></div>
+                <a class="db-btn sm" href="observatory/index.html"><i class="fas fa-satellite-dish" aria-hidden="true"></i><span data-i18n="mk_obs"></span></a>
+            </div>
+            <div class="db-stats" id="db-mk-stats"></div>
+            <h3 style="font-size:13px;color:var(--db-text-2);margin:4px 0 8px;font-weight:600" data-i18n="mk_funds"></h3>
+            <div class="db-chart sm" id="db-mk-chart"></div>
+            <details class="db-table-toggle"><summary data-i18n="show_table"></summary><div id="db-mk-table"></div></details>
+            <div class="db-card-foot"><span id="db-mk-stables"></span><span id="db-mk-note"></span></div>
+        </article>
+    </section>
 
-        <!-- SIMULATION HISTORY -->
-        <div class="card span-4" data-aos="fade-up" data-aos-delay="200" id="simulations-section">
-            <div class="card-header">
-                <div class="card-title" id="sim-table-title"><i class="fas fa-list"></i> Historique des Simulations
-                </div>
-                <button aria-label="Bouton" class="btn-glass" style="font-size:11px; padding:5px 10px;">View Full
-                    Logs</button>
+    <!-- RESEARCH -->
+    <h2 class="db-section-title" id="research-sec" data-i18n="sec_research">Research</h2>
+    <section class="db-grid">
+        <article class="db-card c-7" id="research">
+            <div class="db-card-head">
+                <div><h2><i class="far fa-newspaper" aria-hidden="true"></i><span data-i18n="res_title"></span></h2><p data-i18n="res_sub"></p></div>
+                <div class="db-chips" id="db-res-filter" role="group" aria-label="Category"><button class="db-chip" type="button" data-v="all" data-i18n="f_all"></button><button class="db-chip" type="button" data-v="research" data-i18n="f_research"></button><button class="db-chip" type="button" data-v="observatory" data-i18n="f_observatory"></button><button class="db-chip" type="button" data-v="learn" data-i18n="f_learn"></button></div>
             </div>
-            <table style="width:100%;">
-                <thead>
-                    <tr>
-                        <th id="col-date">Date</th>
-                        <th id="col-scenario">Scénario</th>
-                        <th id="col-type">Type</th>
-                        <th id="col-result">Résultat</th>
-                        <th id="col-action">Action</th>
-                    </tr>
-                </thead>
-                <tbody id="sim-table-body">
-                    <!-- JS Injected -->
-                </tbody>
-            </table>
-        </div>
-        <!-- CORPORATE ADMIN DASHBOARD (Phase 118) -->
-        <div class="card span-4" data-aos="fade-up" id="admin-section" style="display:none;">
-            <div class="card-header"
-                style="border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px;">
-                <div class="card-title">
-                    <i class="fas fa-building-user" style="color:var(--accent-gold);"></i> Corporate Admin Center
-                </div>
-                <div style="font-size:12px; color:var(--text-muted); padding-top:5px;">
-                    Gouvernance d'équipe, Analytics d'usage &amp; Suivi des Accréditations.
-                </div>
+            <ul class="db-list" id="db-res-list"><li class="db-skel-wrap"><div class="db-skel" style="height:220px"></div></li></ul>
+            <button class="db-btn sm" type="button" id="db-res-more" style="margin-top:10px" hidden data-i18n="more"></button>
+        </article>
+        <article class="db-card c-5" id="watchlist">
+            <div class="db-card-head">
+                <div><h2><i class="far fa-star" aria-hidden="true"></i><span data-i18n="wl_title"></span></h2></div>
+                <div class="db-seg" id="db-wl-tabs" role="group" aria-label="View"><button type="button" data-v="watchlist" data-i18n="wl_tab"></button><button type="button" data-v="notes" data-i18n="notes_tab"></button></div>
             </div>
-            <!-- ADMIN KPI CARDS -->
-            <div
-                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-bottom:30px;">
-                <!-- KPI 1 -->
-                <div
-                    style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:12px; padding:20px;">
-                    <div
-                        style="color:var(--text-muted); font-size:12px; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">
-                        Collaborateurs Actifs</div>
-                    <div style="font-size:32px; font-weight:800; color:white; font-family:'Outfit', sans-serif;">12<span
-                            style="font-size:14px; color:#64748b; font-weight:500;">/50 Seats</span></div>
-                    <div style="font-size:11px; color:var(--accent-green); margin-top:5px;"><i
-                            class="fas fa-arrow-trend-up"></i> +2 ce mois</div>
-                </div>
-                <!-- KPI 2 -->
-                <div
-                    style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:12px; padding:20px;">
-                    <div
-                        style="color:var(--text-muted); font-size:12px; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">
-                        Stress Tests Exécutés</div>
-                    <div style="font-size:32px; font-weight:800; color:white; font-family:'Outfit', sans-serif;">1,284
-                    </div>
-                    <div style="font-size:11px; color:var(--accent-green); margin-top:5px;"><i class="fas fa-bolt"></i>
-                        Forte activité (Q1)</div>
-                </div>
-                <!-- KPI 3 -->
-                <div
-                    style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:12px; padding:20px; border-top:3px solid var(--accent-gold);">
-                    <div
-                        style="color:var(--text-muted); font-size:12px; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">
-                        Certifications Academy</div>
-                    <div
-                        style="font-size:32px; font-weight:800; color:var(--accent-gold); font-family:'Outfit', sans-serif;">
-                        8<span style="font-size:14px; color:#64748b; font-weight:500;"> Alumni</span></div>
-                    <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">Taux de réussite: 92%</div>
+            <div id="db-wl-pane"><ul class="db-list db-scroll" id="db-wl-list"></ul></div>
+            <div id="db-notes-pane" hidden>
+                <label class="sr-only" for="db-notes" data-i18n="notes_tab"></label>
+                <textarea class="db-input db-notes" id="db-notes" data-i18n-ph="notes_ph"></textarea>
+                <div class="db-kpi-meta" id="db-notes-status" style="margin-top:6px" data-i18n="notes_saved"></div>
+            </div>
+        </article>
+    </section>
+
+    <!-- WORK HISTORY -->
+    <h2 class="db-section-title" id="work" data-i18n="sec_work">Work history</h2>
+    <section class="db-grid split">
+        <article class="db-card c-8" id="simulations">
+            <div class="db-card-head">
+                <div><h2><i class="fas fa-table-list" aria-hidden="true"></i><span data-i18n="sim_title"></span></h2><p data-i18n="sim_sub"></p></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap" id="db-sim-tools" hidden>
+                    <label class="sr-only" for="db-sim-search" data-i18n="sim_search"></label>
+                    <input class="db-input" id="db-sim-search" type="search" data-i18n-ph="sim_search" />
+                    <button class="db-btn sm" type="button" id="db-sim-csv"><i class="fas fa-file-csv" aria-hidden="true"></i>CSV</button>
                 </div>
             </div>
-            <!-- TEAMS & CERTIFICATION TABLE -->
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-                <div style="display:flex; align-items:center; gap:15px;">
-                    <h3 style="font-size:16px; font-weight:700;"><i class="fas fa-users"
-                            style="margin-right:8px; color:var(--accent-blue);"></i> État des Accréditations (Team)</h3>
-                    <select
-                        style="background:rgba(255,255,255,0.05); border:1px solid var(--border); color:var(--text-main); font-size:12px; padding:4px 10px; border-radius:6px; outline:none;">
-                        <option value="all">Tous les départements</option>
-                        <option value="risk">Risk Mgt</option>
-                        <option value="compliance">Compliance</option>
-                        <option value="trading">Trading</option>
-                    </select>
-                </div>
-                <div style="display:flex; gap:10px;">
-                    <select onchange="if(this.value) alert('Exportation: ' + this.options[this.selectedIndex].text)"
-                        style="background:rgba(255,255,255,0.05); border:1px solid var(--border); color:var(--text-main); font-size:12px; padding:4px 10px; border-radius:6px; outline:none;">
-                        <option value="">Exporter un Snapshot...</option>
-                        <option value="jan">Snapshot Mensuel (Janv 2026)</option>
-                        <option value="q4">Snapshot Trimestriel (Q4 2025)</option>
-                    </select>
-                    <button class="btn-glass" onclick="alert('Exportation LMS au format CSV en préparation...')"
-                        style="font-size:12px; padding:6px 14px;">
-                        <i class="fas fa-file-csv" style="margin-right:5px;"></i> Export LMS
-                    </button>
-                </div>
-            </div>
-            <div
-                style="overflow-x:auto; background:rgba(0,0,0,0.2); border-radius:12px; border:1px solid var(--border);">
-                <table style="width:100%; border-collapse:collapse; text-align:left;">
-                    <thead style="background:rgba(255,255,255,0.03); border-bottom:1px solid var(--border);">
-                        <tr>
-                            <th
-                                style="padding:15px 20px; color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
-                                Collaborateur</th>
-                            <th
-                                style="padding:15px 20px; color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
-                                Département</th>
-                            <th
-                                style="padding:15px 20px; color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
-                                Dernière Activité</th>
-                            <th
-                                style="padding:15px 20px; color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
-                                Statut Academy</th>
-                            <th
-                                style="padding:15px 20px; color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
-                                Vérification (Hash)</th>
-                            <th
-                                style="padding:15px 20px; color:#888; font-size:11px; text-transform:uppercase; letter-spacing:1px;">
-                                Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Mock Row 1 -->
-                        <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
-                            <td style="padding:15px 20px; font-weight:600; display:flex; align-items:center; gap:10px;">
-                                <div
-                                    style="width:30px; height:30px; border-radius:50%; background:var(--accent-blue); display:flex; align-items:center; justify-content:center; font-size:12px; color:white;">
-                                    AP</div>
-                                Alice P.
-                            </td>
-                            <td style="padding:15px 20px; color:var(--text-muted); font-size:13px;">Risk Mgt</td>
-                            <td style="padding:15px 20px; color:var(--text-muted); font-size:13px;">Il y a 2h</td>
-                            <td style="padding:15px 20px;">
-                                <span
-                                    style="background:rgba(217, 119, 6, 0.2); color:#fbbf24; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700; border:1px solid rgba(217, 119, 6, 0.5);">Niveau
-                                    Expert (Or)</span>
-                            </td>
-                            <td
-                                style="padding:15px 20px; font-family:'JetBrains Mono', monospace; font-size:11px; color:#64748b;">
-                                <a href="verify.html?id=DCM-2026-A1B2C3"
-                                    style="color:var(--accent-blue); text-decoration:none;" target="_blank"><i
-                                        class="fas fa-shield-check"></i> DCM-2026-A1B2C3</a>
-                            </td>
-                            <td style="padding:15px 20px;">
-                                <button
-                                    style="background:none; border:none; color:var(--text-muted); cursor:pointer;"><i
-                                        class="fas fa-ellipsis-v"></i></button>
-                            </td>
-                        </tr>
-                        <!-- Mock Row 2 -->
-                        <tr style="border-bottom:none;">
-                            <td style="padding:15px 20px; font-weight:600; display:flex; align-items:center; gap:10px;">
-                                <div
-                                    style="width:30px; height:30px; border-radius:50%; background:#475569; display:flex; align-items:center; justify-content:center; font-size:12px; color:white;">
-                                    MR</div>
-                                Marc R.
-                            </td>
-                            <td style="padding:15px 20px; color:var(--text-muted); font-size:13px;">Compliance</td>
-                            <td style="padding:15px 20px; color:var(--text-muted); font-size:13px;">Il y a 1j</td>
-                            <td style="padding:15px 20px;">
-                                <span
-                                    style="background:rgba(255, 255, 255, 0.05); color:var(--text-muted); padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; border:1px solid rgba(255, 255, 255, 0.1);">En
-                                    cours (45%)</span>
-                            </td>
-                            <td
-                                style="padding:15px 20px; font-family:'JetBrains Mono', monospace; font-size:11px; color:#475569;">
-                                -
-                            </td>
-                            <td style="padding:15px 20px;">
-                                <button
-                                    style="background:none; border:none; color:var(--text-muted); cursor:pointer;"><i
-                                        class="fas fa-ellipsis-v"></i></button>
-                            </td>
-                        </tr>
-                    </tbody>
+            <div class="db-table-wrap" id="db-sim-wrap" hidden>
+                <table class="db-table">
+                    <thead><tr><th scope="col" id="db-sim-sort" aria-sort="descending"><button type="button"><span data-i18n="date"></span><i class="fas fa-arrow-down" aria-hidden="true"></i></button></th><th scope="col" data-i18n="scenario"></th><th scope="col" data-i18n="type"></th><th scope="col" data-i18n="result"></th></tr></thead>
+                    <tbody id="db-sim-body"></tbody>
                 </table>
             </div>
-            <div style="margin-top:20px; text-align:right;">
-                <button class="btn-glass" id="inviteBtn" onclick="openInviteModal()"
-                    style="background:var(--accent-blue); color:white; border-color:var(--accent-blue);">
-                    <i class="fas fa-user-plus" style="margin-right:5px;"></i> Inviter des collaborateurs
-                </button>
+            <button class="db-btn sm" type="button" id="db-sim-more" style="margin-top:10px" hidden data-i18n="more"></button>
+            <div class="db-empty" id="db-sim-empty" hidden><i class="fas fa-flask-vial big" aria-hidden="true"></i><span data-i18n="sim_empty"></span><a class="db-btn sm" href="yield-mechanics.html" data-i18n="k_go_sims"></a></div>
+        </article>
+        <article class="db-card c-4" id="activity">
+            <div class="db-card-head"><div><h2><i class="fas fa-wave-square" aria-hidden="true"></i><span data-i18n="act_title"></span></h2><p data-i18n="act_sub"></p></div></div>
+            <ul class="db-list db-scroll" id="db-act-list"><li class="db-skel-wrap"><div class="db-skel" style="height:200px"></div></li></ul>
+        </article>
+    </section>
+
+    <!-- TOOLS -->
+    <h2 class="db-section-title" id="tools-sec" data-i18n="sec_tools">Tools</h2>
+    <section class="db-grid">
+        <article class="db-card c-12" id="tools">
+            <div class="db-card-head"><div><h2><i class="fas fa-toolbox" aria-hidden="true"></i><span data-i18n="tools_title"></span></h2><p data-i18n="tools_sub"></p></div></div>
+            <div class="db-tools" id="db-tools"></div>
+        </article>
+    </section>
+
+    <!-- REPORTS & GOVERNANCE -->
+    <h2 class="db-section-title" id="ws-title" data-i18n="sec_ws">Reports & governance</h2>
+    <section class="db-grid split" id="workspace">
+        <article class="db-card c-4" id="reports">
+            <div class="db-card-head"><div><h2><i class="fas fa-file-signature" aria-hidden="true"></i><span data-i18n="rep_title"></span></h2><p data-i18n="rep_sub"></p></div></div>
+            <ul class="db-list" id="db-reports" style="display:flex;flex-direction:column;gap:8px"></ul>
+            <div class="db-locked" id="db-reports-lock" style="margin-top:12px" hidden><i class="fas fa-lock" aria-hidden="true"></i><div data-i18n="r_lock"></div><a class="db-btn sm" href="pricing.html" data-i18n="upgrade"></a></div>
+        </article>
+        <article class="db-card c-8" id="audit">
+            <div class="db-card-head">
+                <div><h2><i class="fas fa-fingerprint" aria-hidden="true"></i><span data-i18n="aud_title"></span></h2><p data-i18n="aud_sub"></p></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap" id="db-audit-actions" hidden><button class="db-btn sm" type="button" id="db-audit-csv"><i class="fas fa-file-csv" aria-hidden="true"></i><span data-i18n="aud_csv"></span></button><a class="db-btn sm" href="audit-trail.html" data-i18n="aud_full"></a></div>
             </div>
-        </div>
-
-        <!-- ===== INVITE COLLABORATEURS MODAL ===== -->
-        <div id="inviteModal" onclick="if(event.target===this)closeInviteModal()"
-            style="display:none; position:fixed; inset:0; background:rgba(2,6,23,0.85); z-index:50000; backdrop-filter:blur(8px); align-items:center; justify-content:center;">
-            <div
-                style="background:#0f172a; border:1px solid rgba(59,130,246,0.3); border-radius:20px; padding:40px; max-width:480px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.7); position:relative;">
-                <button onclick="closeInviteModal()"
-                    style="position:absolute; top:18px; right:18px; background:none; border:none; color:#64748b; font-size:18px; cursor:pointer;"><i
-                        class="fas fa-times"></i></button>
-                <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
-                    <div
-                        style="width:48px; height:48px; border-radius:12px; background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.25); display:flex; align-items:center; justify-content:center; font-size:20px; color:#60a5fa;">
-                        <i class="fas fa-user-plus"></i>
-                    </div>
-                    <div>
-                        <div style="font-family:'Urbanist',sans-serif; font-weight:800; font-size:18px; color:white;">
-                            Inviter un Collaborateur</div>
-                        <div style="font-size:13px; color:#64748b;">Rejoindre l'espace DCM Core</div>
-                    </div>
-                </div>
-                <div style="margin-bottom:16px;">
-                    <label
-                        style="display:block; font-size:11px; color:#64748b; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Email
-                        professionnel</label>
-                    <input id="inviteEmail" type="email" placeholder="collaborateur@entreprise.com"
-                        style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px 16px; color:white; font-size:14px; font-family:'Urbanist',sans-serif; outline:none; transition:border-color 0.3s; box-sizing:border-box;"
-                        onfocus="this.style.borderColor='rgba(59,130,246,0.5)'"
-                        onblur="this.style.borderColor='rgba(255,255,255,0.1)'" />
-                </div>
-                <div style="margin-bottom:16px;">
-                    <label
-                        style="display:block; font-size:11px; color:#64748b; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Rôle</label>
-                    <select id="inviteRole"
-                        style="width:100%; background:rgba(30,41,59,0.9); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px 16px; color:white; font-size:14px; font-family:'Urbanist',sans-serif; outline:none;">
-                        <option value="viewer">Viewer — Lecture seule</option>
-                        <option value="analyst">Analyst — Accès Research &amp; Dashboard</option>
-                        <option value="admin">Admin — Accès complet</option>
-                    </select>
-                </div>
-                <div style="margin-bottom:24px;">
-                    <label
-                        style="display:block; font-size:11px; color:#64748b; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Message
-                        (optionnel)</label>
-                    <textarea id="inviteMsg" placeholder="Je vous invite à rejoindre notre espace DCM Core..."
-                        rows="3"
-                        style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:12px 16px; color:white; font-size:14px; font-family:'Urbanist',sans-serif; outline:none; resize:vertical; box-sizing:border-box;"></textarea>
-                </div>
-                <div style="display:flex; gap:12px;">
-                    <button onclick="sendInvite()"
-                        style="flex:1; background:linear-gradient(135deg,#3b82f6,#2563eb); color:white; border:none; padding:13px; border-radius:10px; font-weight:700; font-size:14px; cursor:pointer; font-family:'Urbanist',sans-serif; transition:all 0.3s;"
-                        onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(59,130,246,0.35)'"
-                        onmouseout="this.style.transform=''; this.style.boxShadow=''">
-                        <i class="fas fa-paper-plane" style="margin-right:8px;"></i>Envoyer l'invitation
-                    </button>
-                    <button onclick="closeInviteModal()"
-                        style="padding:13px 20px; background:rgba(255,255,255,0.05); color:#94a3b8; border:1px solid rgba(255,255,255,0.08); border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; font-family:'Urbanist',sans-serif;">Annuler</button>
-                </div>
-            </div>
-        </div>
-
-
-        <!-- REPORTS CENTER (Phase 108) -->
-        <div class="card span-4" data-aos="fade-up" id="reports-section" style="display:none;">
-            <div class="card-header">
-                <div class="card-title"><i class="fas fa-file-signature"></i> Institutional Report Center</div>
-                <div style="font-size:12px; color:var(--text-muted);">Générez vos bundles de conformité Regulator-Ready.
-                </div>
-            </div>
-            <div
-                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-top:20px;">
-                <div class="card" style="background:rgba(255,255,255,0.02); border:1px dashed var(--border);">
-                    <div style="font-weight:800; margin-bottom:10px;"><i class="fas fa-file-pdf"
-                            style="color:#ef4444"></i> DCM Institutional Bundle</div>
-                    <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">Inclut : Risk Exposure,
-                        Methodology Framework, et Audit Trail complet.</p>
-                    <button class="btn-glass" onclick="DashboardEngine.generateReport('bundle')"
-                        style="width:100%; justify-content:center; background:var(--accent-blue); color:white;">
-                        <i class="fas fa-download"></i> Générer le PDF
-                    </button>
-                </div>
-                <div class="card" style="background:rgba(255,255,255,0.02); border:1px dashed var(--border);">
-                    <div style="font-weight:800; margin-bottom:10px;"><i class="fas fa-database"
-                            style="color:var(--accent-cyan)"></i> Raw Data Export (JSON/CSV)</div>
-                    <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">Exportation brute de toutes
-                        les simulations et logs SHA-256 pour audit externe.</p>
-                    <button class="btn-glass" onclick="DashboardEngine.generateReport('data')"
-                        style="width:100%; justify-content:center;">
-                        <i class="fas fa-code"></i> Exporter JSON
-                    </button>
-                </div>
-            </div>
-            <div
-                style="margin-top:30px; padding:20px; background:rgba(16,185,129,0.05); border:1px solid rgba(16,185,129,0.1); border-radius:12px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <div>
-                        <div style="font-weight:800; color:var(--accent-green);">Programmation Automatique</div>
-                        <div style="font-size:12px; color:var(--text-muted);">Envoyez des rapports mensuels directement
-                            à votre département Compliance.</div>
-                    </div>
-                    <button class="btn-glass" onclick="alert('Configuration des rapports planifiés (Phase 109)')"
-                        style="font-size:12px;">Configurer</button>
-                </div>
-            </div>
-        </div>
-        <!-- MODEL VALIDATION (Phase 112) -->
-        <div class="card span-4" data-aos="fade-up" id="validation-section" style="display:none;">
-            <div class="card-header">
-                <div class="card-title"><i class="fas fa-microscope"></i> Model Sensitivity &amp; Stress Testing</div>
-                <div style="font-size:12px; color:var(--text-muted);">Simulez des chocs de marché pour valider la
-                    robustesse du score DCM.</div>
-            </div>
-            <div style="display:grid; grid-template-columns: 1fr 2fr; gap:30px; margin-top:20px;">
-                <!-- Controls -->
-                <div class="card" style="background:rgba(255,255,255,0.01);">
-                    <h3 style="font-size:14px; margin-bottom:15px;">Configuration du Test</h3>
-                    <div class="form-group" style="margin-bottom:15px;">
-                        <label style="display:block; font-size:11px; margin-bottom:5px;">Scénario de Stress</label>
-                        <select class="input-glass" id="stress-scenario" style="width:100%;">
-                            <option value="LIQUIDITY_SHOCK">Choc de Liquidité (-70%)</option>
-                            <option value="REGULATORY_FREEZE">Gel Réglementaire (MiCA Penalty)</option>
-                            <option value="COLLATERAL_DEPEGGING">Depeg Collatéral (-40%)</option>
-                        </select>
-                    </div>
-                    <button class="btn-glass" onclick="DashboardEngine.runStressTest()"
-                        style="width:100%; justify-content:center; background:var(--accent-purple);">
-                        <i class="fas fa-vial"></i> Lancer la Simulation
-                    </button>
-                    <div
-                        style="margin-top:20px; padding:15px; border-radius:10px; background:rgba(168, 85, 247, 0.05); font-size:11px; color:var(--text-muted);">
-                        <i class="fas fa-info-circle"></i> Ces tests impactent les scores en temps réel selon le
-                        <strong>Governance Framework v1.0</strong>.
-                    </div>
-                </div>
-                <!-- Results -->
-                <div class="card" id="stress-results-placeholder"
-                    style="background:rgba(255,255,255,0.01); display:flex; flex-direction:column; justify-content:center; align-items:center; color:var(--text-muted); min-height:200px;">
-                    <i class="fas fa-chart-line" style="font-size:40px; margin-bottom:15px; opacity:0.2;"></i>
-                    <p>En attente de simulation...</p>
-                </div>
-                <div class="card" id="stress-results-card"
-                    style="background:rgba(255,255,255,0.02); display:none; min-height:200px;">
-                    <h3 style="font-size:14px; margin-bottom:15px;">Audit de Résilience</h3>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px;">
-                        <div class="metric">
-                            <span style="font-size:11px; opacity:0.6;">Baseline Score</span>
-                            <div id="res-baseline" style="font-size:24px; font-weight:800;">--</div>
-                        </div>
-                        <div class="metric">
-                            <span style="font-size:11px; opacity:0.6;">Shocked Score</span>
-                            <div id="res-shocked" style="font-size:24px; font-weight:800; color:#ef4444;">--</div>
-                        </div>
-                    </div>
-                    <div style="padding:15px; border-radius:8px; background:rgba(255,255,255,0.05);">
-                        <div style="display:flex; justify-content:space-between; font-size:12px;">
-                            <span>Variance de Sensibilité:</span>
-                            <span id="res-variance" style="font-weight:700;">--</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- 7.5 QUIZ PERFORMANCE ANALYTICS (Phase 7) -->
-        <div class="card span-4" data-aos="fade-up" id="quiz-analytics-section"
-            style="border-top: 3px solid var(--accent-blue);">
-            <div class="card-header">
-                <div class="card-title"><i class="fas fa-brain"></i> Quiz Performance & Learning Analytics</div>
-                <div style="font-size:12px; color:var(--text-muted);">Analyse de la montée en compétences et maîtrise
-                    des thématiques.</div>
-            </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr 1.5fr; gap:25px; margin-top:20px;">
-                <!-- Summary Stats -->
-                <div class="card" style="background:rgba(255,255,255,0.01);">
-                    <h3
-                        style="font-size:13px; margin-bottom:15px; text-transform:uppercase; letter-spacing:1px; opacity:0.7;">
-                        Indicateurs Clés</h3>
-                    <div style="display:flex; flex-direction:column; gap:15px;" id="quiz-summary-metrics">
-                        <div class="metric">
-                            <span style="font-size:11px; opacity:0.6;">Taux de Réussite Global</span>
-                            <div style="font-size:22px; font-weight:800; color:var(--accent-green);"
-                                id="quiz-pass-rate">--%</div>
-                        </div>
-                        <div class="metric">
-                            <span style="font-size:11px; opacity:0.6;">Score Moyen</span>
-                            <div style="font-size:22px; font-weight:800;" id="quiz-avg-score">--%</div>
-                        </div>
-                        <div class="metric">
-                            <span style="font-size:11px; opacity:0.6;">Temps de Réflexion Avg.</span>
-                            <div style="font-size:22px; font-weight:800; color:var(--accent-blue);" id="quiz-avg-time">
-                                --s</div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Pass/Fail Chart -->
-                <div class="card"
-                    style="background:rgba(255,255,255,0.01); height:280px; display:flex; flex-direction:column;">
-                    <h3
-                        style="font-size:13px; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px; opacity:0.7;">
-                        Succès / Échecs</h3>
-                    <div style="flex:1; position:relative;">
-                        <canvas id="quizPassFailChart"></canvas>
-                    </div>
-                </div>
-                <!-- Theme Accuracy Radar -->
-                <div class="card"
-                    style="background:rgba(255,255,255,0.01); height:280px; display:flex; flex-direction:column;">
-                    <h3
-                        style="font-size:13px; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px; opacity:0.7;">
-                        Maîtrise par Thématique</h3>
-                    <div style="flex:1; position:relative;">
-                        <canvas id="quizThemeChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 8. INSTITUTIONAL GOVERNANCE (Phase 75) -->
-        <div class="card span-4" id="institutional-section"
-            style="display:none; border-top: 3px solid #6366f1; background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.5));">
-            <div class="card-header" style="margin-bottom:24px;">
-                <div class="card-title"><i class="fas fa-shield-halved"></i> Institutional Governance &amp; Hardening
-                </div>
-                <span class="status-badge"
-                    style="background:#6366f1; color:white; padding:5px 12px; border-radius:20px; font-size:10px; font-weight:800; letter-spacing:1px;">ENTERPRISE
-                    GRADE</span>
-            </div>
-
-            <!-- TOP ROW: Audit Trail + SLA -->
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:20px;">
-                <!-- Audit Trail -->
-                <div>
-                    <h4
-                        style="color:white; font-size:13px; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-                        <i class="fas fa-list-check" style="color:#6366f1;"></i> Audit Trail (Live)
-                    </h4>
-                    <div id="audit-trail-container"
-                        style="background:rgba(0,0,0,0.25); border-radius:10px; height:190px; overflow-y:auto; border:1px solid rgba(99,102,241,0.25); padding:10px;">
-                        <!-- Audit logs injected here -->
-                    </div>
-                </div>
-                <!-- SLA -->
-                <div>
-                    <h4
-                        style="color:white; font-size:13px; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-                        <i class="fas fa-clock-rotate-left" style="color:#6366f1;"></i> System SLA &amp; Performance
-                    </h4>
-                    <div
-                        style="background:rgba(0,0,0,0.25); border-radius:10px; padding:18px; border:1px solid rgba(99,102,241,0.25); height:190px; display:flex; flex-direction:column; justify-content:center; gap:14px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:var(--text-muted); font-size:13px;">Uptime Mensuel</span>
-                            <span
-                                style="color:#10b981; font-weight:800; font-family:'JetBrains Mono',monospace;">99.98%</span>
-                        </div>
-                        <div style="width:100%; height:5px; background:rgba(255,255,255,0.08); border-radius:3px;">
-                            <div style="width:99%; height:100%; background:#10b981; border-radius:3px;"></div>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:var(--text-muted); font-size:13px;">Latence API</span>
-                            <span
-                                style="color:white; font-weight:800; font-family:'JetBrains Mono',monospace;">142ms</span>
-                        </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="color:var(--text-muted); font-size:13px;">Blocks certifiés</span>
-                            <span
-                                style="color:var(--accent-cyan); font-weight:800; font-family:'JetBrains Mono',monospace;"
-                                id="gov-block-count">4,291</span>
-                        </div>
-                        <button class="btn-glass" onclick="AuditLogger.exportTransparencyReport()"
-                            style="width:100%; font-size:11px; margin-top:4px; justify-content:center;">
-                            <i class="fas fa-download"></i> Export Transparency Report
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BOTTOM ROW: Action Buttons -->
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
-                <!-- Notarize Head -->
-                <div
-                    style="background:rgba(6,182,212,0.05); border:1px solid rgba(6,182,212,0.2); border-radius:14px; padding:22px;">
-                    <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-                        <div
-                            style="width:44px; height:44px; border-radius:10px; background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.25); display:flex; align-items:center; justify-content:center; font-size:18px; color:#06b6d4; flex-shrink:0;">
-                            <i class="fas fa-anchor"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight:800; color:white; font-size:14px;">Notarize HEAD <span
-                                    style="font-size:10px; color:#06b6d4; background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.2); border-radius:20px; padding:2px 8px; margin-left:4px; font-weight:700;">Phase
-                                    84</span></div>
-                            <div style="font-size:12px; color:#64748b; margin-top:2px;">Ancrage cryptographique du HEAD
-                                de la chaîne d'audit sur-chain.</div>
-                        </div>
-                    </div>
-                    <div
-                        style="font-size:12px; color:#94a3b8; line-height:1.6; margin-bottom:16px; background:rgba(0,0,0,0.2); border-radius:8px; padding:10px 12px;">
-                        <i class="fas fa-info-circle" style="color:#06b6d4; margin-right:6px;"></i>
-                        Génère un hash SHA-256 du dernier bloc d'audit et l'ancre sur Ethereum (Sepolia testnet). Chaque
-                        notarisation est horodatée et irréversible.
-                    </div>
-                    <button onclick="govNotarizeHead()" id="notarize-btn"
-                        style="width:100%; padding:13px; border-radius:10px; border:1px solid rgba(6,182,212,0.4); background:rgba(6,182,212,0.08); color:#06b6d4; font-weight:800; font-size:13px; cursor:pointer; font-family:'Urbanist',sans-serif; transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:10px;"
-                        onmouseover="this.style.background='rgba(6,182,212,0.15)'; this.style.transform='translateY(-2px)'"
-                        onmouseout="this.style.background='rgba(6,182,212,0.08)'; this.style.transform=''">
-                        <i class="fas fa-anchor"></i> NOTARIZE HEAD (Phase 84)
-                    </button>
-                </div>
-
-                <!-- Generate Auditor Export (MRM) -->
-                <div
-                    style="background:rgba(245,158,11,0.05); border:1px solid rgba(245,158,11,0.2); border-radius:14px; padding:22px;">
-                    <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
-                        <div
-                            style="width:44px; height:44px; border-radius:10px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); display:flex; align-items:center; justify-content:center; font-size:18px; color:#f59e0b; flex-shrink:0;">
-                            <i class="fas fa-file-signature"></i>
-                        </div>
-                        <div>
-                            <div style="font-weight:800; color:white; font-size:14px;">Auditor Export <span
-                                    style="font-size:10px; color:#f59e0b; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.2); border-radius:20px; padding:2px 8px; margin-left:4px; font-weight:700;">MRM</span>
-                            </div>
-                            <div style="font-size:12px; color:#64748b; margin-top:2px;">Export certifié pour la fonction
-                                de Model Risk Management.</div>
-                        </div>
-                    </div>
-                    <div
-                        style="font-size:12px; color:#94a3b8; line-height:1.6; margin-bottom:16px; background:rgba(0,0,0,0.2); border-radius:8px; padding:10px 12px;">
-                        <i class="fas fa-info-circle" style="color:#f59e0b; margin-right:6px;"></i>
-                        Génère un rapport JSON/PDF signé numériquement : scénarios de stress, variance de sensibilité,
-                        calibration et logs SHA-256. Format compatible MRM &amp; DORA Art. 17.
-                    </div>
-                    <button onclick="govGenerateAuditorExport()" id="auditor-export-btn"
-                        style="width:100%; padding:13px; border-radius:10px; border:1px solid rgba(245,158,11,0.4); background:rgba(245,158,11,0.08); color:#f59e0b; font-weight:800; font-size:13px; cursor:pointer; font-family:'Urbanist',sans-serif; transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:10px;"
-                        onmouseover="this.style.background='rgba(245,158,11,0.15)'; this.style.transform='translateY(-2px)'"
-                        onmouseout="this.style.background='rgba(245,158,11,0.08)'; this.style.transform=''">
-                        <i class="fas fa-file-signature"></i> GENERATE AUDITOR EXPORT (MRM)
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- AI RISK COPILOT DRAWER (Phase 119) -->
-        <div class="card" id="ai-copilot-drawer"
-            style="position:fixed; top:0; right:-450px; width:400px; height:100vh; z-index:2000; border-radius:0; border-left:1px solid var(--border); background:rgba(2, 6, 23, 0.98); backdrop-filter:blur(20px); display:flex; flex-direction:column; transition:right 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow:-10px 0 30px rgba(0,0,0,0.5);">
-            <div class="card-header"
-                style="border-bottom:1px solid rgba(255,255,255,0.05); padding:20px; min-height: 80px;">
-                <div class="card-title">
-                    <i class="fas fa-robot" style="color:var(--accent-blue);"></i> DCM Risk Copilot
-                </div>
-                <button onclick="DashboardEngine.toggleCopilot()"
-                    style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:16px; margin-left:auto;"><i
-                        class="fas fa-times"></i></button>
-            </div>
-            <div id="copilot-chat"
-                style="flex-grow:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:15px; font-size:13px; line-height:1.5;">
-                <div
-                    style="background:rgba(59, 130, 246, 0.1); border:1px solid rgba(59, 130, 246, 0.3); padding:15px; border-radius:12px; color:white;">
-                    <div style="font-weight:700; color:var(--accent-blue); margin-bottom:5px;"><i
-                            class="fas fa-bolt"></i> System Ready</div>
-                    Je suis le DCM Risk Copilot. Je suis connecté aux données de vos modèles de stress test actuels.
-                    Comment puis-je vous aider pour le prochain comité ?
-                </div>
-            </div>
-            <div style="padding:20px; border-top:1px solid rgba(255,255,255,0.05); background:rgba(0,0,0,0.2);">
-                <div id="copilot-prompts" style="display:flex; flex-direction:column; gap:8px; margin-bottom:15px;">
-                    <button class="btn-glass" onclick="DashboardEngine.askCopilot('explain')"
-                        style="font-size:11px; padding:10px; justify-content:flex-start;"><i class="fas fa-search-chart"
-                            style="color:var(--accent-purple); width:20px; text-align:center;"></i> Expliquer la chute
-                        du score sous choc de liquidité</button>
-                    <button class="btn-glass" onclick="DashboardEngine.askCopilot('summarize')"
-                        style="font-size:11px; padding:10px; justify-content:flex-start;"><i class="fas fa-list-ul"
-                            style="color:var(--accent-cyan); width:20px; text-align:center;"></i> Résumer l'impact du
-                        Regulatory Freeze en 3 points</button>
-                    <button class="btn-glass" onclick="DashboardEngine.askCopilot('draft')"
-                        style="font-size:11px; padding:10px; justify-content:flex-start;"><i class="fas fa-pen-nib"
-                            style="color:var(--accent-gold); width:20px; text-align:center;"></i> Rédiger un paragraphe
-                        pour le Risk Committee</button>
-                    <button class="btn-glass" onclick="DashboardEngine.askCopilot('comparative')"
-                        style="font-size:11px; padding:10px; justify-content:flex-start;"><i
-                            class="fas fa-balance-scale" style="color:#10b981; width:20px; text-align:center;"></i>
-                        Comparer l'impact avec la
-                        baseline</button>
-                    <button class="btn-glass" onclick="DashboardEngine.askCopilot('comex')"
-                        style="font-size:11px; padding:10px; justify-content:flex-start; border-color:#f43f5e; color:#f43f5e;"><i
-                            class="fas fa-bolt" style="width:20px; text-align:center;"></i> COMEX 60-sec Brief</button>
-                </div>
-                <div style="font-size:10px; color:#64748b; text-align:center; line-height:1.4;">
-                    <i class="fas fa-shield-halved"></i> Modèle restreint aux données du cockpit (Zero
-                    Hallucination)<br />
-                    <span
-                        style="font-family:'JetBrains Mono', monospace; font-size:9px; opacity:0.8; margin-top:5px; display:inline-block;">Copilot
-                        v1.2 / Scenario Engine v3.1</span>
-                </div>
-            </div>
-        </div>
-    </main>
-    <!-- SCRIPTS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 600,
-            once: true,
-            disable: 'mobile'
-        });
-    </script>
-    <script>
-        // Non-module wrapper — compatible with file:// and https://
-        // SessionManager, DashboardEngine etc. loaded via their own script tags or dev-unlock
-        // Graceful: page is always visible; modules enhance if available
-
-        // Initialize AOS
-        // window.addEventListener('load', function () { AOS.init({ duration: 800, once: true }); });
-
-        // Add Enterprise Demo Trigger (Phase 86)
-        window.addEventListener('load', () => {
-            const controls = document.querySelector('.dashboard-controls');
-            if (controls) {
-                const demoBtn = document.createElement('button');
-                demoBtn.className = 'btn-glass';
-                demoBtn.style.cssText = 'font-size:10px; border-color:var(--accent-cyan); color:var(--accent-cyan); margin-left:10px;';
-                demoBtn.innerHTML = '<i class="fas fa-play"></i> ENTERPRISE DEMO';
-                demoBtn.onclick = () => DashboardTour.startEnterpriseDemo();
-                controls.appendChild(demoBtn);
-            }
-        });
-
-        // Make SessionManager global for HTML onclick events
-        window.SessionManager = SessionManager;
-        window.DashboardEngine = DashboardEngine; // Added for tour access
-        window.generateDeck = function () {
-            if (SessionManager.checkAccess('REPORT_EXPORT')) {
-                const win = window.open('report.html?mode=deck', '_blank', 'width=1200,height=850');
-                if (!win) alert('Veuillez autoriser les popups pour générer le deck.');
-            }
-        };
-        window.generateReport = async function () {
-            if (SessionManager.checkAccess('REPORT_EXPORT')) {
-                // Track Growth (Phase 74)
-                if (window.GrowthEngine) {
-                    const trigger = window.GrowthEngine.recordAction('reportsGenerated');
-                    if (trigger) window.showUpgradeModal(trigger);
-                }
-                // Log Audit (Phase 75/79)
-                if (window.AuditLogger) {
-                    await window.AuditLogger.log('REPORT_GENERATED', SessionManager.getActiveRole(), { type: 'PDF_AUDIT' });
-                    await window.AuditLogger.renderAuditTrail('audit-trail-container', SessionManager.getActiveRole());
-                }
-                const win = window.open('report.html', '_blank', 'width=1000,height=1200');
-                if (!win) alert('Veuillez autoriser les popups pour générer le rapport.');
-            }
-        };
-        window.openDiploma = function () {
-            // Academy Certification (Phase 65)
-            const win = window.open('certificate.html', '_blank', 'width=1000,height=900');
-            if (!win) alert('Veuillez autoriser les popups pour afficher le certificat.');
-        };
-        window.toggleManagerMode = function () {
-            const isManager = document.getElementById('managerToggle').checked;
-            if (isManager) {
-                if (!SessionManager.checkAccess('MANAGER_VIEW')) {
-                    document.getElementById('managerToggle').checked = false;
-                    return;
-                }
-                DashboardEngine.switchToTeamView();
-                SessionManager.showToast('👥', 'Mode Manager Actif', "Affichage des données consolidées de l'équipe.");
-            } else {
-                DashboardEngine.switchToPersonalView();
-                SessionManager.showToast('👤', 'Mode Personnel', 'Retour à vos performances individuelles.');
-            }
-        };
-
-        /**
-         * APPLY SEGMENTED UI (Phase 72)
-         * Implements theme adaptation AND logical feature gating.
-         */
-        window.applySegmentedUI = (user, segment) => {
-            const { checkFeature, gateFeature } = window.DCM_CORE_FLAGS;
-            console.log(`🎨 Applying UI for Segment: ${segment}`);
-
-            // 1. Theme Tags
-            document.body.setAttribute('data-segment', segment);
-
-            // Log Audit (Phase 75/79)
-            if (window.AuditLogger) {
-                window.AuditLogger.log('SEGMENT_UI_APPLIED', segment, { userAgent: navigator.userAgent });
-                window.AuditLogger.renderAuditTrail('audit-trail-container', segment);
-            }
-
-            // 2. Contextual Branding (Phase 73)
-            const brandingEl = document.getElementById('segment-branding');
-            const bcSegment = document.getElementById('bc-segment');
-            if (brandingEl) {
-                const brands = {
-                    student: '📚 Academy Mode: Apprentissage et Certification.',
-                    pro: '🛠️ Professional Toolbox: Audit, Benchmarks et Rapports.',
-                    enterprise: '🏛️ Institutional Grade: Gouvernance, Risk et SLA.'
-                };
-                const bcLabels = {
-                    student: 'Academy',
-                    pro: 'Pro Toolbox',
-                    enterprise: 'Institutional Cockpit'
-                };
-                brandingEl.innerText = brands[segment] || brandingEl.innerText;
-
-                const bcRoot = document.getElementById('bc-root') || { innerText: '' };
-                bcRoot.innerText = 'DCM Intelligence';
-                if (bcSegment) bcSegment.innerText = bcLabels[segment] || segment.toUpperCase();
-            }
-
-            // 3. Logical Gating for Nav Items
-            const navMap = {
-                'REPORT_EXPORT': document.querySelector('[onclick="generateReport()"]')?.parentElement,
-                'MANAGER_VIEW': document.getElementById('managerToggle')?.closest('div')
-            };
-
-            for (const [feature, el] of Object.entries(navMap)) {
-                if (el) {
-                    if (!checkFeature(segment, feature)) {
-                        el.style.opacity = '0.5';
-                        el.style.filter = 'grayscale(1)';
-                        el.style.pointerEvents = 'none';
-                        el.title = "Passer au plan PRO pour débloquer";
-                    } else {
-                        el.style.opacity = '1';
-                        el.style.filter = 'none';
-                        el.style.pointerEvents = 'auto';
-                    }
-                }
-            }
-
-            // 4. Adaptive Empty States (Phase 73)
-            window.handleEmptyState = (data) => {
-                if (!data || !data.simulations || data.simulations.length === 0) {
-                    const tbody = document.getElementById('sim-table-body');
-                    if (tbody) {
-                        const guides = {
-                            student: '🎓 Commencez par le **Parcours Quiz** pour générer vos premières données de performance.',
-                            pro: '🛠️ Lancez une **Simulation ROI** ou un **Compliance Check** pour alimenter votre dashboard.',
-                            enterprise: '🏛️ Configurez vos **Paramètres de Gouvernance** ou importez des logs pour le suivi institutionnel.'
-                        };
-                        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted); font-style:italic;">
-                            <i class="fas fa-info-circle"></i> ${guides[segment] || 'Aucune donnée disponible.'}
-                        </td></tr>`;
-                    }
-                }
-            };
-
-            // 5. Upgrade Ladder Handler (Phase 74)
-            window.showUpgradeModal = (trigger) => {
-                const modal = document.getElementById('upgrade-modal');
-                const title = document.getElementById('upgrade-title');
-                const message = document.getElementById('upgrade-message');
-                if (modal && trigger) {
-                    title.innerText = trigger.title;
-                    message.innerText = trigger.message;
-                    modal.style.display = 'grid';
-                    modal.classList.add('animate-pop');
-                }
-            };
-            window.closeUpgradeModal = () => {
-                const modal = document.getElementById('upgrade-modal');
-                if (modal) modal.style.display = 'none';
-            };
-        };
-
-        document.addEventListener('DOMContentLoaded', async () => {
-            // Always make body visible immediately
-            document.body.classList.add('loaded');
-
-            // --- IDENTITY HUD FORCE (PHASE 128: Dynamic Personalization) ---
-            try {
-                const profileStr = localStorage.getItem('dcm_user_profile');
-                if (profileStr) {
-                    const u = JSON.parse(profileStr);
-                    const isJoan = (u.is_master === true);
-                    let name = isJoan ? 'Joan' : (u.name || 'Utilisateur').trim();
-                    if (name.includes(' ')) name = name.split(' ')[0]; // First name logic
-                    
-                    const greetEl = document.getElementById('user-greeting');
-                    if (greetEl) greetEl.innerText = `Bienvenue, ${name} 👋`;
-                    
-                    const sideNameEl = document.getElementById('side-user-name');
-                    if (sideNameEl) sideNameEl.innerText = name;
-
-                    const sideTier = document.getElementById('side-user-role');
-                    if (sideTier) sideTier.innerText = isJoan ? 'PRO ACCÈS TOTAL' : (u.subscription_tier?.toUpperCase() || 'FREE');
-                }
-            } catch(e) { console.warn('Identity Force skipped:', e); }
-
-            try {
-                const urlParams = new URLSearchParams(window.location.search);
-                let isUpgradeRoute = false;
-
-                if (urlParams.get('upgrade') === 'success') {
-                    isUpgradeRoute = true;
-                    if (window.SessionManager) localStorage.removeItem(window.SessionManager.KEYS?.USER_PROFILE || 'dcm_user_profile');
-                    if (window.SessionManager) window.SessionManager.showToast('✨', 'Abonnement Activé', 'Configuration de votre espace premium en cours...');
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                }
-
-                // --- SAAS ARCHITECTURE CORE (Phase 72) ---
-                const FeatureMatrix = window.DCM_CORE_FLAGS?.FeatureMatrix || {};
-                const checkFeature = window.DCM_CORE_FLAGS?.checkFeature || (() => false);
-                const gateFeature = window.DCM_CORE_FLAGS?.gateFeature || (() => false);
-
-                if (!window.DCM_CORE_FLAGS) {
-                    console.error('❌ DCM_CORE_FLAGS not loaded! Falling back to secure-lock mode.');
-                    window.DCM_CORE_FLAGS = { FeatureMatrix, checkFeature, gateFeature };
-                }
-
-                // Ensure global access for non-module scripts
-                window.checkFeature = checkFeature;
-                window.gateFeature = gateFeature;
-
-                // Default segment from localStorage or ADMIN detection
-                const rawSegment = localStorage.getItem('dcm_user_role') === 'ADMIN' ? 'enterprise'
-                    : localStorage.getItem('dcm_segment') || 'student';
-
-                let segment = window.SegmentManager?.detectSegment?.() || rawSegment;
-                document.body.setAttribute('data-segment', segment);
-                console.log(`🚀 SaaS Mode Active: ${segment.toUpperCase()}`);
-
-                // Initialize Audit View
-                if (segment === 'enterprise') {
-                    const instSection = document.getElementById('institutional-section');
-                    if (instSection) instSection.style.display = 'block';
-                    if (window.AuditLogger) AuditLogger.renderAuditTrail('audit-trail-container', segment);
-                }
-
-                // --- DEPRECATED: NavigationOrchestrator now handles the sequence ---
-                // if (window.NavigationManager) { ... }
-
-                // Sync Module Visibility (Postponed until profile check)
-                const syncUIVisibility = (seg) => {
-                    if (window.DashboardEngine?.applyRoleVisibility) {
-                        window.DashboardEngine.applyRoleVisibility(seg);
-                    }
-                };
-
-                // Stress Test Factory Gating
-                if (segment === 'enterprise') {
-                    const factory = document.getElementById('stress-test-factory');
-                    if (factory) factory.style.display = 'block';
-                }
-
-                // 1. Session Check
-                let user = null;
-                if (window.SessionManager) {
-                    try {
-                        user = await window.SessionManager.init();
-                        // Synchronize segment immediately with initialized user
-                        segment = user.subscription_tier || 'free';
-                        // Bridge: Ensure verified profile is exposed for immediate HUD/Sidebar reactive updates
-                        window.SessionManager.__verifiedProfile = user;
-                        // Execute UI Visibility with verified segment
-                        syncUIVisibility(segment);
-                    } catch (e) {
-                        console.warn('Session init skipped:', e);
-                        syncUIVisibility(segment); // Fallback to current segment
-                    }
-                } else {
-                    syncUIVisibility(segment);
-                }
-
-                // Upgrade polling
-                if (isUpgradeRoute && user && window.SessionManager) {
-                    let attempts = 0;
-                    while (user.subscription_tier === 'free' && attempts < 5) {
-                        console.log(`Polling for premium tier... (Attempt ${attempts + 1})`);
-                        await new Promise(r => setTimeout(r, 1500));
-                        try { user = await window.SessionManager.init(); } catch (e) { break; }
-                        attempts++;
-                    }
-                    if (user?.subscription_tier !== 'free') {
-                        window.SessionManager?.showToast('✅', 'Succès', 'Votre abonnement est maintenant actif !');
-                    }
-                }
-
-                // 2. Populate Header (Sync Done in Phase 128 Resilience)
-                if (user) {
-                    const roleEl = document.getElementById('user-role');
-                    if (roleEl) roleEl.innerHTML = `<i class="fas fa-user-shield"></i> ${user.role}`;
-                    const jurisdEl = document.getElementById('user-jurisdiction');
-                    if (jurisdEl) jurisdEl.innerHTML = `<i class="fas fa-globe-europe"></i> ${user.jurisdiction}`;
-
-                    const tierEl = document.getElementById('user-tier-badge');
-                    if (tierEl) {
-                        const tier = user.subscription_tier || 'free';
-                        let tierHtml = '';
-                        if (tier === 'institutional' || tier === 'enterprise') {
-                            tierHtml = `<span style="background:linear-gradient(135deg,#f59e0b,#b45309);color:white;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px;"><i class="fas fa-crown"></i> INSTITUTIONAL</span>`;
-                        } else if (tier === 'pro') {
-                            tierHtml = `<span style="background:rgba(59,130,246,0.15);color:#3b82f6;border:1px solid #3b82f6;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;"><i class="fas fa-bolt"></i> PRO</span>`;
-                            tierHtml += `<a href="pricing.html" style="margin-left:10px;font-size:12px;color:#3b82f6;text-decoration:none;font-weight:bold;">Upgrade <i class="fas fa-arrow-right"></i></a>`;
-                        } else {
-                            tierHtml = `<span style="background:rgba(148,163,184,0.1);color:#94a3b8;border:1px solid #475569;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;">FREE</span>`;
-                            tierHtml += `<a href="pricing.html" style="margin-left:10px;font-size:12px;color:#3b82f6;text-decoration:none;font-weight:bold;">Upgrade <i class="fas fa-arrow-right"></i></a>`;
-                        }
-                        tierEl.innerHTML = tierHtml;
-                    }
-                }
-
-                // 3. Load Data & Render Charts
-                if (window.DashboardEngine) {
-                    try {
-                        const data = await window.DashboardEngine.loadData();
-
-                        const sourceEl = document.getElementById('data-source-badge');
-                        if (sourceEl) {
-                            const isLive = data.source === 'supabase';
-                            sourceEl.innerHTML = isLive
-                                ? `<span style="background:rgba(16,185,129,0.15);color:#10b981;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;"><i class="fas fa-circle" style="font-size:7px;vertical-align:middle"></i> LIVE DATA</span>`
-                                : `<span style="background:rgba(245,158,11,0.15);color:#f59e0b;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;"><i class="fas fa-circle" style="font-size:7px;vertical-align:middle"></i> DEMO MODE</span>`;
-                        }
-
-                        window.DashboardEngine.initCharts(data);
-                        window.DashboardEngine.renderSimulationTable(data.simulations);
-                        window.DashboardEngine.renderComplianceWidget(data.complianceProfile);
-                        window.DashboardEngine.renderTimeline(data.timeline);
-                        window.DashboardEngine.renderRiskWidget(data.riskProfile);
-
-                        const activeRole = window.SessionManager?.getActiveRole?.() || segment;
-                        window.applySegmentedUI(user, activeRole);
-                        if (window.handleEmptyState) window.handleEmptyState(data);
-
-                        const recs = window.DashboardEngine.RecommendationEngine?.generate?.(data, activeRole);
-                        if (recs) window.DashboardEngine.renderRecommendations(recs);
-
-                        window.DashboardEngine.renderBadges?.();
-
-                        const scoreVal = document.querySelector('.score-val');
-                        if (scoreVal) scoreVal.innerText = data.lastGrade || 'A-';
-                    } catch (de) {
-                        console.warn('DashboardEngine render skipped:', de);
-                    }
-                }
-
-                // Tour & Ticker init
-                if (window.DashboardTour) window.DashboardTour.init();
-                if (window.MarketTicker) window.MarketTicker.initTicker();
-
-                // --- TAB INITIALIZATION (Audit Fix: Hardened) ---
-                const initDashboardTabs = () => {
-                    if (window.DashboardEngine?.handleTabSwitching) {
-                        const initialTab = new URLSearchParams(window.location.search).get('tab') || 'overview';
-                        console.log(`[DeepLink] Activating target tab: ${initialTab}`);
-                        window.DashboardEngine.handleTabSwitching(initialTab);
-                    } else {
-                        console.warn('[DeepLink] DashboardEngine not ready, retrying...');
-                        setTimeout(initDashboardTabs, 100);
-                    }
-                };
-                initDashboardTabs();
-
-            } catch (globalErr) {
-                console.warn('Dashboard init error (non-blocking):', globalErr);
-                // Ensure body is visible even if everything fails
-                document.body.classList.add('loaded');
-            }
-        });
-    </script>
-
-    <!-- PWA REGISTRATION (Phase 30) -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./service-worker.js')
-                    .then(reg => console.log('✅ PWA Service Worker Registered (Dashboard)'))
-                    .catch(err => console.log('❌ PWA Registration Failed', err));
-            });
-        }
-    </script>
-    <!-- SEARCH ENGINE LOGIC (Phase 56) -->
-    <script>
-        const dashSearchInput = document.getElementById('dashSearchInput');
-        const dashSearchResults = document.getElementById('dashSearchResults');
-
-        const dashModules = [
-            { name: 'MiCA Compliance', link: 'legal_pilot.html', icon: 'fa-scale-balanced' },
-            { name: 'Yield Mechanics', link: 'yield-mechanics.html', icon: 'fa-coins' },
-            { name: 'ROI Modeling', link: 'flux-comparison.html', icon: 'fa-calculator' },
-            { name: 'Smart Contracts Audit', link: 'smart-contracts.html', icon: 'fa-code' },
-            { name: 'BlackRock BUIDL Case', link: 'buidl/', icon: 'fa-briefcase' },
-            { name: 'RWA Infrastructure', link: 'rwa.html', icon: 'fa-building' },
-            { name: 'Certification Center', link: 'quiz.html', icon: 'fa-award' },
-            { name: 'Developer Sandbox', link: 'sandbox.html', icon: 'fa-terminal' }
-        ];
-
-        dashSearchInput.addEventListener('input', (e) => {
-            const val = e.target.value.toLowerCase();
-            if (val.length < 2) {
-                dashSearchResults.classList.remove('active');
-                return;
-            }
-
-            const filtered = dashModules.filter(m => m.name.toLowerCase().includes(val));
-            if (filtered.length > 0) {
-                dashSearchResults.innerHTML = filtered.map(m => `
-                    <a href="${m.link}" class="search-item-dash">
-                        <i class="fas ${m.icon}"></i>
-                        <span>${m.name}</span>
-                    </a>
-                `).join('');
-                dashSearchResults.classList.add('active');
-            } else {
-                dashSearchResults.classList.remove('active');
-            }
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!dashSearchInput.contains(e.target) && !dashSearchResults.contains(e.target)) {
-                dashSearchResults.classList.remove('active');
-            }
-        });
-
-        // ===== INVITE COLLABORATEURS MODAL =====
-        function openInviteModal() {
-            const modal = document.getElementById('inviteModal');
-            if (modal) { modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
-        }
-        function closeInviteModal() {
-            const modal = document.getElementById('inviteModal');
-            if (modal) { modal.style.display = 'none'; document.body.style.overflow = ''; }
-        }
-        function sendInvite() {
-            const email = document.getElementById('inviteEmail')?.value?.trim();
-            const role = document.getElementById('inviteRole')?.value;
-            if (!email || !email.includes('@')) {
-                document.getElementById('inviteEmail').style.borderColor = '#ef4444';
-                document.getElementById('inviteEmail').placeholder = 'Email requis';
-                return;
-            }
-            const roleLabel = { viewer: 'Viewer', analyst: 'Analyst', admin: 'Admin' }[role] || role;
-            closeInviteModal();
-            // Show confirmation toast
-            const toast = document.createElement('div');
-            toast.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981; margin-right:10px;"></i>Invitation envoyée à <strong>${email}</strong> <span style="opacity:0.6;">(${roleLabel})</span>`;
-            Object.assign(toast.style, {
-                position: 'fixed', bottom: '30px', right: '30px', background: '#0f172a',
-                border: '1px solid rgba(16,185,129,0.4)', borderRadius: '12px', padding: '16px 24px',
-                color: 'white', fontFamily: "'Urbanist', sans-serif", fontSize: '14px', fontWeight: '600',
-                boxShadow: '0 10px 40px rgba(0,0,0,0.5)', zIndex: '99999',
-                display: 'flex', alignItems: 'center', animation: 'none',
-                transform: 'translateY(10px)', opacity: '0', transition: 'all 0.4s ease'
-            });
-            document.body.appendChild(toast);
-            setTimeout(() => { toast.style.transform = 'translateY(0)'; toast.style.opacity = '1'; }, 50);
-            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)'; setTimeout(() => toast.remove(), 400); }, 4000);
-            // Reset form
-            if (document.getElementById('inviteEmail')) document.getElementById('inviteEmail').value = '';
-            if (document.getElementById('inviteMsg')) document.getElementById('inviteMsg').value = '';
-        }
-        // ESC key to close modal
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInviteModal(); });
-
-        // ===== INSTITUTIONAL GOVERNANCE FUNCTIONS =====
-
-        // Shared toast for governance actions
-        function govToast(msg, color = '#06b6d4', icon = 'fa-check-circle') {
-            const t = document.createElement('div');
-            t.innerHTML = `<i class="fas ${icon}" style="color:${color}; margin-right:10px; font-size:16px;"></i><span>${msg}</span>`;
-            Object.assign(t.style, {
-                position: 'fixed', bottom: '30px', right: '30px',
-                background: '#0f172a', border: `1px solid ${color}40`,
-                borderLeft: `4px solid ${color}`,
-                borderRadius: '12px', padding: '16px 24px',
-                color: 'white', fontFamily: "'Urbanist', sans-serif",
-                fontSize: '14px', fontWeight: '600',
-                boxShadow: '0 10px 40px rgba(0,0,0,0.5)', zIndex: '99999',
-                display: 'flex', alignItems: 'center', maxWidth: '360px',
-                transform: 'translateY(12px)', opacity: '0', transition: 'all 0.35s ease'
-            });
-            document.body.appendChild(t);
-            setTimeout(() => { t.style.transform = 'translateY(0)'; t.style.opacity = '1'; }, 50);
-            setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(12px)'; setTimeout(() => t.remove(), 400); }, 4500);
-        }
-
-        // Add entry to audit trail live container
-        function govAddAuditEntry(msg, color = '#10b981') {
-            const container = document.getElementById('audit-trail-container');
-            if (!container) return;
-            const now = new Date();
-            const ts = now.toTimeString().slice(0, 8);
-            const entry = document.createElement('div');
-            entry.style.cssText = `font-size:11px; line-height:1.5; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,0.04); display:flex; gap:10px; font-family:'JetBrains Mono',monospace;`;
-            entry.innerHTML = `<span style="color:#6366f1; flex-shrink:0;">${ts}</span><span style="color:${color};">${msg}</span>`;
-            container.insertBefore(entry, container.firstChild);
-        }
-
-        // NOTARIZE HEAD (Phase 84)
-        async function govNotarizeHead() {
-            const btn = document.getElementById('notarize-btn');
-            if (!btn || btn.disabled) return;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Calcul SHA-256...';
-
-            // Simulate hashing delay
-            await new Promise(r => setTimeout(r, 900));
-            const fakeHash = Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
-            const blockNum = parseInt((document.getElementById('gov-block-count')?.textContent || '4291').replace(',', '')) + 1;
-
-            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Broadcasting...';
-            await new Promise(r => setTimeout(r, 1100));
-
-            // Success
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> Notarization Complete';
-            setTimeout(() => { btn.innerHTML = '<i class="fas fa-anchor"></i> NOTARIZE HEAD (Phase 84)'; }, 4000);
-
-            // Update block count
-            const blockEl = document.getElementById('gov-block-count');
-            if (blockEl) blockEl.textContent = blockNum.toLocaleString();
-
-            // Audit trail
-            govAddAuditEntry(`[NOTARIZE] HEAD anchored — Block #${blockNum} | SHA-256: ${fakeHash.slice(0, 16)}... | Network: Ethereum Sepolia`, '#06b6d4');
-
-            govToast(`HEAD notarisé — Block #${blockNum}<br><span style="font-family:monospace; font-size:11px; opacity:0.7;">${fakeHash.slice(0, 24)}...</span>`, '#06b6d4', 'fa-anchor');
-        }
-
-        // GENERATE AUDITOR EXPORT (MRM)
-        async function govGenerateAuditorExport() {
-            const btn = document.getElementById('auditor-export-btn');
-            if (!btn || btn.disabled) return;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Compilation des données...';
-
-            await new Promise(r => setTimeout(r, 800));
-            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Génération du rapport...';
-            await new Promise(r => setTimeout(r, 1000));
-
-            // Build MRM report payload
-            const now = new Date();
-            const reportHash = Array.from({ length: 40 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
-            const report = {
-                meta: {
-                    title: "DCM Digital — Auditor Export (MRM)",
-                    generated: now.toISOString(),
-                    version: "4.3.0",
-                    format: "MRM-DORA-Art17",
-                    signature_sha256: reportHash
-                },
-                model_validation: {
-                    baseline_score: 78,
-                    stressed_score: 61,
-                    sensitivity_variance: "-21.8%",
-                    model_stability_index: 0.998,
-                    stress_scenarios: [
-                        { id: "LIQUIDITY_SHOCK", impact: "-22%", severity: "HIGH" },
-                        { id: "REGULATORY_FREEZE", impact: "-15%", severity: "MEDIUM" },
-                        { id: "COLLATERAL_DEPEGGING", impact: "-18%", severity: "HIGH" }
-                    ]
-                },
-                regulatory_mapping: {
-                    DORA: { articles_covered: 64, coverage: "94%", status: "COMPLIANT" },
-                    MiCA: { articles_covered: 31, coverage: "88%", status: "COMPLIANT" },
-                    BaselIII: { rwa_coverage: "91%", status: "IN_REVIEW" }
-                },
-                audit_trail: {
-                    total_entries: 4291,
-                    last_notarization: now.toISOString(),
-                    integrity: "SHA-256 VERIFIED"
-                }
-            };
-
-            // Download as JSON
-            const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `DCM_MRM_AuditorExport_${now.toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i> Export Téléchargé';
-            setTimeout(() => { btn.innerHTML = '<i class="fas fa-file-signature"></i> GENERATE AUDITOR EXPORT (MRM)'; }, 4000);
-
-            govAddAuditEntry(`[EXPORT] Auditor Export (MRM) généré — SHA-256: ${reportHash.slice(0, 16)}... | Scenarios: 3 | Status: COMPLIANT`, '#f59e0b');
-            govToast('Rapport MRM téléchargé avec succès', '#f59e0b', 'fa-file-signature');
-        }
-
-        // EXPORT TRANSPARENCY REPORT (Additive Extension)
-        window.AuditLogger = window.AuditLogger || {};
-        window.AuditLogger.exportTransparencyReport = function () {
-            const now = new Date();
-            const content = `DCM DIGITAL — TRANSPARENCY REPORT\n===================================\nGenerated: ${now.toUTCString()}\nVersion: 4.3.0\n\nPLATFORM UPTIME: 99.98%\nAPI LATENCY: 142ms\nCERTIFIED BLOCKS: 4,291\n\nREGULATORY FRAMEWORKS\n- DORA: 64 articles mapped (94%)\n- MiCA: 31 articles (88%)\n- Bâle III: RWA coverage 91%\n\nAUDIT INTEGRITY\n- Chain: SHA-256 integrity verified\n- Last Notarization: ${now.toISOString()}\n- Zero data alteration detected\n\nThis document is generated automatically by DCM Digital Platform v4.3.0.\nFor verification: https://dcmcore.com/regulatory-transparency.html\n`;
-            const blob = new Blob([content], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `DCM_TransparencyReport_${now.toISOString().slice(0, 10)}.txt`;
-            document.body.appendChild(a); a.click(); a.remove();
-            URL.revokeObjectURL(url);
-            govToast('Rapport de transparence exporté', '#6366f1', 'fa-download');
-        };
-    </script>
-
-
-    <script>
-        // AOS Failsafe: Ensures content is visible if AOS fails to initialize
-        document.addEventListener('DOMContentLoaded', function () {
-            setTimeout(function () {
-                const aosElements = document.querySelectorAll('[data-aos]');
-                aosElements.forEach(el => {
-                    el.style.opacity = '1';
-                    el.style.transform = 'none';
-                    el.style.visibility = 'visible';
-                });
-            }, 800);
-        });
-    </script>
-
-        <!-- Live Data Fetcher for Market Pulse -->
-        <script>
-            (async function() {
-                const baseUrl = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseUrl) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url) || 'https://wnwerjuqtrduqkgwdjrg.supabase.co';
-                const MARKET_URL = `${baseUrl}/functions/v1/market-data`;
-                const ANON_KEY = (window.DCM_CONFIG && window.DCM_CONFIG.supabaseKey) || (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.anonKey) || '';
-
-                async function fetchMarketPulse() {
-                    try {
-                        const r = await fetch(MARKET_URL, { headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` } });
-                        if (r.ok) {
-                            const data = await r.json();
-                            if (data && data.coins) {
-                                if (data.coins.BTC && data.coins.BTC.priceUsd) {
-                                    const btcEl = document.getElementById('pulse-btc');
-                                    if(btcEl) btcEl.innerText = "$" + data.coins.BTC.priceUsd.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-                                }
-                                if (data.coins.ETH && data.coins.ETH.priceUsd) {
-                                    const ethEl = document.getElementById('pulse-eth');
-                                    if(ethEl) ethEl.innerText = "$" + data.coins.ETH.priceUsd.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-                                }
-                            }
-                        }
-                    } catch (e) {
-                        console.warn("Could not fetch Market Pulse data", e);
-                    }
-                    
-                    // Update Timestamp dynamically
-                    const now = new Date();
-                    const utcHours = String(now.getUTCHours()).padStart(2, '0');
-                    const utcMinutes = String(now.getUTCMinutes()).padStart(2, '0');
-                    const timestampEl = document.getElementById('monitor-timestamp');
-                    if (timestampEl) {
-                        timestampEl.innerText = `${utcHours}:${utcMinutes} UTC`;
-                    }
-                }
-
-                // Fetch immediately
-                await fetchMarketPulse();
-                
-                // Fetch every 15 minutes (900,000 ms)
-                setInterval(fetchMarketPulse, 900000);
-            })();
-        </script>
-
-                                                        <footer class="super-footer">
+            <div id="db-audit"></div>
+            <div class="db-locked" id="db-audit-lock" hidden><i class="fas fa-lock" aria-hidden="true"></i><div data-i18n="aud_lock"></div><a class="db-btn sm" href="pricing.html" data-i18n="upgrade"></a></div>
+        </article>
+    </section>
+
+    <section class="db-card db-provenance" id="sources" style="margin-top:8px">
+        <h2 style="font-size:13px;margin:0;color:var(--db-text-2)" data-i18n="prov_title"></h2>
+        <ul><li data-i18n="prov_1"></li><li data-i18n="prov_2"></li><li data-i18n="prov_3"></li><li data-i18n="prov_4"></li></ul>
+    </section>
+
+</div>
+</main>
+
+<!-- Command palette -->
+<div class="db-palette-backdrop" id="db-palette" aria-hidden="true">
+    <div class="db-palette" role="dialog" aria-modal="true" aria-label="Recherche">
+        <div class="db-palette-input"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input id="db-pal-input" type="text" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="db-pal-list" data-i18n-ph="pal_ph" /><kbd>Esc</kbd></div>
+        <ul id="db-pal-list" role="listbox"></ul>
+        <div class="db-palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-i18n="pal_nav"></span></span><span><kbd>↵</kbd> <span data-i18n="pal_open"></span></span><span><kbd>Esc</kbd> <span data-i18n="pal_close"></span></span></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../js/dashboard-app.js?v=1"></script>
+
+    <footer class="super-footer">
         <div class="footer-content">
             <div class="footer-grid">
                 <div class="footer-brand">
@@ -2647,5 +338,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </footer>
 </body>
-
 </html>
