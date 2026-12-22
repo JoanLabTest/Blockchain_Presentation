@@ -1025,7 +1025,7 @@ Object.assign(DashboardEngine, {
         } else if (type === 'audit') {
             // Phase 122: Mock MRM Audit Export
             const logs = window.AuditLogger ? AuditLogger.getLogs() : [];
-            const header = "DCM DIGITAL - INSTITUTIONAL MRM AUDIT EXPORT\n" +
+            const header = "DCM CORE - INSTITUTIONAL MRM AUDIT EXPORT\n" +
                 "Classification: CONFIDENTIAL\n" +
                 "Timestamp: " + new Date().toISOString() + "\n" +
                 "Signature Validation: SUCCESS\n" +
@@ -1194,7 +1194,7 @@ Object.assign(DashboardEngine, {
             logo.innerHTML = '<i class="fas fa-briefcase"></i> ADVISOR <span style="color:var(--accent-blue)">WORKSPACE</span>';
             document.title = "DCM Advisory Workspace";
         } else {
-            logo.innerHTML = '<i class="fas fa-cube"></i> DCM <span style="color:var(--accent-blue)">DIGITAL</span>';
+            logo.innerHTML = '<i class="fas fa-cube"></i> DCM <span style="color:var(--accent-blue)">Core</span>';
             document.title = "DCM Intelligence - Cockpit";
         }
     },

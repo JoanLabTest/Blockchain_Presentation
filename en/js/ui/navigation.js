@@ -65,7 +65,7 @@ const NavigationManager = {
     renderSidebar: (segment, target) => {
         console.log(`🛠️ NavigationManager: Rendering sidebar for [${segment}]`, target);
         if (!target) {
-            console.error('❌ NavigationManager: Target element not found!');
+            // Pages without a sidebar simply have nothing to render.
             return;
         }
 

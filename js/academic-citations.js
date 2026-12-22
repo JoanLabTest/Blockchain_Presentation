@@ -4,22 +4,34 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // The modal ships its own stylesheet so it never renders unstyled on pages that do not load it.
+    if (!document.querySelector('link[href$="academic-citations.css"]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = '/css/academic-citations.css';
+        document.head.appendChild(link);
+    }
+    const isFr = (document.documentElement.lang || '').toLowerCase().startsWith('fr');
+    const L = isFr
+        ? { title: 'Citation académique', copy: 'Copier', note: 'Les programmes de recherche DCM Core sont référencés pour une transparence académique internationale.', close: 'Fermer' }
+        : { title: 'Academic Citation', copy: 'Copy to Clipboard', note: 'DCM Core Research Programs are indexed for global scholarly transparency.', close: 'Close' };
+
     // Create Modal Element if it doesn't exist
     if (!document.getElementById('citationModal')) {
         const modalHtml = `
-            <div id="citationModal" class="citation-modal">
+            <div id="citationModal" class="citation-modal" style="display:none" role="dialog" aria-modal="true" aria-label="${L.title}">
                 <div class="citation-modal-content">
-                    <span class="citation-close">&times;</span>
-                    <h3>Academic Citation</h3>
+                    <span class="citation-close" role="button" tabindex="0" aria-label="${L.close}">&times;</span>
+                    <h3>${L.title}</h3>
                     <div class="citation-tabs">
                         <div class="citation-tab active" data-format="bibtex">BibTeX</div>
                         <div class="citation-tab" data-format="ris">RIS</div>
                         <div class="citation-tab" data-format="apa">APA</div>
                     </div>
                     <div class="citation-box" id="citationText"></div>
-                    <button class="citation-copy-btn" id="copyCitation">Copy to Clipboard</button>
+                    <button class="citation-copy-btn" id="copyCitation">${L.copy}</button>
                     <div class="citation-footer-text">
-                        DCM Core Research Programs are indexed for global scholarly transparency.
+                        ${L.note}
                     </div>
                 </div>
             </div>
@@ -91,6 +103,8 @@ ER  - `;
     };
 
     closeBtn.onclick = () => modal.style.display = 'none';
+    closeBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); modal.style.display = 'none'; } };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.style.display = 'none'; });
     window.onclick = (event) => { if (event.target == modal) modal.style.display = 'none'; };
 
     tabs.forEach(tab => {
@@ -105,7 +119,7 @@ ER  - `;
     copyBtn.onclick = () => {
         navigator.clipboard.writeText(citationText.textContent).then(() => {
             const originalText = copyBtn.textContent;
-            copyBtn.textContent = "Copied!";
+            copyBtn.textContent = isFr ? "Copié !" : "Copied!";
             copyBtn.style.background = "#10b981";
             setTimeout(() => {
                 copyBtn.textContent = originalText;

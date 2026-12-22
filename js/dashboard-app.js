@@ -403,7 +403,7 @@
         if (latest) items.push({ done: state.read.includes(latest['url_' + LANG]), label: t('n_read'), sub: latest['title_' + LANG], href: latest['url_' + LANG], read: true });
         items.push({ done: state.watchlist.length > 0, label: t('n_watch'), sub: t('n_watch_s'), href: '#watchlist' });
         if (isPaid()) items.push({ done: !!store.get('report_opened', false), label: t('n_report'), sub: t('n_report_s'), href: 'report.html', report: true });
-        else items.push({ done: false, label: t('n_upgrade'), sub: t('n_upgrade_s'), href: 'pricing.html' });
+        else items.push({ done: !!store.get('pricing_seen', false), label: t('n_upgrade'), sub: t('n_upgrade_s'), href: 'pricing.html', pricing: true });
 
         const done = items.filter(i => i.done).length;
         const pct = Math.round(done / items.length * 100);
@@ -412,7 +412,7 @@
         $('#db-next-meter').parentElement.setAttribute('aria-valuenow', pct);
         $('#db-checklist').innerHTML = items.map(i => `
             <li class="${i.done ? 'done' : ''}">
-                <a href="${esc(i.href)}" ${i.read ? 'data-read="' + esc(i.href) + '"' : ''} ${i.report ? 'data-report="1"' : ''}>
+                <a href="${esc(i.href)}" ${i.read ? 'data-read="' + esc(i.href) + '"' : ''} ${i.report ? 'data-report="1"' : ''} ${i.pricing ? 'data-pricing="1"' : ''}>
                     <span class="chk" aria-hidden="true"><i class="fas fa-check"></i></span>
                     <span class="lbl">${esc(i.label)}<small>${esc(i.sub || '')}</small></span>
                     <span class="sr-only">${i.done ? '✓' : ''}</span>
@@ -741,12 +741,12 @@
     function renderReports() {
         const passed = state.quiz.some(r => r.passed);
         const paid = isPaid() || hasFeature('ORG_MANAGEMENT');
-        const item = (href, icon, title, sub, ok, extra) => `<li><a href="${ok ? esc(href) : 'pricing.html'}" ${extra || ''} class="db-tool ${ok ? '' : 'locked'}" style="min-height:0">
+        const item = (href, icon, title, sub, ok, extra, lockedHref) => `<li><a href="${ok ? esc(href) : esc(lockedHref || 'pricing.html')}" ${extra || ''} class="db-tool ${ok ? '' : 'locked'}" style="min-height:0">
             <span class="ico" aria-hidden="true"><i class="fas ${icon}"></i></span><span><strong>${esc(title)}</strong><small>${esc(sub)}</small></span>${ok ? '' : '<i class="fas fa-lock lock" aria-hidden="true"></i>'}</a></li>`;
         $('#db-reports').innerHTML =
             item('report.html', 'fa-file-pdf', t('r_pdf'), paid ? t('r_pdf_s') : t('locked'), paid, 'data-report="1"') +
             item('report.html?mode=deck', 'fa-display', t('r_deck'), paid ? t('r_deck_s') : t('locked'), paid, 'data-report="1"') +
-            item('certificate.html', 'fa-certificate', t('r_cert'), passed ? t('r_cert_ok') : t('r_cert_s'), passed || !!(state.profile && state.profile.is_master));
+            item('certificate.html', 'fa-certificate', t('r_cert'), passed ? t('r_cert_ok') : t('r_cert_s'), passed || !!(state.profile && state.profile.is_master), '', 'quiz.html');
         $('#db-reports-lock').hidden = paid;
     }
 
@@ -868,6 +868,7 @@
             if (ics) { const c = ((state.feed && state.feed.calendar) || []).find(x => calId(x) === ics.dataset.ics); if (c) { download('dcm-core-' + c.date + '.ics', icsFor([c]), 'text/calendar;charset=utf-8'); toast(t('toast_exported')); } return; }
             const read = e.target.closest('[data-read]'); if (read && !state.read.includes(read.dataset.read)) { state.read.push(read.dataset.read); store.set('read', state.read.slice(-300)); }
             if (e.target.closest('[data-report]')) store.set('report_opened', true);
+            if (e.target.closest('[data-pricing]') || e.target.closest('a[href="pricing.html"]')) store.set('pricing_seen', true);
             const hashLink = e.target.closest('a[href^="#"]');
             if (hashLink && hashLink.getAttribute('href').length > 1 && !hashLink.closest('#db-palette')) { e.preventDefault(); focusSection(hashLink.getAttribute('href').slice(1)); }
             const menuBtn = e.target.closest('[data-menu]');
