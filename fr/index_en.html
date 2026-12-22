@@ -3579,7 +3579,7 @@ Réponds à la question suivante de manière concise et professionnelle (max 150
             { name: 'Developer Sandbox', link: 'sandbox.html', icon: 'fa-terminal' }
         ];
 
-        searchInput.addEventListener('input', (e) => {
+        if (searchInput) searchInput.addEventListener('input', (e) => {
             const val = e.target.value.toLowerCase();
             if (val.length < 2) {
                 searchResults.classList.remove('active');
@@ -3601,7 +3601,7 @@ Réponds à la question suivante de manière concise et professionnelle (max 150
         });
 
         document.addEventListener('click', (e) => {
-            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+            if (searchInput && searchResults && !searchInput.contains(e.target) && !searchResults.contains(e.target)) {
                 searchResults.classList.remove('active');
             }
         });

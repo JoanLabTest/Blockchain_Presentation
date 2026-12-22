@@ -118,7 +118,7 @@ const AuditLogger = {
 
     exportTransparencyReport: async (segment) => {
         const logs = await AuditLogger.getLogs(segment);
-        const content = `DCM DIGITAL - INSTITUTIONAL DATA TRANSPARENCY REPORT\n` +
+        const content = `DCM CORE - INSTITUTIONAL DATA TRANSPARENCY REPORT\n` +
             `Type: Server-Validated (Phase 79)\n` +
             `Generated: ${new Date().toLocaleString()}\n` +
             `Segment: ${segment.toUpperCase()}\n` +
