@@ -20,29 +20,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="description"
         content="How to build an immutable, transparent blockchain infrastructure ready for regulatory audit. Technical guide for institutions.">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is an 'Audit-Ready' blockchain architecture?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "An 'Audit-Ready' architecture is an infrastructure designed to natively provide all audit evidence (traceability, immutability) required by regulators."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the security standards for institutional blockchain?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Standards include multi-signature authorization, separation of duties, data encryption, and compliance with ISO/SEC and DORA norms."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "How can a blockchain be made auditable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By logging every on-chain and off-chain change, controlling who can change smart contracts and keys, and giving auditors read access to the ledger and the logs so they can check entries independently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a blockchain architecture be \"SOC 2 certified\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. SOC 2 is an attestation report on an organisation's controls, issued by an independent CPA firm; it is not a certification and it does not apply to an architecture on its own. ISO/IEC 27001 certifies an organisation's information security management system."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DORA apply to blockchain infrastructure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DORA applies to EU financial entities and to ICT third-party service providers they use; critical providers can be designated for direct EU oversight. A bank using a DLT platform must cover it in its ICT risk framework and third-party register."
+      }
     }
-    </script>
+  ]
+}
+</script>
     <link rel="stylesheet" href="../../../styles.css">
     <link rel="stylesheet" href="../../../styles-visual-hierarchy.css">
     <style>
@@ -167,6 +175,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.l8{max-width:960px;margin:2.5rem auto;padding:0 16px;color:#cbd5e1;line-height:1.75;font-size:16px}
+.l8 h2{font-family:'Outfit',sans-serif;color:#f8fafc;font-size:1.6rem;margin:2.2rem 0 .8rem}
+.l8 h3{color:#e2e8f0;font-size:1.15rem;margin:1.4rem 0 .5rem}
+.l8 a{color:#60a5fa;text-decoration:underline}
+.l8 ul,.l8 ol{padding-left:1.3rem}.l8 li{margin:.35rem 0}
+.l8-tbl a{color:#60a5fa;text-decoration:underline}
+.l8-tbl{width:100%;border-collapse:collapse;margin:1rem 0;font-size:15px}
+.l8-tbl th,.l8-tbl td{border:1px solid rgba(148,163,184,.25);padding:.6rem .75rem;text-align:left;vertical-align:top}
+.l8-tbl th{background:rgba(59,130,246,.12);color:#f1f5f9}
+.l8-note{border-left:4px solid #f59e0b;background:rgba(245,158,11,.08);padding:.9rem 1.1rem;border-radius:6px;margin:1.2rem 0}
+.l8-cite{background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:.9rem 1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.l8-hero{max-width:960px;margin:0 auto;padding:7.5rem 16px 1rem;text-align:center}
+.l8-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3.2rem);color:#fff;margin:.6rem 0}
+.l8-hero p{color:#94a3b8;font-size:1.1rem;max-width:720px;margin:0 auto 1.4rem}
+.l8-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.l8-btn{display:inline-block;padding:.75rem 1.3rem;border-radius:10px;background:#2563eb;color:#fff!important;text-decoration:none!important;font-weight:600}
+.l8-btn.alt{background:transparent;border:1px solid rgba(148,163,184,.4)}
+.l8-small{font-size:13px;color:#94a3b8;margin-top:.6rem}
+@media(max-width:640px){.l8-tbl thead{display:none}.l8-tbl tr{display:block;border:1px solid rgba(148,163,184,.25);margin-bottom:.8rem;border-radius:6px}
+.l8-tbl td{display:block;border:none;border-bottom:1px solid rgba(148,163,184,.12)}
+.l8-tbl td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:.04em}}
+</style>
 </head>
 
 <body>
@@ -189,107 +220,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </nav>
 
-        <h1>"Audit-Ready" Blockchain Architecture: Institutional Standards</h1>
-
-        <div class="exec-summary">
-            <strong>Strategic Summary:</strong> Institutional trust rests on auditability. This guide presents
-            the principles of a blockchain architecture designed for transparency, with immutable audit
-            trails and automated controls.
+        <h1>"Audit-Ready" Blockchain Architecture: What Auditors Look For</h1>
+        <div class="l8" style="margin:0;padding:0">
+        <p>For a ledger to be accepted in a regulated financial institution, its records, its changes and the people who can make them must be traceable and verifiable by the institution's internal and external auditors. This note sets out the principles and their limits. It is research guidance, not a product description: DCM Core does not sell an audit tool.</p>
+        <table class="l8-tbl"><thead><tr><th>Audit principle</th><th>How it can be implemented on a ledger</th><th>Control objective</th></tr></thead><tbody><tr><td data-label="Audit principle">Traceability</td><td data-label="How it can be implemented on a ledger">On-chain event logs, plus logs for off-chain components (APIs, oracles, key management)</td><td data-label="Control objective">A complete, time-stamped audit trail</td></tr><tr><td data-label="Audit principle">Segregation of duties</td><td data-label="How it can be implemented on a ledger">Multi-signature approvals and distinct roles (issuer, operator, auditor)</td><td data-label="Control objective">Prevent fraud and single-person errors</td></tr><tr><td data-label="Audit principle">Code integrity</td><td data-label="How it can be implemented on a ledger">Independent smart contract audits and controlled upgrade procedures</td><td data-label="Control objective">No known critical vulnerabilities in production</td></tr><tr><td data-label="Audit principle">Availability</td><td data-label="How it can be implemented on a ledger">Several nodes or operators, tested recovery procedures</td><td data-label="Control objective">Operational continuity (a DORA requirement for financial entities)</td></tr></tbody></table>
+        <h2>1. Immutability helps, but does not cover everything</h2><p>A ledger makes past entries hard to alter, but auditors also look at what sits around it: upgradeable smart contracts and their admin keys, oracles that feed prices, off-chain databases and the APIs that write to the ledger. Each of these needs its own change log and access controls, otherwise the "immutable" record only proves that a possibly wrong input was recorded faithfully.</p>
+        <h2>2. Segregation of duties and key management</h2><p>No single person should be able to issue, move or freeze assets alone. Multi-signature schemes and role-based permissions implement this on-chain; the hard part is key management: who holds keys, where (hardware security modules, custodians), how they are rotated and what happens when someone leaves.</p>
+        <h2>3. Assurance reports are about organisations, not architectures</h2><p>SOC 2 reports (issued by independent CPA firms under AICPA standards), ISAE 3402 reports (independent auditors, IAASB standards) and ISO/IEC 27001 certification (accredited certification bodies) assess an organisation's controls over a period or its management system. An architecture can make these audits easier, but "SOC 2-ready" or "ISO 27001-ready" are marketing terms, not recognised statuses.</p>
+        <h2>4. DORA for financial entities using DLT</h2><p>Since 17 January 2025, Regulation (EU) 2022/2554 (DORA) requires financial entities to manage ICT risk, report major incidents, test their digital resilience and manage ICT third-party risk, including a register of ICT service contracts. A DLT platform or node operator used by a bank falls within this third-party framework. See our <a href="/en/research/dora-compliance-checklist.html">DORA checklist</a>.</p>
+        <h2>FAQ</h2><h3>How can a blockchain be made auditable?</h3><p>By logging every on-chain and off-chain change, controlling who can change smart contracts and keys, and giving auditors read access to the ledger and the logs so they can check entries independently.</p><h3>Can a blockchain architecture be "SOC 2 certified"?</h3><p>No. SOC 2 is an attestation report on an organisation's controls, issued by an independent CPA firm; it is not a certification and it does not apply to an architecture on its own. ISO/IEC 27001 certifies an organisation's information security management system.</p><h3>Does DORA apply to blockchain infrastructure?</h3><p>DORA applies to EU financial entities and to ICT third-party service providers they use; critical providers can be designated for direct EU oversight. A bank using a DLT platform must cover it in its ICT risk framework and third-party register.</p>
+        <div class="l8-note"><strong>Correction (22 December 2026).</strong> Earlier versions said that DCM Core "integrates cryptographic logging", exports compliance reports "meeting ISAE 3402 and SOC2 standards", and "follows ISO 27001 best practices and SOC2 standards", with a call to "request audit specs". DCM Core has no such product and holds no SOC 2 report or ISO/IEC 27001 certification (see <a href="/en/security.html">security</a>). These statements were removed.</div>
         </div>
-
-        <p>
-            For a ledger technology to be accepted in a banking environment, it must be <strong>auditable</strong>.
-            This means every transaction, every smart contract parameter change, and every data access
-            must be traceable, timestamped, and immutable.
-        </p>
-
-        <div class="inst-table-container">
-            <table class="inst-table">
-                <thead>
-                    <tr>
-                        <th>Audit Principle</th>
-                        <th>Blockchain Implementation</th>
-                        <th>Control Objective</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Total Traceability</td>
-                        <td>Immutable On-Chain logging</td>
-                        <td>Flawless Audit Trail</td>
-                    </tr>
-                    <tr>
-                        <td>Separation of Duties</td>
-                        <td>Granular Multi-Sig Governance</td>
-                        <td>Fraud and error prevention</td>
-                    </tr>
-                    <tr>
-                        <td>Code Integrity</td>
-                        <td>Certified Smart Contract Audits</td>
-                        <td>Absence of critical vulnerabilities</td>
-                    </tr>
-                    <tr>
-                        <td>Availability</td>
-                        <td>Resilient multi-node infrastructure</td>
-                        <td>DORA compliance and technical continuity</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <h2>1. Immutability and Traceability (Audit Trail)</h2>
-        <p>
-            The architecture must guarantee that no one, not even a system administrator, can modify historical
-            data. DCM Core integrates <strong>cryptographic logging</strong> mechanisms that allow validating the integrity
-            of transaction history in seconds.
-        </p>
-
-        <h2>2. Separation of Powers (Segregation of Duties)</h2>
-        <p>
-            An institutional smart contract should never be controlled by a single person. The architecture
-            must natively support <strong>Multi-Signature (Multi-Sig)</strong> and granular roles (Admin, Auditor, Risk Officer)
-            to prevent internal fraud and operational errors.
-        </p>
-
-        <h2>3. Automated Regulatory Reporting</h2>
-        <p>
-            The ultimate goal of an "Audit-Ready" architecture is to transform the audit from a stressful
-            annual event into a continuous, invisible process. Through our APIs, DCM Core can export
-            compliance reports on demand, meeting ISAE 3402 and SOC2 standards.
-        </p>
-
-        <section class="faq-section">
-    <h2 style="border: none; padding: 0; text-align: center; margin-bottom: 40px;">Architecture & Security FAQ</h2>
-    <div class="faq-grid" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
-        <div class="faq-item">
-            <div class="faq-question">How to guarantee blockchain auditability?</div>
-            <div class="faq-answer">By designing the infrastructure to generate immutable cryptographic logs and by
-                allowing read-only access for external auditors for real-time verification.</div>
-        </div>
-        <div class="faq-item">
-            <div class="faq-question">What are the selected security standards?</div>
-            <div class="faq-answer">We follow ISO 27001 best practices, SOC2 standards, and specific DORA requirements
-                to ensure the resilience and security of digital operations.</div>
-        </div>
-        <div class="faq-item">
-            <div class="faq-question">Is the architecture compatible with traditional audits?</div>
-            <div class="faq-answer">Yes, DCM Core exports structured compliance reports that perfectly integrate into
-                the internal and external audit workflows of major institutions.</div>
-        </div>
-    </div>
-</section>
-
-        <div class="conversion-card" style="margin-top: 80px;">
-            <h3>Is Your Architecture Audit-Ready?</h3>
-            <p>Use DCM Core to automate your audit trails and ensure total transparency for regulators.</p>
-            <img width="640" height="640" loading="lazy" decoding="async" src="../../../assets/images/institutional/dashboard-mockup.png"
-                alt="Audit-Ready Architecture Preview" class="dashboard-preview">
-            <div class="cta-group">
-                <a href="../../../pricing.html" class="btn-primary-solid">Request Audit Specs</a>
-                <a href="../../../dashboard.html" class="btn-secondary-glass">Launch Dashboard</a>
-                
-        </div>
-    </div>
 <div class="cta-section"
             style="margin-top: 40px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);">
             <p><em>View the full framework: <a href="cadre-adoption-blockchain-institutionnelle.html"
