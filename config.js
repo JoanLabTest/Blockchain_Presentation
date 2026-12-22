@@ -19,7 +19,7 @@ window.DCM_CONFIG = {
     roiCustody: "40%",
 
     // Webhook URL (n8n/Make/Zapier) - Tracking des Certifications
-    webhookUrl: "https://n8n.domain.com/webhook/agent-x",
+    webhookUrl: "", // disabled: the previous value was a placeholder host
 
     // AI Professor (n8n Workflow)
     aiProfessorUrl: "https://joanl.app.n8n.cloud/webhook/ai-professor-v18",
