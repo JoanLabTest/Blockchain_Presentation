@@ -149,6 +149,29 @@
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.l8{max-width:960px;margin:2.5rem auto;padding:0 16px;color:#cbd5e1;line-height:1.75;font-size:16px}
+.l8 h2{font-family:'Outfit',sans-serif;color:#f8fafc;font-size:1.6rem;margin:2.2rem 0 .8rem}
+.l8 h3{color:#e2e8f0;font-size:1.15rem;margin:1.4rem 0 .5rem}
+.l8 a{color:#60a5fa;text-decoration:underline}
+.l8 ul,.l8 ol{padding-left:1.3rem}.l8 li{margin:.35rem 0}
+.l8-tbl a{color:#60a5fa;text-decoration:underline}
+.l8-tbl{width:100%;border-collapse:collapse;margin:1rem 0;font-size:15px}
+.l8-tbl th,.l8-tbl td{border:1px solid rgba(148,163,184,.25);padding:.6rem .75rem;text-align:left;vertical-align:top}
+.l8-tbl th{background:rgba(59,130,246,.12);color:#f1f5f9}
+.l8-note{border-left:4px solid #f59e0b;background:rgba(245,158,11,.08);padding:.9rem 1.1rem;border-radius:6px;margin:1.2rem 0}
+.l8-cite{background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:.9rem 1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.l8-hero{max-width:960px;margin:0 auto;padding:7.5rem 16px 1rem;text-align:center}
+.l8-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3.2rem);color:#fff;margin:.6rem 0}
+.l8-hero p{color:#94a3b8;font-size:1.1rem;max-width:720px;margin:0 auto 1.4rem}
+.l8-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.l8-btn{display:inline-block;padding:.75rem 1.3rem;border-radius:10px;background:#2563eb;color:#fff!important;text-decoration:none!important;font-weight:600}
+.l8-btn.alt{background:transparent;border:1px solid rgba(148,163,184,.4)}
+.l8-small{font-size:13px;color:#94a3b8;margin-top:.6rem}
+@media(max-width:640px){.l8-tbl thead{display:none}.l8-tbl tr{display:block;border:1px solid rgba(148,163,184,.25);margin-bottom:.8rem;border-radius:6px}
+.l8-tbl td{display:block;border:none;border-bottom:1px solid rgba(148,163,184,.12)}
+.l8-tbl td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:.04em}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -384,7 +407,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     CASE STUDY: HASHNOTE USYC
                 </div>
                 <h1>Hashnote USYC:<br />The Next-Gen Tokenized T-Bill Collateral</h1>
-                <p class="subtitle">A technical analysis of the world's largest tokenized short-duration Treasury fund, powering the convergence between Circle (USDC) and the Canton Network.</p>
+                <p class="subtitle">A technical analysis of the largest tokenized Treasury product by market value (RWA.xyz, December 2026), powering the convergence between Circle (USDC) and the Canton Network.</p>
                 <div class="metric-grid">
                     <div class="metric-card">
                         <div class="metric-val">$2.52B</div>
@@ -407,7 +430,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="grid-2">
                     <div>
                         <p>USYC is a permissioned ERC-20 token representing shares in the <strong>Hashnote International Short Duration Yield Fund (SDYF)</strong>. The fund invests exclusively in short-term US Treasuries and repo/reverse-repo transactions.</p>
-                        <p>Unlike "rebase" models (such as Mountain USDM), USYC is a price-appreciating token. Yield accumulates directly within the token's value (rising from $1.00 at inception to ~$1.12 today), optimizing tax efficiency for institutional holders by avoiding frequent taxable distribution events.</p>
+                        <p>Unlike "rebase" models (such as Mountain USDM), USYC is a price-appreciating token. Yield accrues in the token's price, which follows the fund's net asset value.</p>
                     </div>
                     <div class="card" style="background: #020617;">
                         <h3 style="margin-top: 0;">SDYF Fund (Hashnote)</h3>
@@ -415,7 +438,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <li style="margin-bottom: 10px;"><strong>Structure:</strong> Open-ended fund, offshore jurisdiction.</li>
                             <li style="margin-bottom: 10px;"><strong>Assets:</strong> US T-Bills & Repos.</li>
                             <li style="margin-bottom: 10px;"><strong>Mechanism:</strong> NAV Appreciation.</li>
-                            <li style="margin-bottom: 10px;"><strong>Access:</strong> Institutional KYC ($100k min).</li>
+                            <li style="margin-bottom: 10px;"><strong>Access:</strong> institutional investors after KYC and allowlisting (minimum $100k).</li>
                         </ul>
                     </div>
                 </div>
@@ -468,19 +491,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Deribit / OKX</strong></td>
-                                <td>Cross-Margin</td>
-                                <td>Capture yield on idle collateral assets.</td>
+                                <td><strong>Deribit</strong></td>
+                                <td>Cross-margin collateral (since October 2024)</td>
+                                <td>Earn the fund yield on posted collateral; a haircut applies.</td>
                             </tr>
                             <tr>
-                                <td><strong>Cumberland DRW</strong></td>
-                                <td>Market Making</td>
-                                <td>Capital efficiency optimization (Tokenized Repo).</td>
+                                <td><strong>Binance</strong></td>
+                                <td>Off-exchange collateral (July 2025, <a href="https://www.theblock.co/news/markets/2025-07-24-binance-integrates-circles-yield-bearing-usyc-asset-in-latest-partnership-between-the-crypto-giants-364156" target="_blank" rel="noopener">The Block</a>)</td>
+                                <td>Collateral held with a bank or custodian outside the exchange.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DRW / Cumberland</strong></td>
+                                <td>Liquidity partner (<a href="https://www.circle.com/pressroom/circle-announces-acquisition-of-hashnote-and-usyc-tokenized-money-market-fund-alongside-strategic-partnership-with-global-trading-firm-drw" target="_blank" rel="noopener">Circle, January 2025</a>)</td>
+                                <td>Liquidity for conversions between USYC and USDC.</td>
                             </tr>
                             <tr>
                                 <td><strong>Canton Network</strong></td>
-                                <td>Private Settlement</td>
-                                <td>Confidential inter-bank value transfer.</td>
+                                <td>Supported network</td>
+                                <td>Transfers visible only to the parties involved.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -489,7 +517,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <!-- SECTION 5 -->
             <section class="section-box" id="section-5" data-aos="fade-up">
-                <h2>5. The Circle-Canton-Cumberland Strategic Triangle</h2>
+                <h2>5. The Circle-Canton-DRW Strategic Triangle</h2>
                 <p>Circle's acquisition of Hashnote in 2025 created a unique synergy aimed at unifying cash (USDC) and collateral (USYC).</p>
                 <div class="grid-2">
                     <div class="card">
@@ -519,28 +547,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Primary Network</strong></td>
-                                <td>Ethereum</td>
-                                <td>Multi-chain / Canton</td>
-                                <td>Stellar / Polygon</td>
+                                <td><strong>Main networks</strong></td>
+                                <td>Ethereum, then seven other chains</td>
+                                <td>Ethereum, Canton and other chains</td>
+                                <td>Stellar, Polygon and other chains</td>
                             </tr>
                             <tr>
-                                <td><strong>Yield (Est.)</strong></td>
-                                <td>Fed Funds - Fees</td>
-                                <td>~3.93% APY</td>
-                                <td>~4.8% (Rebase)</td>
+                                <td><strong>How yield is paid</strong></td>
+                                <td>Daily accrual, paid monthly as new tokens ($1 price)</td>
+                                <td>Rising token price (NAV)</td>
+                                <td>Daily dividends, $1 share price</td>
                             </tr>
                             <tr>
-                                <td><strong>Collateral Utility</strong></td>
-                                <td>Limited (Initial)</td>
-                                <td>Maximum (Institutional)</td>
-                                <td>Low (Retail focus)</td>
+                                <td><strong>Collateral use (examples)</strong></td>
+                                <td>Binance, Deribit, Crypto.com</td>
+                                <td>Binance, Deribit</td>
+                                <td>No major exchange listed</td>
                             </tr>
                             <tr>
-                                <td><strong>Structure</strong></td>
-                                <td>ERC-20 (Rebase)</td>
-                                <td>ERC-20 (Accumulation)</td>
-                                <td>App-nav (Off-chain)</td>
+                                <td><strong>Investors</strong></td>
+                                <td>Qualified purchasers (US Reg D)</td>
+                                <td>Non-US investors (Reg S)</td>
+                                <td>Retail and institutional (US-registered fund)</td>
                             </tr>
                         </tbody>
                     </table>
@@ -567,11 +595,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <div class="faq-item">
                     <div class="faq-q">What is the key difference between USYC and BUIDL? <i class="fas fa-chevron-down"></i></div>
-                    <div class="faq-a">BUIDL (BlackRock) distributes yield by issuing new tokens ($1 constant), whereas USYC appreciating in value (increasing NAV). USYC is currently more widely adopted as institutional trading collateral.</div>
+                    <div class="faq-a">BUIDL (BlackRock) distributes yield by issuing new tokens ($1 constant), whereas USYC appreciating in value (increasing NAV).</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-q">How does the instant USDC liquidity work? <i class="fas fa-chevron-down"></i></div>
-                    <div class="faq-a">Through Hashnote's Private Liquidity Teller and Circle integrations, institutions can exit USYC positions into USDC 24/7 without waiting for T+1 Treasury settlement.</div>
+                    <div class="faq-a">According to <a href="https://www.circle.com/en/usyc" target="_blank" rel="noopener">Circle</a>, USYC can be redeemed into USDC in near real time up to an instant-redemption capacity; larger redemptions settle T+0 or T+1.</div>
                 </div>
             </section>
 
@@ -678,6 +706,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#0ea5e9;margin-bottom:12px;">Latest data (December 2026)</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;"><a href="/en/research/buidl-vs-usyc.html" style="display:block;padding:10px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#38bdf8;text-decoration:none;font-size:14px;line-height:1.4;">BUIDL vs USYC: sizes on 22 Dec 2026, access and yield compared</a><a href="/en/observatory/rwa-market-update-november-2026.html" style="display:block;padding:10px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#38bdf8;text-decoration:none;font-size:14px;line-height:1.4;">Tokenized RWA market update (Nov–Dec 2026): $41.4bn distributed</a></div>
 </aside>
+<div class="l8" style="max-width:1000px;width:calc(100% - 32px);margin:30px auto"><div class="l8-note"><strong>Correction (22 December 2026).</strong> An earlier version gave a NAV "of ~$1.12 today" and a tax advantage without a source, OKX as a collateral venue, and a comparison table that described BUIDL as a rebasing token with "limited" collateral use and gave Franklin FOBXX a "~4.8% (rebase)" yield. It also said USYC could be redeemed 24/7 without limit. These points have been corrected using Circle's and press sources.</div></div>
 <footer class="super-footer">
         <div class="footer-content">
             <div class="footer-grid">
