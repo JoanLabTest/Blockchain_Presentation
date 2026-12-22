@@ -33,7 +33,7 @@
             colorRgb: '212,175,55',
             label: 'INSTITUTION',
             title: 'Banque / Institution',
-            desc: 'Des guides de référence sur les obligations numériques et le règlement, des propositions d'identifiants et des analyses MiCA / DORA.',
+            desc: 'Des guides de référence sur les obligations numériques et le règlement, des propositions d\'identifiants et des analyses MiCA / DORA.',
             links: [
                 { text: 'Galerie des Blueprints', href: 'standards/blueprints/index.html', icon: 'fa-layer-group' },
                 { text: 'Standard TFIN-ID', href: 'standards/tfin-id.html', icon: 'fa-id-card' },
