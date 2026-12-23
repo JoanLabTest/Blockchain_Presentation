@@ -79,6 +79,29 @@
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.l8{max-width:960px;margin:2.5rem auto;padding:0 16px;color:#cbd5e1;line-height:1.75;font-size:16px}
+.l8 h2{font-family:'Outfit',sans-serif;color:#f8fafc;font-size:1.6rem;margin:2.2rem 0 .8rem}
+.l8 h3{color:#e2e8f0;font-size:1.15rem;margin:1.4rem 0 .5rem}
+.l8 a{color:#60a5fa;text-decoration:underline}
+.l8 ul,.l8 ol{padding-left:1.3rem}.l8 li{margin:.35rem 0}
+.l8-tbl a{color:#60a5fa;text-decoration:underline}
+.l8-tbl{width:100%;border-collapse:collapse;margin:1rem 0;font-size:15px}
+.l8-tbl th,.l8-tbl td{border:1px solid rgba(148,163,184,.25);padding:.6rem .75rem;text-align:left;vertical-align:top}
+.l8-tbl th{background:rgba(59,130,246,.12);color:#f1f5f9}
+.l8-note{border-left:4px solid #f59e0b;background:rgba(245,158,11,.08);padding:.9rem 1.1rem;border-radius:6px;margin:1.2rem 0}
+.l8-cite{background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:.9rem 1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.l8-hero{max-width:960px;margin:0 auto;padding:7.5rem 16px 1rem;text-align:center}
+.l8-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3.2rem);color:#fff;margin:.6rem 0}
+.l8-hero p{color:#94a3b8;font-size:1.1rem;max-width:720px;margin:0 auto 1.4rem}
+.l8-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.l8-btn{display:inline-block;padding:.75rem 1.3rem;border-radius:10px;background:#2563eb;color:#fff!important;text-decoration:none!important;font-weight:600}
+.l8-btn.alt{background:transparent;border:1px solid rgba(148,163,184,.4)}
+.l8-small{font-size:13px;color:#94a3b8;margin-top:.6rem}
+@media(max-width:640px){.l8-tbl thead{display:none}.l8-tbl tr{display:block;border:1px solid rgba(148,163,184,.25);margin-bottom:.8rem;border-radius:6px}
+.l8-tbl td{display:block;border:none;border-bottom:1px solid rgba(148,163,184,.12)}
+.l8-tbl td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:.04em}}
+</style>
 </head>
 
 <body class="case-study-mode">
@@ -142,17 +165,17 @@
             <header class="cs-header">
                 <div class="cs-tag" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                     <span>Institutional Autopsy #01</span>
-                    <a href="../research/terminal.html" style="color: var(--cs-accent); text-decoration: none; font-family: var(--font-mono); font-size: 10px; padding-left: 12px; border-left: 1px solid var(--cs-border); letter-spacing: 0.5px;">DOI: DCM-WP-2026-02</a>
+                    <a href="../research/terminal.html" style="color: var(--cs-accent); text-decoration: none; font-family: var(--font-mono); font-size: 10px; padding-left: 12px; border-left: 1px solid var(--cs-border); letter-spacing: 0.5px;">Case study 01</a>
                 </div>
                 <h1 class="cs-title">BlackRock USD Institutional Digital Liquidity Fund (BUIDL)</h1>
-                <p class="cs-subtitle">A structural breakdown of the first trillion-dollar asset manager deploying a tokenized money market fund on a public permissionless blockchain.</p>
+                <p class="cs-subtitle">A structural breakdown of a tokenized U.S. Treasury fund launched by the world's largest asset manager on a public blockchain.</p>
             </header>
 
             <section id="exec-summary">
                 <div class="cs-exec-summary">
                     <h3>Executive Summary</h3>
                     <p>
-                        The BlackRock BUIDL fund represents a paradigm shift in institutional capital markets. By deploying a U.S. Treasury-backed money market fund on the public Ethereum blockchain, BlackRock has created the first highly liquid, natively composable institutional collateral asset. This autopsy dissects the integration of legacy off-chain custody (BNY Mellon) with on-chain transfer agents (Securitize) to bypass traditional T+1 settlement limitations, enabling instantaneous, atomic liquidity for institutional DeFi.
+                        The BlackRock BUIDL fund represents a paradigm shift in institutional capital markets. By deploying a U.S. Treasury-backed money market fund on the public Ethereum blockchain, BlackRock created a tokenized fund share that can be transferred on-chain between approved holders and used as collateral. This autopsy dissects the integration of legacy off-chain custody (BNY Mellon) with on-chain transfer agents (Securitize) and the mechanisms that give holders faster liquidity than a traditional fund share.
                     </p>
                 </div>
             </section>
@@ -200,7 +223,7 @@
                         <tr>
                             <td>Oracle/Pricing</td>
                             <td>Off-chain aggregation</td>
-                            <td>Maintains the $1.00 peg by calculating daily yield off-chain and distributing it via token rebasing.</td>
+                            <td>Keeps a stable $1.00 share price: dividends accrue daily and are paid monthly as new tokens (no rebasing).</td>
                         </tr>
                     </tbody>
                 </table>
@@ -213,12 +236,12 @@
             <section id="legal-structure">
                 <h2>3. Legal Structure</h2>
                 <p>
-                    BUIDL is structured to comply strictly with U.S. securities regulations while operating on a decentralized ledger. It is not a stablecoin; it is an SEC-registered security.
+                    BUIDL is structured to comply strictly with U.S. securities regulations while operating on a decentralized ledger. It is not a stablecoin; it is a security offered under an exemption from SEC registration.
                 </p>
                 <ul>
                     <li><strong>Exemption:</strong> Issued under Rule 506(c) of Regulation D and Section 3(c)(7) of the Investment Company Act.</li>
                     <li><strong>Target Audience:</strong> Restricted entirely to Qualified Purchasers (QPs). Minimum initial investment is set at $5,000,000.</li>
-                    <li><strong>SPV Wrapper:</strong> The fund operates as a Special Purpose Vehicle in the British Virgin Islands, providing structural bankruptcy remoteness.</li>
+                    <li><strong>SPV Wrapper:</strong> The fund is a company incorporated in the British Virgin Islands.</li>
                 </ul>
                 <div class="cs-insight">
                     "BUIDL proves that securities law is technology-agnostic. The friction is not the blockchain itself, but the off-chain identity verification required before a cryptographic transfer can execute."
@@ -228,19 +251,19 @@
             <section id="liquidity-model">
                 <h2>4. Liquidity Model & Atomic Settlement</h2>
                 <p>
-                    The most revolutionary aspect of BUIDL is its liquidity mechanic, achieved through a partnership with Circle (issuer of USDC). Traditional money market funds settle in T+1 (next business day), locking up capital over weekends and holidays.
+                    A distinctive feature of BUIDL is a liquidity facility offered by Circle (issuer of USDC), announced on 11 April 2024 (<a href="https://www.circle.com/en/pressroom/circle-announces-usdc-smart-contract-for-transfers-by-blackrocks-buidl-fund-investors" target="_blank" rel="noopener">Circle</a>). Traditional money market funds settle in T+1 (next business day), locking up capital over weekends and holidays.
                 </p>
                 <p>
                     <strong>The BUIDL/USDC Smart Contract Facility:</strong>
-                    Investors can instantly convert their BUIDL tokens into USDC 24/7/365 through a dedicated smart contract. When an investor initiates a redemption:
+                    Holders can transfer BUIDL shares to Circle in exchange for USDC through a smart contract, which Circle describes as a near-instant, 24/7 off-ramp. In outline:
                 </p>
                 <ol>
-                    <li>The investor sends BUIDL to the smart contract.</li>
-                    <li>The contract burns (or locks) the BUIDL token.</li>
-                    <li>The contract atomically releases USDC to the investor's wallet.</li>
+                    <li>The holder sends BUIDL shares to the smart contract.</li>
+                    <li>The shares are transferred to Circle (this is a secondary transfer, not a redemption by the fund).</li>
+                    <li>The contract sends USDC to the holder's wallet.</li>
                 </ol>
                 <p>
-                    This mechanism effectively creates the first "T+0" high-yield institutional collateral, allowing crypto hedge funds to earn Treasury yields on idle cash over the weekend and instantly convert to USDC to buy market dips on Sunday at 2 AM.
+                    This lets holders keep Treasury-fund exposure while being able to obtain USDC outside banking hours, within the facility's capacity.
                 </p>
             </section>
 
@@ -263,7 +286,7 @@
                             <span class="cs-risk-title">Oracle Dependency</span>
                             <span class="cs-risk-badge risk-med">Medium</span>
                         </div>
-                        <p>The daily yield rebasing relies on off-chain calculation. A failure in the data feed could disrupt the $1.00 peg mechanics on-chain.</p>
+                        <p>Dividends are calculated off-chain by the fund administrator and paid as new tokens. An error or delay in that process would affect distributions recorded on-chain.</p>
                     </div>
                     <div class="cs-risk-card">
                         <div class="cs-risk-header">
@@ -285,17 +308,18 @@
             <section id="market-impact">
                 <h2>6. Market Impact</h2>
                 <p>
-                    BUIDL acts as a "vampire attack" on non-yield-bearing stablecoins. By providing a risk-free rate directly on-chain, it forces institutional treasuries to reconsider holding idle USDC or USDT. It also sets a precedent for <strong>programmable collateral</strong> in DeFi derivatives markets (e.g., posting BUIDL as margin on decentralized perpetual exchanges).
+                    BUIDL gives eligible institutions an on-chain alternative to holding non-yielding stablecoins, though access is limited to qualified purchasers. It also sets a precedent for <strong>programmable collateral</strong> in DeFi derivatives markets (e.g., posting BUIDL as margin on decentralized perpetual exchanges).
                 </p>
             </section>
 
             <section id="future">
                 <h2>7. Future Implications</h2>
                 <p>
-                    The success of BUIDL paves the way for the tokenization of the $3 trillion global Repo market. As central banks advance Wholesale CBDC initiatives, the ultimate endgame is the <strong>atomic settlement of BUIDL against central bank money (wCBDC)</strong>, eliminating settlement risk entirely and rendering traditional clearinghouses obsolete for specific asset classes.
+                    BUIDL's growth has encouraged work on tokenizing other short-term instruments, such as repo. As central banks advance Wholesale CBDC initiatives, the ultimate endgame is the <strong>atomic settlement of BUIDL against central bank money (wCBDC)</strong>, which would remove principal settlement risk for those transactions; clearing houses would still manage counterparty risk.
                 </p>
             </section>
             
+            <div class="l8"><div class="l8-note"><strong>Correction (23 December 2026).</strong> An earlier version called BUIDL an "SEC-registered security" (it is offered under a Regulation D exemption), described daily yield "rebasing" (dividends are paid monthly as new tokens), said the Circle facility burns BUIDL tokens (shares are transferred to Circle), cited an unsourced "$3 trillion global repo market" and carried a made-up DOI. These points have been corrected.</div></div>
             <footer style="margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--cs-border); text-align: center; color: var(--cs-text-muted); font-family: var(--font-heading); font-size: 13px;">
                 DCM Core Research Desk • Intelligence Report #01
             </footer>
