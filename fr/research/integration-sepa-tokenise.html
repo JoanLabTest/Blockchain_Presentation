@@ -39,7 +39,6 @@
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
   "headline": "Le Rail SEPA Tokenisé : Relier les Flux Commerciaux Européens et la Liquidité DLT",
-  "identifier": "DCM-WP-2026-05",
   "author": {
     "@type": "Organization",
     "name": "DCM Core Global Institute",
@@ -141,7 +140,7 @@
     </nav>
 
     <header class="paper-header" data-aos="fade-up">
-        <div class="doi-badge">DOI: DCM-WP-2026-05</div>
+        <div class="doi-badge">Document de travail · Rév. 1.1</div>
         <h1 class="paper-title">Le Rail SEPA Tokenisé : Relier les Flux Commerciaux Européens et la Liquidité DLT</h1>
         <div class="paper-meta">
             <span><i class="far fa-calendar"></i> 18 MAI 2026</span>
@@ -150,7 +149,7 @@
         </div>
         
         <div class="paper-abstract">
-            <strong>RÉSUMÉ :</strong> Alors que les marchés de capitaux accélèrent leur transition vers les technologies de registre distribué (DLT), les flux commerciaux de détail et d'entreprise restent cloisonnés dans des réseaux traditionnels par lots T+1 ou instantanés asynchrones. Ce document modélise la convergence de l'Espace unique de paiement en euros (SEPA) avec l'infrastructure tokenisée sous le régime MiCA. En examinant les solutions de déclenchement par rapport aux jetons de monnaie électronique (EMT) natifs, nous démontrons comment les rails SEPA augmentés par DLT agissent comme le pont manquant pour un approvisionnement complet en liquidités, éliminant efficacement la latence de contrepartie et réduisant la fragmentation des rails européens.
+            <strong>RÉSUMÉ :</strong> Alors que les marchés de capitaux accélèrent leur transition vers les technologies de registre distribué (DLT), les flux commerciaux de détail et d'entreprise restent cloisonnés dans des réseaux traditionnels par lots T+1 ou instantanés asynchrones. Ce document modélise la convergence de l'Espace unique de paiement en euros (SEPA) avec l'infrastructure tokenisée sous le régime MiCA. En examinant les solutions de déclenchement par rapport aux jetons de monnaie électronique (EMT) natifs, il présente les options pour relier les paiements SEPA à la jambe cash des transactions tokenisées, et leurs limites. Il s'agit d'une analyse qualitative, sans mesure empirique.
         </div>
     </header>
 
@@ -187,10 +186,10 @@
                 <p>Le SEPA est strictement utilisé comme rampe de sortie fiduciaire. Les actifs se règlent sur DLT, mais la jambe monétaire se règle de manière asynchrone sur SCT Inst via des déclencheurs API. Ce modèle conserve la familiarité institutionnelle mais échoue à réaliser un véritable règlement atomique T+0.</p>
                 
                 <h3 style="color:#3b82f6; font-size:16px; font-family:var(--fm); margin-top: 20px;">B. Modèle de Superposition Expérimental (DLT comme Augmentation)</h3>
-                <p>Une "solution de déclenchement" autorisée (par exemple, le modèle de la Bundesbank) connecte directement les smart contracts DLT aux rails TARGET2/SEPA. Les smart contracts bloquent l'actif jusqu'à ce que la banque centrale/le rail SEPA confirme le règlement en espèces. Cela permet de réaliser un DvP logique sans exiger que l'argent soit nativement tokenisé.</p>
+                <p>Une "solution de déclenchement" autorisée (par exemple, le modèle de la Bundesbank) relie les plateformes DLT au règlement en monnaie de banque centrale dans T2, le système RTGS de l'Eurosystème (qui a remplacé TARGET2 en mars 2023). Les smart contracts bloquent l'actif jusqu'à ce que la banque centrale/le rail SEPA confirme le règlement en espèces. Cela permet de réaliser un DvP logique sans exiger que l'argent soit nativement tokenisé.</p>
                 
                 <h3 style="color:#ef4444; font-size:16px; font-family:var(--fm); margin-top: 20px;">C. Scénario de Stress (Fragmentation sous Divergence)</h3>
-                <p>L'incapacité à établir une norme européenne unifiée conduit à des réseaux de consortium isolés émettant des dépôts tokenisés propriétaires. Cela impacte gravement l'<em>Indice de Fragmentation des Rails de l'UE</em>, réduisant la vélocité des HQLA de gros.</p>
+                <p>L'incapacité à établir une norme européenne unifiée conduit à des réseaux de consortium isolés émettant des dépôts tokenisés propriétaires. La monnaie tokenisée circulerait alors moins facilement entre réseaux, et les banques devraient détenir de la liquidité sur chacun d'eux.</p>
             </div>
 
             <div class="policy-box">
@@ -205,7 +204,7 @@
                     A[Trésorerie d'Entreprise] -->|Initie le Paiement| B{Rail d'Exécution}
                     B -->|Legacy| C[SCT Inst API]
                     B -->|Tokenized| D[MiCA EMT Smart Contract]
-                    C --> E[Règlement Banque Centrale T+1 / Async]
+                    C --> E[SCT Inst : réglé en quelques secondes, séparé de la jambe titre]
                     D --> F[DvP Atomique sur DLT T+0]
                     E --> G[Libération des Actifs Retardée]
                     F --> H[Livraison Instantanée des Actifs]
@@ -218,26 +217,20 @@
 
         <section class="paper-section">
             <span class="sec-num">Section 04</span>
-            <h2>Frictions Opérationnelles Observées (Impliquées par le Marché)</h2>
+            <h2>Frictions pratiques</h2>
             <p>
-                Alors que les modèles théoriques de DvP suggèrent une convergence sans latence, l'analyse empirique révèle des goulots d'étranglement opérationnels significatifs au sein de l'architecture SCT Inst actuelle :
+                Même avec le paiement instantané, relier une jambe cash SEPA à une jambe titre tokenisée pose des questions pratiques :
             </p>
             <ol style="margin-top: 15px; margin-bottom: 20px; line-height: 1.8;">
-                <li style="margin-bottom: 12px;"><strong>Hétérogénéité des SLAs SCT Inst :</strong> Les limites de SLA diffèrent fortement selon les juridictions de la zone euro. Les vitesses de traitement varient de &lt;3 secondes (par exemple, dans les réseaux espagnols hautement optimisés) à plus de 15 secondes dans les réseaux d'épargne allemands complexes, créant des asymétries d'exécution.</li>
-                <li style="margin-bottom: 12px;"><strong>Fenêtre Temporelle NCB & Écarts de Week-end :</strong> Le réapprovisionnement asynchrone des liquidités dans TARGET2 se produit strictement pendant les heures d'ouverture habituelles de l'Eurosystème. Cela crée des écarts d'exposition au crédit le week-end pour les règlements multi-parties basés sur la DLT.</li>
-                <li style="margin-bottom: 12px;"><strong>Passerelles API & Limites de Débit Signalées :</strong> Les passerelles API des banques commerciales présentent un filtrage et une limitation de débit rigides lorsqu'elles sont confrontées à des exécutions de smart contracts hautement concurrentes, posant des risques de file d'attente de transactions.</li>
+                <li style="margin-bottom: 12px;"><strong>Deux jambes distinctes :</strong> le SCT Inst doit aboutir en 10 secondes au plus selon le règlement sur les paiements instantanés (<a href="https://eur-lex.europa.eu/eli/reg/2024/886/oj" target="_blank" rel="noopener">règlement (UE) 2024/886</a>), mais le paiement et le transfert du token restent deux opérations. Il faut un mécanisme pour les lier : séquestre, solution de déclenchement ou paiement contre paiement.</li>
+                <li style="margin-bottom: 12px;"><strong>Heures d'ouverture :</strong> <a href="https://www.ecb.europa.eu/paym/target/tips/html/index.en.html" target="_blank" rel="noopener">TIPS</a> règle les paiements instantanés en monnaie de banque centrale 24h/24 et 7j/7, mais les transferts de liquidité depuis T2 n'ont lieu que pendant ses heures d'ouverture ; les participants doivent préalimenter leurs comptes pour le week-end.</li>
+                <li style="margin-bottom: 12px;"><strong>Intégration :</strong> les API de paiement des banques n'ont pas été conçues pour des appels événementiels venant de smart contracts ; limites de débit et gestion des erreurs doivent être convenues à l'avance.</li>
             </ol>
-            <p>
-                Le déploiement réussi du <em>Modèle de Superposition Expérimental</em> corrèle avec une amélioration modélisée de 14% de la <strong>Vélocité HQLA</strong> dans les chambres de compensation européennes. Inversement, le <em>Scénario de Stress</em> augmente l'<strong>Indice de Fragmentation des Rails de l'UE</strong> d'environ 0,82 point de base.
-            </p>
         </section>
 
         <!-- PEER REVIEW ACKNOWLEDGEMENT -->
         <div style="background: rgba(245, 158, 11, 0.03); border: 1px solid rgba(245, 158, 11, 0.1); border-radius: 8px; padding: 20px; margin-top: 40px; font-size: 13px; line-height: 1.6; color: #cbd5e1;">
-            <div style="font-family: var(--fm); font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--aw); margin-bottom: 8px;">
-                <i class="fas fa-shield-halved"></i> Remerciements d'Évaluation Scientifique & Consultative
-            </div>
-            Ce document représente un document de travail structurel en cours d'examen par le comité consultatif DCM Core sur la politique de liquidité et d'infrastructure. Les commentaires par les pairs concernant les limites simulées de débit d'API bancaires et les asymétries de fenêtres cibles ont été intégrés de manière structurelle. Référence du registre d'évaluation : <code>DCM-REV-2026.05</code>.
+            <strong>Correction (23 décembre 2026).</strong> Une version antérieure affichait un DOI et une référence de relecture inventés, affirmait que le document avait été examiné par un comité consultatif, donnait des délais de traitement SCT Inst par pays (moins de 3 secondes en Espagne, plus de 15 secondes dans les caisses d'épargne allemandes) et des résultats de modèle (« +14 % de vélocité HQLA », « +0,82 pb sur l'indice de fragmentation ») sans aucune donnée, et mentionnait TARGET2, remplacé par T2 en 2023. Ces éléments ont été retirés ou corrigés.
         </div>
 
         <div class="citation-panel">
@@ -248,7 +241,7 @@
                 En cas de référence à cette étude dans des dépôts réglementaires ou des revues académiques, veuillez utiliser le format de citation canonique DCM :
             </div>
             <div style="background: rgba(0,0,0,0.4); border-radius:4px; padding: 16px; font-family: var(--fm); font-size:11px; color: #fff; word-break:break-all;">
-                Bureau de Recherche DCM Core. (2026). "Le Rail SEPA Tokenisé : Relier les Flux Commerciaux Européens et la Liquidité DLT." Série de Documents de Travail DCM, N° 2026-05.
+                Bureau de Recherche DCM Core. (2026). "Le Rail SEPA Tokenisé : Relier les Flux Commerciaux Européens et la Liquidité DLT." dcmcore.com, consulté le [date].
             </div>
         </div>
     </article>

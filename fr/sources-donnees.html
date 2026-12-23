@@ -187,7 +187,7 @@
             <div class="layer-card modeled">
                 <div class="layer-label"><i class="fas fa-chart-line"></i> Couche 2 — Modèles d'Indices Théoriques</div>
                 <h3>Indices Construits par DCM</h3>
-                <p>Indices internes (Vélocité HQLA, Indice de Fragmentation des Rails UE, DCM Trust Score) construits par les équipes de recherche DCM Core. Non audités de manière indépendante.</p>
+                <p>DCM Core ne calcule ni ne publie actuellement aucun indice. Les noms apparus sur des pages antérieures (Vélocité HQLA, Indice de Fragmentation des Rails UE, DCM Trust Score) n'ont jamais été calculés et ont été retirés.</p>
             </div>
         </div>
         <div class="layer-grid" data-aos="fade-up" style="grid-template-columns: 1fr;">
@@ -215,7 +215,7 @@
                 <tr>
                     <td>Banque Centrale Européenne</td>
                     <td>Statistiques TARGET2 — Rapports Consolidés Trimestriels</td>
-                    <td>Base de référence des écarts de liquidité weekend ; modélisation des fenêtres opérationnelles BCN</td>
+                    <td>Contexte sur les volumes de paiement de banque centrale</td>
                     <td><a href="https://www.ecb.europa.eu/paym/target/target2/profuse/html/index.en.html" target="_blank" rel="noopener">Statistiques TARGET2 BCE <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a></td>
                     <td><span class="pill pill-real">RÉEL</span></td>
                 </tr>
@@ -229,60 +229,27 @@
                 <tr>
                     <td>EBA CLEARING (opérateur de systèmes de paiement, distinct de l'Autorité bancaire européenne)</td>
                     <td>Systèmes de paiement instantané STEP2 et RT1</td>
-                    <td>Base de référence de la plage de latence SLA SCT Inst dans les juridictions de la zone euro</td>
+                    <td>Contexte sur les paiements instantanés en euro</td>
                     <td><a href="https://www.ebaclearing.eu/" target="_blank" rel="noopener">EBA CLEARING <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a></td>
                     <td><span class="pill pill-real">RÉEL</span></td>
                 </tr>
                 <tr>
                     <td>Entrepôt de Données Statistiques BCE (SDW)</td>
                     <td>SDW — Statistiques de Paiement (PSS) &amp; Taux au Jour le Jour (€STR)</td>
-                    <td>Étalonnage de la vélocité de liquidité et de l'écart de garanties</td>
+                    <td>Statistiques de paiement et taux €STR</td>
                     <td><a href="https://data.ecb.europa.eu/" target="_blank" rel="noopener">BCE SDW <i class="fas fa-external-link-alt" style="font-size:10px;"></i></a></td>
                     <td><span class="pill pill-real">RÉEL</span></td>
                 </tr>
             </tbody>
         </table>
 
-        <h2 class="section-title"><i class="fas fa-flask-vial" style="color:var(--ac2);margin-right:10px;"></i>Modèles d'Indices Théoriques (Couche 2)</h2>
-        <table class="source-table" data-aos="fade-up">
-            <thead>
-                <tr>
-                    <th>Nom de l'Indice</th>
-                    <th>Méthodologie</th>
-                    <th>Audit Externe</th>
-                    <th>Type</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Indice de Vélocité HQLA</td>
-                    <td>Modélisé à partir des définitions HQLA de la BRI + hypothèses de flux de garanties DCM. Non mesuré empiriquement.</td>
-                    <td>Non audité indépendamment</td>
-                    <td><span class="pill pill-modeled">MODÉLISÉ</span></td>
-                </tr>
-                <tr>
-                    <td>Indice de Fragmentation des Rails UE</td>
-                    <td>Composite construit par DCM. Basé sur les données de règlement ABE + notation qualitative des juridictions.</td>
-                    <td>Non audité indépendamment</td>
-                    <td><span class="pill pill-modeled">MODÉLISÉ</span></td>
-                </tr>
-                <tr>
-                    <td>DCM Trust Score</td>
-                    <td>Modèle interne multi-facteurs calibré sur les événements de défaillance DLT historiques (2021–2025).</td>
-                    <td>Non audité indépendamment</td>
-                    <td><span class="pill pill-modeled">MODÉLISÉ</span></td>
-                </tr>
-            </tbody>
-        </table>
+        <p style="font-size:14px;color:var(--tm);">Aucun indice DCM Core n'est publié à ce jour (voir Couche 2 ci-dessus).</p>
 
         <div class="limits-box" data-aos="fade-up">
             <h3><i class="fas fa-triangle-exclamation"></i> Limites Méthodologiques Explicites</h3>
             <ul>
                 <li><strong>Aucun flux d'API en direct :</strong> Toutes les données externes sont référencées à partir de rapports statiques publiés. DCM Core n'exploite pas de pipelines de données en direct connectés aux systèmes de production BCE, BRI ou ABE.</li>
                 <li><strong>Ségrégation des simulations :</strong> Le moteur de stress-test Monte Carlo et les parseurs de divergence CSV du Centre de Validation sont des sandboxes illustratifs. Ils ne modifient pas les données de Couche 1 et ne produisent aucun résultat vérifiable indépendamment.</li>
-                <li><strong>Risque de circularité du modèle :</strong> Les indices construits par DCM (Couche 2) sont calibrés par les chercheurs DCM et n'ont pas fait l'objet d'un audit statistique tiers indépendant. Ils ne doivent pas être cités comme des résultats empiriques dans des contextes académiques ou réglementaires.</li>
-                <li><strong>Estimations de latence SLA :</strong> Les plages de latence SCT Inst (&lt;3s – 15s+) sont inférées des rapports de surveillance d'EBA Clearing. Les données de conformité SLA au niveau des banques individuelles ne sont pas divulguées publiquement.</li>
-                <li><strong>Quantification de l'écart TARGET2 :</strong> Les estimations de l'écart d'exposition weekend (exprimées en points de base) sont dérivées des hypothèses de modélisation DCM calibrées sur les statistiques trimestrielles de la BCE — ce sont des résultats de modèles, pas des chiffres publiés par la BCE.</li>
             </ul>
         </div>
 
@@ -290,7 +257,6 @@
         <p style="font-size:14px;color:var(--tm);margin-bottom:16px;">Lors du référencement de la recherche DCM Core, appliquez les distinctions suivantes :</p>
         <div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:20px;font-size:13px;color:#cbd5e1;line-height:1.8;font-family:var(--fm);">
             <div style="margin-bottom:12px;"><span class="pill pill-real">RÉEL</span> Publications BCE/BRI/ABE → citer l'institution d'origine directement.</div>
-            <div style="margin-bottom:12px;"><span class="pill pill-modeled">MODÉLISÉ</span> Indices DCM → citer comme "DCM Core Research Model (interne, non audité), [année]".</div>
             <div><span class="pill pill-sim">SIMULÉ</span> Résultats sandbox → non citables ; illustratifs uniquement.</div>
         </div>
 
@@ -298,7 +264,7 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>AOS.init({ duration: 700, once: true });</script>
-                                                        <div class="l8" style="max-width:1000px;width:calc(100% - 32px);margin:30px auto"><div class="l8-note"><strong>Correction (23 décembre 2026).</strong> Une version antérieure citait « BCE, document de travail n° 2840 — Tokenisation et DLT dans les marchés de paiement en euros ». Le document de travail BCE n° 2840 porte sur le provisionnement des pertes de crédit sous IFRS 9 ; aucun document de la BCE ne porte ce titre, et l'entrée a été retirée. La ligne STEP2/RT1 était attribuée à l'Autorité bancaire européenne ; ces systèmes sont exploités par EBA CLEARING, une société distincte. Plusieurs liens cassés ont été remplacés (portail de données de la BCE notamment).</div></div>
+                                                        <div class="l8" style="max-width:1000px;width:calc(100% - 32px);margin:30px auto"><div class="l8-note"><strong>Correction (23 décembre 2026).</strong> Une version antérieure citait « BCE, document de travail n° 2840 — Tokenisation et DLT dans les marchés de paiement en euros ». Le document de travail BCE n° 2840 porte sur le provisionnement des pertes de crédit sous IFRS 9 ; aucun document de la BCE ne porte ce titre, et l'entrée a été retirée. La ligne STEP2/RT1 était attribuée à l'Autorité bancaire européenne ; ces systèmes sont exploités par EBA CLEARING, une société distincte. Plusieurs liens cassés ont été remplacés (portail de données de la BCE notamment). La page décrivait aussi trois « indices DCM » (Vélocité HQLA, Indice de Fragmentation des Rails UE, DCM Trust Score) et des estimations de latence SCT Inst ; ces indices et estimations n'existent pas et ont été retirés.</div></div>
 <footer class="super-footer">
         <div class="footer-content">
             <div class="footer-grid">
