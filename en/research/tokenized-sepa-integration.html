@@ -39,7 +39,6 @@
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
   "headline": "The Tokenized SEPA Rail: Bridging European Commercial Cash Flows and DLT Liquidity",
-  "identifier": "DCM-WP-2026-05",
   "author": {
     "@type": "Organization",
     "name": "DCM Core Global Institute",
@@ -141,7 +140,7 @@
     </nav>
 
     <header class="paper-header" data-aos="fade-up">
-        <div class="doi-badge">DOI: DCM-WP-2026-05</div>
+        <div class="doi-badge">Working paper · Rev. 1.1</div>
         <h1 class="paper-title">The Tokenized SEPA Rail: Bridging European Commercial Cash Flows and DLT Liquidity</h1>
         <div class="paper-meta">
             <span><i class="far fa-calendar"></i> 18 MAY 2026</span>
@@ -150,7 +149,7 @@
         </div>
         
         <div class="paper-abstract">
-            <strong>ABSTRACT:</strong> As capital markets accelerate their transition toward Distributed Ledger Technologies (DLT), retail and corporate commercial flows remain siloed within legacy T+1 batch or asynchronous instant networks. This paper models the convergence of the Single Euro Payments Area (SEPA) with tokenized infrastructure under the MiCA regime. By examining trigger solutions against native E-Money Tokens (EMT), we demonstrate how DLT-augmented SEPA rails act as the missing bridge for comprehensive liquidity provisioning, effectively eliminating counterparty latency and reducing European rail fragmentation.
+            <strong>ABSTRACT:</strong> As capital markets accelerate their transition toward Distributed Ledger Technologies (DLT), retail and corporate commercial flows remain siloed within legacy T+1 batch or asynchronous instant networks. This paper models the convergence of the Single Euro Payments Area (SEPA) with tokenized infrastructure under the MiCA regime. By examining trigger solutions against native E-Money Tokens (EMT), it sets out the options for linking SEPA payments to the cash leg of tokenized transactions, and their limits. It is a qualitative analysis; it does not contain empirical measurements.
         </div>
     </header>
 
@@ -187,10 +186,10 @@
                 <p>SEPA is utilized strictly as the fiat off-ramp. Assets settle on DLT, but the cash leg settles asynchronously on SCT Inst via API triggers. This model retains institutional familiarity but fails to achieve true T+0 atomic settlement.</p>
                 
                 <h3 style="color:#3b82f6; font-size:16px; font-family:var(--fm); margin-top: 20px;">B. Experimental Overlay Model (DLT as Augmentation)</h3>
-                <p>An authorized "Trigger Solution" (e.g., the Bundesbank model) connects DLT smart contracts directly to TARGET2/SEPA rails. Smart contracts lock the asset until the central bank/SEPA rail confirms the cash settlement. This achieves logical DvP without requiring the cash to be natively tokenized.</p>
+                <p>An authorized "Trigger Solution" (e.g., the Bundesbank model) links DLT platforms to central bank money settlement in T2, the Eurosystem's RTGS system (which replaced TARGET2 in March 2023). Smart contracts lock the asset until the central bank/SEPA rail confirms the cash settlement. This achieves logical DvP without requiring the cash to be natively tokenized.</p>
                 
                 <h3 style="color:#ef4444; font-size:16px; font-family:var(--fm); margin-top: 20px;">C. Stress Scenario (Fragmentation under Divergence)</h3>
-                <p>A failure to establish a unified European standard leads to isolated consortium networks issuing proprietary tokenized deposits. This severely impacts the <em>EU Rail Fragmentation Index</em>, reducing wholesale HQLA velocity.</p>
+                <p>A failure to establish a unified European standard leads to isolated consortium networks issuing proprietary tokenized deposits. Tokenized money would then move less easily between networks, and banks would need to hold liquidity on each of them.</p>
             </div>
 
             <div class="policy-box">
@@ -205,7 +204,7 @@
                     A[Corporate Treasury] -->|Initiates Payment| B{Execution Rail}
                     B -->|Legacy| C[SCT Inst API]
                     B -->|Tokenized| D[MiCA EMT Smart Contract]
-                    C --> E[Central Bank Settlement T+1 / Async]
+                    C --> E[SCT Inst: settles in seconds, separate from the asset leg]
                     D --> F[Atomic DvP on DLT T+0]
                     E --> G[Asset Release Delayed]
                     F --> H[Instant Asset Delivery]
@@ -218,26 +217,20 @@
 
         <section class="paper-section">
             <span class="sec-num">Section 04</span>
-            <h2>Operationally Observed Frictions (Market-Implied)</h2>
+            <h2>Practical Frictions</h2>
             <p>
-                While theoretical DvP models suggest zero-latency convergence, empirical analysis reveals significant operational bottlenecks within the current SCT Inst architecture:
+                Even with instant payments, linking a SEPA cash leg to a tokenized asset leg raises practical issues:
             </p>
             <ol style="margin-top: 15px; margin-bottom: 20px; line-height: 1.8;">
-                <li style="margin-bottom: 12px;"><strong>SCT Inst SLA Heterogeneity:</strong> SLA limits differ starkly across Eurozone jurisdictions. Processing speeds vary from &lt;3 seconds (e.g., in highly optimized Spanish grids) to over 15 seconds in complex German savings networks, creating transaction execution asymmetries.</li>
-                <li style="margin-bottom: 12px;"><strong>NCB Time-Window & Weekend Gaps:</strong> Asynchronous liquidity replenishment in TARGET2 occurs strictly within regular Eurosystem operating windows. This creates weekend credit exposure gaps for DLT-driven multi-party settlements.</li>
-                <li style="margin-bottom: 12px;"><strong>API Gateways & Inferred Throughput Throttling:</strong> Commercial banking API gateways demonstrate rigid rate-limiting when faced with highly concurrent, event-driven smart contract executions, posing transaction queue risks.</li>
+                <li style="margin-bottom: 12px;"><strong>Two separate legs:</strong> SCT Inst must complete within 10 seconds under the Instant Payments Regulation (<a href="https://eur-lex.europa.eu/eli/reg/2024/886/oj" target="_blank" rel="noopener">Regulation (EU) 2024/886</a>), but the payment and the token transfer remain two transactions. Something has to tie them together: an escrow, a trigger or a payment-versus-payment arrangement.</li>
+                <li style="margin-bottom: 12px;"><strong>Operating hours:</strong> <a href="https://www.ecb.europa.eu/paym/target/tips/html/index.en.html" target="_blank" rel="noopener">TIPS</a> settles instant payments in central bank money 24/7, but liquidity transfers from T2 only happen during its operating hours, so participants must pre-fund instant payment accounts for weekends.</li>
+                <li style="margin-bottom: 12px;"><strong>Integration:</strong> banks' payment APIs were not designed for event-driven calls from smart contracts; rate limits and error handling need to be agreed in advance.</li>
             </ol>
-            <p>
-                The successful deployment of the <em>Experimental Overlay Model</em> correlates with a modeled 14% improvement in <strong>HQLA Velocity</strong> across European clearing houses. Conversely, the <em>Stress Scenario</em> increases the <strong>EU Rail Fragmentation Index</strong> by an estimated 0.82 basis points.
-            </p>
         </section>
 
         <!-- PEER REVIEW ACKNOWLEDGEMENT -->
         <div style="background: rgba(245, 158, 11, 0.03); border: 1px solid rgba(245, 158, 11, 0.1); border-radius: 8px; padding: 20px; margin-top: 40px; font-size: 13px; line-height: 1.6; color: #cbd5e1;">
-            <div style="font-family: var(--fm); font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--aw); margin-bottom: 8px;">
-                <i class="fas fa-shield-halved"></i> Scholarly & Advisory Review Acknowledgment
-            </div>
-            This document represents a structural working paper under continuous review by the DCM Core Advisory Board on Liquidity and Infrastructure Policy. Peer-feedback regarding commercial banking API throughput simulated limits and target-window asymmetries has been structurally integrated. Review registry reference: <code>DCM-REV-2026.05</code>.
+            <strong>Correction (23 December 2026).</strong> An earlier version carried a made-up DOI and review reference, said the paper had been reviewed by an advisory board, gave SCT Inst processing times by country (under 3 seconds in Spain, over 15 seconds in German savings banks) and model results ("14% improvement in HQLA velocity", "+0.82 bp on the EU Rail Fragmentation Index") that are not based on any data, and referred to TARGET2, replaced by T2 in 2023. These have been removed or corrected.
         </div>
 
         <div class="citation-panel">
@@ -248,7 +241,7 @@
                 If referencing this study in regulatory filings or academic reviews, please use the canonical DCM citation format:
             </div>
             <div style="background: rgba(0,0,0,0.4); border-radius:4px; padding: 16px; font-family: var(--fm); font-size:11px; color: #fff; word-break:break-all;">
-                DCM Core Global Research (2026). "The Tokenized SEPA Rail: Bridging European Commercial Cash Flows and DLT Liquidity." DCM Working Paper Series, WP-2026-05.
+                DCM Core Global Research (2026). "The Tokenized SEPA Rail: Bridging European Commercial Cash Flows and DLT Liquidity." dcmcore.com, consulted on [date].
             </div>
         </div>
     </article>
