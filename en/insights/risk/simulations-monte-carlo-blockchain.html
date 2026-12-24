@@ -197,6 +197,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.l8{max-width:960px;margin:2.5rem auto;padding:0 16px;color:#cbd5e1;line-height:1.75;font-size:16px}
+.l8 h2{font-family:'Outfit',sans-serif;color:#f8fafc;font-size:1.6rem;margin:2.2rem 0 .8rem}
+.l8 h3{color:#e2e8f0;font-size:1.15rem;margin:1.4rem 0 .5rem}
+.l8 a{color:#60a5fa;text-decoration:underline}
+.l8 ul,.l8 ol{padding-left:1.3rem}.l8 li{margin:.35rem 0}
+.l8-tbl a{color:#60a5fa;text-decoration:underline}
+.l8-tbl{width:100%;border-collapse:collapse;margin:1rem 0;font-size:15px}
+.l8-tbl th,.l8-tbl td{border:1px solid rgba(148,163,184,.25);padding:.6rem .75rem;text-align:left;vertical-align:top}
+.l8-tbl th{background:rgba(59,130,246,.12);color:#f1f5f9}
+.l8-note{border-left:4px solid #f59e0b;background:rgba(245,158,11,.08);padding:.9rem 1.1rem;border-radius:6px;margin:1.2rem 0}
+.l8-cite{background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:.9rem 1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.l8-hero{max-width:960px;margin:0 auto;padding:7.5rem 16px 1rem;text-align:center}
+.l8-hero h1{font-family:'Outfit',sans-serif;font-size:clamp(2rem,5vw,3.2rem);color:#fff;margin:.6rem 0}
+.l8-hero p{color:#94a3b8;font-size:1.1rem;max-width:720px;margin:0 auto 1.4rem}
+.l8-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.l8-btn{display:inline-block;padding:.75rem 1.3rem;border-radius:10px;background:#2563eb;color:#fff!important;text-decoration:none!important;font-weight:600}
+.l8-btn.alt{background:transparent;border:1px solid rgba(148,163,184,.4)}
+.l8-small{font-size:13px;color:#94a3b8;margin-top:.6rem}
+@media(max-width:640px){.l8-tbl thead{display:none}.l8-tbl tr{display:block;border:1px solid rgba(148,163,184,.25);margin-bottom:.8rem;border-radius:6px}
+.l8-tbl td{display:block;border:none;border-bottom:1px solid rgba(148,163,184,.12)}
+.l8-tbl td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:.04em}}
+</style>
 </head>
 
 <body>
@@ -247,7 +270,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div
                     style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; border-left: 3px solid var(--accent-purple);">
                     <strong style="display: block; color: white; margin-bottom: 5px;">02. Model Risk</strong>
-                    <span style="font-size: 13px; color: #94a3b8;">BCBS 239 compliant validation of smart contract
+                    <span style="font-size: 13px; color: #94a3b8;">Validation of smart contract
                         driven economic models.</span>
                 </div>
                 <div
@@ -259,11 +282,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div
                 style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Aligned
-                    with Basel III Monitoring Standards</span>
-                <a href="/en/contact.html"
-                    style="font-size: 13px; color: var(--accent); font-weight: 600; text-decoration: none;">Request
-                    Methodology Deep-Dive <i class="fas fa-arrow-right"></i></a>
+                <span style="font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Methodological note, not a calculation tool</span>
             </div>
         </div>
 
@@ -285,7 +304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <tr>
                         <th>Simulation Parameter</th>
                         <th>Blockchain Reality</th>
-                        <th>DCM Core Modeling</th>
+                        <th>Common modelling approach</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -311,10 +330,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2>1. Modeling Crypto Volatility</h2>
         <p>
             Unlike traditional equity markets, digital asset price trajectories often exhibit thick tails (*fat tails*).
-            Our simulations integrate jump-diffusion models to capture the sharp volatility spikes
-            frequent in the blockchain ecosystem, ensuring compliance with <strong>EBA (European Banking
-                Authority)</strong>
-            stress-testing requirements for stablecoins and RWA.
+            Jump-diffusion models are often used to capture the sharp volatility spikes
+            frequent in the blockchain ecosystem.
         </p>
 
         <pre>
@@ -330,18 +347,16 @@ def simulate_dlt_price(S0, T, r, sigma, jumps):
 
         <h2>2. Stress Testing Liquidity Pools (DORA Resilience)</h2>
         <p>
-            For RWA (Real World Assets) or stablecoins, we use Monte Carlo to simulate mass withdrawals and
+            For RWA (Real World Assets) or stablecoins, Monte Carlo can be used to simulate mass withdrawals and
             secondary market de-pegging. This validates whether reserves and redemption mechanisms are
-            sufficient to maintain the *peg*—a critical requirement for <strong>MiCA Asset-Referenced Tokens
-                (ARTs)</strong>.
+            sufficient to maintain the *peg*, a question MiCA addresses through reserve and redemption rules for asset-referenced and e-money tokens.
         </p>
 
-        <h2>3. The DCM Core Advantage</h2>
+        <h2>3. Limits</h2>
         <p>
-            DCM Core is not just a dashboard. Our risk engine allows you to inject these simulations
-            directly into your governance processes. A negative simulation result can, for example,
-            automatically trigger an alert or a temporary freeze of certain trading limits via
-            our governance smart contracts.
+            Results depend heavily on the assumptions chosen: distribution, calibration window and correlations.
+            A simulation is a way to explore scenarios, not a forecast. DCM Core does not provide a simulation
+            engine: this page describes a method, not a tool.
         </p>
 
         <section class="faq-section">
@@ -412,7 +427,8 @@ def simulate_dlt_price(S0, T, r, sigma, jumps):
         });
     </script>
 
-                                                        <footer class="super-footer">
+                                                        <div class="l8" style="max-width:1000px;width:calc(100% - 32px);margin:30px auto"><div class="l8-note"><strong>Correction (24 December 2026).</strong> An earlier version presented DCM Core as a provider of a Monte Carlo risk engine ("DCM-Quant-v2") that could trigger alerts or freeze trading limits. DCM Core is a research website and offers no software, tools or services; these passages have been rewritten as general descriptions.</div></div>
+<footer class="super-footer">
         <div class="footer-content">
             <div class="footer-grid">
                 <div class="footer-brand">
