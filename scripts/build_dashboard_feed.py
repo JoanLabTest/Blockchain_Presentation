@@ -60,6 +60,9 @@ def build_publications():
             src = read(path)
             if 'http-equiv="refresh"' in src or 'location.replace(' in src[:4000]:
                 continue
+            # Withdrawn pages keep their URL but are not publications any more.
+            if 'Withdrawn content' in src:
+                continue
             m = re.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', src)
             if not m:
                 continue
