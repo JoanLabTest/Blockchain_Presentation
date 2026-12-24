@@ -1,3 +1,5 @@
+> **Warning (24 December 2026):** do not send or publish this draft as written. The dataset it points to (`/data/eurosystem-baseline.json`: TARGET2 weekend gap of 0.14 bps, SCT Inst latencies by country, etc.) had no verifiable source and has been withdrawn. Remove those references and figures before any use.
+
 # Why Weekend Settlement Still Breaks European Payment Neutrality
 
 **By J. L., European Payments Analyst**

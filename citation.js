@@ -22,10 +22,6 @@ function getDatasetPaths() {
     } else if (href.includes('tfin-id')) {
         jsonPath = 'api/v1/tfin-schema.json';
         downloadName = 'tfin_schema.json';
-    } else if (href.includes('stablecoin-market-structure') || href.includes('structure-marche-stablecoins')) {
-        jsonPath = 'data/stablecoin-market-data-2026.csv';
-        downloadName = 'stablecoin_market_data_2026.csv';
-        fileType = 'CSV';
     }
 
     // Determine how many parent directories we need to traverse
