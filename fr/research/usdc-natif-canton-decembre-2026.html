@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-52J5C3HC');</script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Circle émet l’USDC directement sur Canton depuis le 18 décembre 2026, en remplacement de l’USDCx. Ce que cela change pour le règlement privé et atomique des actifs tokenisés.">
+    <title>L’USDC natif arrive sur Canton Network (déc. 2026) | DCM Core</title>
+    <link rel="canonical" href="https://dcmcore.com/fr/research/usdc-natif-canton-decembre-2026.html" />
+    <link rel="alternate" hreflang="fr" href="https://dcmcore.com/fr/research/usdc-natif-canton-decembre-2026.html" />
+    <link rel="alternate" hreflang="en" href="https://dcmcore.com/en/research/canton-native-usdc-december-2026.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dcmcore.com/fr/research/usdc-natif-canton-decembre-2026.html" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com?display=swap" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <!-- Stylesheets -->
+    <link href="../../styles.css" rel="stylesheet" />
+    <link href="../styles-footer.css" rel="stylesheet" />
+    <link href="../styles-megamenu.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --ac: #0ea5e9;
+            --ac-glow: rgba(14, 165, 233, 0.15);
+            --ac3: #10b981;
+            --aw: #f59e0b;
+            --bg: #020617;
+            --bg-card: rgba(15, 23, 42, 0.7);
+            --bg-card2: rgba(30, 41, 59, 0.5);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+            --tm: #94a3b8;
+            --td: #64748b;
+            --ff: 'Outfit', sans-serif;
+            --fs: 'Inter', sans-serif;
+            --fm: 'JetBrains Mono', monospace;
+        }
+
+        body { background-color: var(--bg); color: var(--text); font-family: var(--fs); padding-top: 80px; margin: 0; }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; height: 72px; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 2rem; z-index: 1000; }
+        .nav-logo { font-family: var(--ff); font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .nav-bc { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--td); margin-left: 24px; }
+        .nav-bc a { color: var(--tm); text-decoration: none; }
+        .nav-r { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+        .lbtn { font-size: 12px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; color: var(--tm); text-decoration: none; }
+        .lactive { background: var(--ac); color: #fff !important; border-color: var(--ac); }
+
+        .hero { padding: 72px 2rem 56px; max-width: 960px; margin: 0 auto; }
+        .htag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ac); padding: 5px 12px; border: 1px solid rgba(14, 165, 233, 0.25); border-radius: 99px; margin-bottom: 24px; background: var(--ac-glow); }
+        .htag::before { content: ''; width: 6px; height: 6px; background: var(--ac); border-radius: 50%; box-shadow: 0 0 8px var(--ac); }
+
+        h1 { font-family: var(--ff); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; color: #fff; margin-bottom: 20px; }
+        h1 span { color: var(--ac); }
+        .hsub { font-size: 17px; color: var(--tm); max-width: 720px; margin-bottom: 36px; line-height: 1.6; }
+
+        .aitldr { background: rgba(14, 165, 233, 0.05); border: 1px solid rgba(14, 165, 233, 0.2); border-left: 4px solid var(--ac); border-radius: 8px; padding: 20px 24px; margin-bottom: 32px; }
+        .aitldr-lbl { font-size: 11px; font-weight: 700; color: var(--ac); text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .aitldr p { color: var(--tm); font-size: 14px; margin: 0; line-height: 1.6; }
+
+        .ai-direct-answer { background: var(--bg-card); border: 1px solid rgba(14, 165, 233, 0.3); border-radius: 12px; padding: 24px; margin-bottom: 48px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+        .ai-da-title { font-family: var(--ff); font-size: 16px; font-weight: 700; color: var(--ac); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+        .ai-da-item { font-size: 14px; color: var(--tm); margin-bottom: 10px; line-height: 1.6; }
+
+        .metrics { display: flex; gap: 32px; flex-wrap: wrap; padding: 24px 28px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 48px; }
+        .mv { font-size: 24px; font-weight: 700; font-family: var(--fm); }
+        .mv.s { color: var(--ac); } .mv.g { color: var(--ac3); } .mv.a { color: var(--aw); }
+        .ml { font-size: 11px; color: var(--td); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        .content { max-width: 960px; margin: 0 auto; padding: 0 2rem 80px; }
+        .sec { margin-bottom: 64px; scroll-margin-top: 80px; }
+        .slbl { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ac); margin-bottom: 12px; }
+        h2 { font-family: var(--ff); font-size: 1.75rem; font-weight: 700; color: #fff; margin-bottom: 18px; line-height: 1.3; }
+        p { color: var(--tm); margin-bottom: 18px; line-height: 1.7; font-size: 15px; }
+
+        .fnav { border-top: 1px solid var(--border); padding: 32px 2rem; max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .fnav a { font-size: 13px; color: var(--tm); text-decoration: none; padding: 8px 16px; border: 1px solid var(--border); border-radius: 6px; }
+        .ai-source { max-width: 960px; margin: 0 auto; padding: 0 2rem 40px; font-size: 12px; color: var(--td); text-align: center; }
+            /* fix: neutralise global .hero flex/100vh layout */
+        .hero { display: block; min-height: 0; overflow: visible; position: static; }
+    
+        .hero { display: block; min-height: 0; overflow: visible; position: static; }
+        .tbl-wrap { overflow-x: auto; margin-bottom: 24px; border: 1px solid var(--border); border-radius: 12px; }
+        table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+        table.dt th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--td); background: var(--bg-card); padding: 12px 14px; border-bottom: 1px solid var(--border); }
+        table.dt td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--tm); vertical-align: top; line-height: 1.5; }
+        table.dt tr:last-child td { border-bottom: none; }
+        table.dt td strong { color: var(--text); }
+        .st { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+        .st-live { background: rgba(16,185,129,.15); color: #34d399; }
+        .st-cons { background: rgba(245,158,11,.15); color: #fbbf24; }
+        .st-pipe { background: rgba(14,165,233,.15); color: #38bdf8; }
+        .st-rep { background: rgba(148,163,184,.15); color: #cbd5e1; }
+        ul.bl { color: var(--tm); font-size: 15px; line-height: 1.7; padding-left: 20px; margin-bottom: 18px; }
+        ul.bl li { margin-bottom: 8px; }
+        ul.bl strong { color: var(--text); }
+        .upd { font-family: var(--fm); font-size: 12px; color: var(--td); margin-bottom: 24px; }
+        .faq details { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+        .faq summary { cursor: pointer; font-weight: 600; color: var(--text); font-size: 15px; }
+        .faq details p { margin: 12px 0 0; }
+        .srcs { font-size: 13px; }
+        .srcs a, .content p a, ul.bl a, table.dt a { color: var(--ac); }
+        .caveat { border-left: 3px solid var(--aw); background: rgba(245,158,11,.06); padding: 14px 18px; border-radius: 6px; font-size: 13.5px; color: var(--tm); margin-bottom: 32px; }
+        @media (max-width: 640px) { .navbar { padding: 0 1rem; } .nav-bc { display: none; } .hero, .content { padding-left: 1rem; padding-right: 1rem; } .metrics { gap: 20px; } }
+    </style>
+
+    <link rel="stylesheet" href="/css/mobile-fixes.css">
+
+    <!-- Schema JSON-LD -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsArticle",
+      "headline": "L’USDC natif arrive sur Canton Network (déc. 2026)",
+      "name": "L’USDC natif arrive sur Canton Network (déc. 2026)",
+      "description": "L’USDC natif émis par Circle est actif sur Canton Network depuis le 18 décembre 2026 : différences avec l’USDCx, rôle du registre hors chaîne de Circle, revendications de conformité et usage pour le règlement des obligations et actions tokenisées.",
+      "url": "https://dcmcore.com/fr/research/usdc-natif-canton-decembre-2026.html",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": {
+        "@type": "Organization",
+        "name": "DCM Core Institute",
+        "url": "https://dcmcore.com/",
+        "@id": "https://dcmcore.com/#organization"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "DCM Core Institute",
+        "url": "https://dcmcore.com/",
+        "@id": "https://dcmcore.com/#organization"
+      },
+      "citation": "DCM-RES-2026-019",
+      "keywords": "Canton Network, USDC natif, Circle, USDCx, xReserve, règlement privé, règlement atomique, obligations tokenisées, GENIUS Act, MiCA"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "L’USDC est-il natif sur Canton Network ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Depuis le 18 décembre 2026, Circle émet l’USDC directement sur Canton. Il remplace l’USDCx, adossé à de l’USDC conservé dans la xReserve de Circle sur Ethereum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment les institutions obtiennent-elles de l’USDC sur Canton ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Via Circle Mint, qui permet l’émission et le remboursement sur Canton. Les retraits ne vont qu’à des contreparties pré-approuvées."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est le principal risque opérationnel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque transfert dépend du registre hors chaîne de Circle. S’il est indisponible, les transferts sont suspendus jusqu’à son rétablissement."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://dcmcore.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Recherche",
+          "item": "https://dcmcore.com/fr/research-programs/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "USDC natif sur Canton",
+          "item": "https://dcmcore.com/fr/research/usdc-natif-canton-decembre-2026.html"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DCM Core Institute">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="L’USDC natif arrive sur Canton Network (déc. 2026) | DCM Core">
+    <meta property="og:description" content="Circle émet l’USDC directement sur Canton depuis le 18 décembre 2026, en remplacement de l’USDCx. Ce que cela change pour le règlement privé et atomique des actifs tokenisés.">
+    <meta property="og:url" content="https://dcmcore.com/fr/research/usdc-natif-canton-decembre-2026.html">
+    <meta property="og:image" content="https://dcmcore.com/assets/preview-hero.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="L’USDC natif arrive sur Canton Network (déc. 2026) | DCM Core">
+    <meta name="twitter:description" content="Circle émet l’USDC directement sur Canton depuis le 18 décembre 2026, en remplacement de l’USDCx. Ce que cela change pour le règlement privé et atomique des actifs tokenisés.">
+    <meta name="twitter:image" content="https://dcmcore.com/assets/preview-hero.jpg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52J5C3HC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="navbar">
+    <a href="https://dcmcore.com/fr/" class="nav-logo">
+        <i class="fas fa-coins" style="color:var(--ac)"></i> DCM Core Institute
+    </a>
+    <div class="nav-bc">
+        <a href="https://dcmcore.com/fr/">Accueil</a><span>›</span>
+        <a href="https://dcmcore.com/fr/research-programs/index.html">Recherche</a><span>›</span>
+        <span style="color:var(--tm)">USDC natif sur Canton</span>
+    </div>
+    <div class="nav-r">
+        <a href="https://dcmcore.com/en/research/canton-native-usdc-december-2026.html" class="lbtn">🇬🇧 EN</a>
+        <a href="#" class="lbtn lactive">🇫🇷 FR</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="htag"><i class="fas fa-coins"></i> Stablecoins · Règlement</div>
+    <h1>Canton : <span>l’USDC natif arrive sur la chaîne institutionnelle</span></h1>
+    <p class="hsub">Un actif de règlement en dollars régulé est désormais émis directement sur le réseau qu’utilisent la DTCC et Nasdaq pour les titres tokenisés.</p>
+    <div class="upd">Dernière mise à jour: 21 décembre 2026 · DCM-RES-2026-019</div>
+
+    <div class="aitldr">
+        <div class="aitldr-lbl"><i class="fas fa-robot"></i> Réponse en un paragraphe</div>
+        <p>Le <strong>18 décembre 2026</strong>, Circle a commencé à émettre l’<strong>USDC nativement sur Canton Network</strong>. Il remplace l’<strong>USDCx</strong>, un jeton lancé en décembre 2025 et adossé à de l’USDC conservé dans la xReserve de Circle sur Ethereum. Les institutions émettent et remboursent via <strong>Circle Mint</strong>. Le jeton suit le standard de Canton et conserve son modèle de confidentialité, où chaque participant ne voit que ses propres données. Chaque transfert passe par un <strong>registre hors chaîne de Circle</strong> : une panne de ce registre suspendrait les transferts. Canton présente le jeton comme conforme au GENIUS Act et à MiCA ; c’est une affirmation du réseau, pas une conclusion indépendante.</p>
+    </div>
+
+    <div class="ai-direct-answer">
+        <div class="ai-da-title"><i class="fas fa-check-circle"></i> Points clés</div>
+        <div class="ai-da-item"><i class="fas fa-check" style="color:var(--ac3)"></i> <strong>18 déc. :</strong> USDC natif émis par Circle actif sur Canton, en remplacement de l’USDCx</div><div class="ai-da-item"><i class="fas fa-check" style="color:var(--ac3)"></i> <strong>Accès :</strong> émission et remboursement via Circle Mint pour les institutions ; retraits uniquement vers des contreparties pré-approuvées</div><div class="ai-da-item"><i class="fas fa-check" style="color:var(--ac3)"></i> <strong>Conception :</strong> Canton Token Standard V2 ; données visibles uniquement par les parties à la transaction</div><div class="ai-da-item"><i class="fas fa-check" style="color:var(--ac3)"></i> <strong>Dépendance :</strong> chaque transfert utilise le registre hors chaîne de Circle</div><div class="ai-da-item"><i class="fas fa-check" style="color:var(--ac3)"></i> <strong>Usage :</strong> livraison contre paiement atomique pour les obligations et actions tokenisées sur Canton</div>
+    </div>
+
+    <div class="metrics"><div><div class="mv s">18 déc.</div><div class="ml">Date de lancement</div></div><div><div class="mv g">≈69 Md$</div><div class="ml">Capitalisation USDC (19 déc.)</div></div><div><div class="mv a">USDCx</div><div class="ml">Jeton remplacé</div></div></div>
+
+    <div class="caveat"><strong>Note éditoriale :</strong> La revendication de conformité provient de l’annonce de Canton et aucune licence n’est citée. La capitalisation provient de CoinGecko, selon la presse, au 19 décembre et varie chaque jour. Aucun encours émis sur Canton n’avait été publié à la rédaction de cette page.</div>
+</div>
+
+<div class="content">
+
+    <section class="sec" id="s1">
+        <div class="slbl">1. Ce qui change</div>
+        <h2>De l’USDCx « ponté » à l’USDC natif</h2>
+        <p>Jusqu’ici, la liquidité en dollars sur Canton venait de l’<strong>USDCx</strong>, première intégration de la xReserve de Circle (décembre 2025) : l’utilisateur déposait de l’USDC dans une réserve sur Ethereum et recevait un jeton sur Canton. Depuis le 18 décembre, <strong>les entités régulées de Circle émettent l’USDC directement sur Canton</strong>. L’étape du pont disparaît et le jeton de l’émetteur lui-même circule sur le réseau. Les deux jetons ont des administrateurs différents : les portefeuilles doivent les traiter comme des actifs distincts.</p>
+    </section>
+
+    <section class="sec" id="s2">
+        <div class="slbl">2. Fonctionnement</div>
+        <h2>Confidentialité et registre</h2>
+        <p>Canton restreint l’accès aux données par participant : seules les parties à une transaction en voient le détail. Pour permettre aux portefeuilles de construire des transferts sans voir tout le registre, Circle exploite un <strong>registre hors chaîne</strong>. Sa documentation indique que chaque transfert d’USDC en dépend et que, s’il est indisponible, les transferts s’arrêtent jusqu’à son rétablissement. Les institutions accèdent à l’USDC via Circle Mint, et la société de conformité TRM Labs a intégré l’USDC natif sur Canton à son outil d’analyse le 14 décembre.</p>
+    </section>
+
+    <section class="sec" id="s3">
+        <div class="slbl">3. Enjeux</div>
+        <h2>Une jambe cash pour les titres tokenisés</h2>
+        <p>Canton héberge le <a href="https://dcmcore.com/fr/research/dtcc-lancement-commercial-octobre-2026.html">service de tokenisation de la DTCC</a>, en production depuis octobre 2026, et Nasdaq y a testé une partie du règlement de ses actions tokenisées avec BNY et Payward. Un jeton dollar natif et régulé permet à ces actifs de se régler en <strong>livraison contre paiement</strong> en une seule étape atomique, sans quitter le réseau. La contrepartie : le règlement dépend désormais de l’infrastructure d’un seul émetteur, un point de centralisation que des dépôts tokenisés ou la monnaie de banque centrale de gros ne créeraient pas de la même façon.</p>
+    </section>
+
+    <section class="sec" id="s4">
+        <div class="slbl">4. À suivre</div>
+        <h2>Ce qu’il faut surveiller en 2027</h2>
+        <ul class="bl"><li><strong>18 janv. 2027 :</strong> entrée en vigueur du GENIUS Act ; le statut d’agrément américain de Circle fondera la revendication de conformité.</li><li><strong>Encours :</strong> quelle part de l’USDC migre de l’USDCx et d’autres chaînes vers Canton.</li><li><strong>Jambe euro :</strong> un stablecoin en euros comme l’EURC suivra-t-il ? L’USDC est aujourd’hui plus de 100 fois plus gros que l’EURC.</li></ul>
+    </section>
+
+    <section class="sec faq" id="faq">
+        <div class="slbl">FAQ</div>
+        <h2>Questions fréquentes</h2>
+            <details><summary>L’USDC est-il natif sur Canton Network ?</summary><p>Oui. Depuis le 18 décembre 2026, Circle émet l’USDC directement sur Canton. Il remplace l’USDCx, adossé à de l’USDC conservé dans la xReserve de Circle sur Ethereum.</p></details>
+            <details><summary>Comment les institutions obtiennent-elles de l’USDC sur Canton ?</summary><p>Via Circle Mint, qui permet l’émission et le remboursement sur Canton. Les retraits ne vont qu’à des contreparties pré-approuvées.</p></details>
+            <details><summary>Quel est le principal risque opérationnel ?</summary><p>Chaque transfert dépend du registre hors chaîne de Circle. S’il est indisponible, les transferts sont suspendus jusqu’à son rétablissement.</p></details>
+    </section>
+
+    <section class="sec srcs" id="sources">
+        <div class="slbl">Sources</div>
+        <ul class="bl"><li><a href="https://genfinity.io/2026/12/18/native-usdc-canton-genius-act-mica-compliant-stablecoin" rel="noopener" target="_blank">Genfinity – Native USDC on Canton goes live (18 déc. 2026)</a></li><li><a href="https://crypto-economy.com/circle-launches-native-usdc-on-canton-with-full-privacy-support/" rel="noopener" target="_blank">Crypto Economy – Circle launches native USDC on Canton (18 déc. 2026)</a></li><li><a href="https://cryptonews.net/news/market/33922427/" rel="noopener" target="_blank">CryptoNews / Blockchain Reporter – Every transfer still needs an off-chain registry (19 déc. 2026)</a></li><li><a href="https://www.kucoin.com/news/flash/canton-network-launches-native-usdc-for-regulated-institutions" rel="noopener" target="_blank">KuCoin News – Canton Network launches native USDC (18 déc. 2026)</a></li><li><a href="https://crypto.news/canton-network-native-usdc-private-settlement" rel="noopener" target="_blank">crypto.news – Canton Network launches native USDC for private settlement</a></li></ul>
+    </section>
+
+</div>
+
+<nav class="fnav">
+    <a href="https://dcmcore.com/fr/research/sec-pools-pret-onchain-2026.html"><i class="fas fa-arrow-left"></i> La SEC et les pools de prêt on-chain</a>
+    <a href="https://dcmcore.com/fr/observatory/rwa-mise-a-jour-marche-decembre-2026.html">Marché RWA : décembre 2026 <i class="fas fa-arrow-right"></i></a>
+</nav>
+
+<div class="ai-source">Source : DCM Core Market Structure Desk | Citation: DCM-RES-2026-019</div>
+
+<section class="dcm-counterpoints" style="max-width:960px;width:calc(100% - 32px);margin:40px auto 0;padding:22px 26px;border:1px solid rgba(201,168,76,0.35);border-left:4px solid #c9a84c;border-radius:12px;background:rgba(15,23,42,0.85);color:#cbd5e1;font-family:Inter,system-ui,sans-serif;line-height:1.65;box-sizing:border-box;text-align:left;"><h2 style="margin:0 0 6px;font-size:20px;font-weight:700;color:#f8fafc;">Points de vue contraires</h2><p style="margin:0 0 16px;color:#94a3b8;">Arguments de superviseurs, d’organismes internationaux et d’études de marché qui nuancent ou contestent l’analyse présentée ici.</p><ul style="margin:0 0 6px 18px;padding:0;"><li style="margin:0 0 14px;"><strong style="color:#f8fafc;">L’intégrité sur les chaînes publiques.</strong> La BRI associe les stablecoins circulant via des portefeuilles non hébergés sur des blockchains publiques à des risques de blanchiment et de contournement des sanctions que les seules règles de réserve ne traitent pas. <span style="color:#94a3b8;font-size:14px;">Source : <a style="color:#60a5fa;text-decoration:underline;" href="https://www.bis.org/publ/arpdf/ar2025e3.htm" rel="noopener" target="_blank">BRI, Rapport économique annuel 2025, chap. III</a></span></li><li style="margin:0 0 14px;"><strong style="color:#f8fafc;">La parité n’est pas garantie.</strong> Le rapport 2026 de la BRI relève des écarts à la parité sur les marchés secondaires et des limites en matière d’élasticité et d’interopérabilité. <span style="color:#94a3b8;font-size:14px;">Source : <a style="color:#60a5fa;text-decoration:underline;" href="https://www.bis.org/publ/arpdf/ar2026e3.htm" rel="noopener" target="_blank">BRI, Rapport économique annuel 2026, chap. III</a></span></li></ul><p style="margin:8px 0 0;font-size:13px;color:#94a3b8;">Ces positions sont résumées à partir de sources publiques et ne sont pas celles de DCM Core ; elles sont présentées pour offrir une lecture équilibrée.</p></section>
+                <footer class="super-footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-orb"></div>
+                    <p>L'infrastructure de recherche indépendante pour la finance programmable.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Recherche</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../fr/research-programs/">Programmes</a></li>
+                        <li><a href="../../fr/research-papers/">Working Papers</a></li>
+                        <li><a href="../../fr/methodology/">Méthodologie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Données</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../fr/observatory/tokenized-markets.html">Observatoire</a></li>
+                        <li><a href="../../fr/indices/">Indices & GDARI</a></li>
+                        <li><a href="../../fr/observatory/registre-reglements.html">Registre Règlements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Institution</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../fr/about.html">À propos</a></li>
+                        <li><a href="../../fr/a-propos/charte-editoriale.html">Charte Éditoriale</a></li>
+                        <li><a href="../../fr/a-propos/carte-architecture.html">Carte Architecture</a></li>
+                        <li><a href="../../fr/global-forum/">Global Forum</a></li>
+                        <li><a href="../../fr/fellowships/">Fellowships</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <strong>Avertissement Institutionnel :</strong> Les analyses publiées par le DCM Core Institute sont destinées à des fins de recherche académique et d'intelligence de marché. Elles ne constituent en aucun cas des conseils d'investissement ou des recommandations de conformité.
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">© 2026 DCM Core Institute</div>
+                    <div class="legal-links">
+                        <a href="../../fr/mentions-legales.html">Mentions Légales</a>
+                        <a href="../../fr/cgu.html">CGU</a>
+                        <a href="../../fr/privacy.html">Confidentialité</a>
+                        <a href="../../fr/cookies.html">Cookies</a>
+                        <a href="../../fr/support-it.html">Support IT</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script src="/js/dcm-search-engine.js" async></script>
+</body>
+</html>

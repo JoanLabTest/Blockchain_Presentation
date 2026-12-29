@@ -792,6 +792,19 @@ def process_file(filepath):
         'fr/research/actions-tokenisees-etats-unis-decembre-2026.html': 'en/research/us-tokenized-equities-december-2026.html',
         'en/research/weekly-signals/signal-03.html': 'fr/research/weekly-signals/signal-03.html',
         'fr/research/weekly-signals/signal-03.html': 'en/research/weekly-signals/signal-03.html',
+        # December 2026 sprint (21 Dec)
+        'en/research/digital-euro-pilot-progress-report-2026.html': 'fr/research/euro-numerique-rapport-avancement-pilote-2026.html',
+        'fr/research/euro-numerique-rapport-avancement-pilote-2026.html': 'en/research/digital-euro-pilot-progress-report-2026.html',
+        'en/research/occ-genius-act-licensing-december-2026.html': 'fr/research/occ-genius-act-agrement-decembre-2026.html',
+        'fr/research/occ-genius-act-agrement-decembre-2026.html': 'en/research/occ-genius-act-licensing-december-2026.html',
+        'en/research/sec-onchain-lending-pools-statement-2026.html': 'fr/research/sec-pools-pret-onchain-2026.html',
+        'fr/research/sec-pools-pret-onchain-2026.html': 'en/research/sec-onchain-lending-pools-statement-2026.html',
+        'en/research/canton-native-usdc-december-2026.html': 'fr/research/usdc-natif-canton-decembre-2026.html',
+        'fr/research/usdc-natif-canton-decembre-2026.html': 'en/research/canton-native-usdc-december-2026.html',
+        'en/observatory/rwa-market-update-december-2026.html': 'fr/observatory/rwa-mise-a-jour-marche-decembre-2026.html',
+        'fr/observatory/rwa-mise-a-jour-marche-decembre-2026.html': 'en/observatory/rwa-market-update-december-2026.html',
+        'en/research/weekly-signals/signal-04.html': 'fr/research/weekly-signals/signal-04.html',
+        'fr/research/weekly-signals/signal-04.html': 'en/research/weekly-signals/signal-04.html',
     }
 
     if relative_path in asymmetric_mappings:
