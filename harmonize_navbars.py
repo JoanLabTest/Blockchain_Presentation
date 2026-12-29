@@ -112,7 +112,7 @@ FR_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
 
             <!-- Dimension 4: Observatory -->
             <div class="pillar-item">
-                <a href="/fr/observatory/tokenized-markets.html" class="pillar-link">Observatoire <span class="hot-badge" style="background:var(--accent-report); font-size:8px; vertical-align:middle; margin-left:5px;">LIVE</span></a>
+                <a href="/fr/observatory/tokenized-markets.html" class="pillar-link">Observatoire</a>
                 <div class="mega-dropdown">
                     <div class="dropdown-header">Market Intelligence</div>
                     <a href="/fr/observatory/tokenized-markets.html" class="dropdown-link">
@@ -325,7 +325,7 @@ EN_NAVBAR_TEMPLATE = """    <nav class="navbar-pro">
 
             <!-- Dimension 4: Observatory -->
             <div class="pillar-item">
-                <a href="/en/observatory/tokenized-markets.html" class="pillar-link">Observatory <span class="hot-badge" style="background:var(--accent-report); font-size:8px; vertical-align:middle; margin-left:5px;">LIVE</span></a>
+                <a href="/en/observatory/tokenized-markets.html" class="pillar-link">Observatory</a>
                 <div class="mega-dropdown">
                     <div class="dropdown-header">Market Intelligence</div>
                     <a href="/en/observatory/tokenized-markets.html" class="dropdown-link">

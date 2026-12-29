@@ -1,0 +1,233 @@
+/* ============================================================
+   DASHBOARD SIDEBAR — SHARED COMPONENT
+   ============================================================ */
+
+.sidebar {
+    width: 280px;
+    background: #020617;
+    /* Solid fallback */
+    background: rgba(2, 6, 23, 0.98);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    height: 100vh;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    /* Higher z-index to stay above page content */
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-main, linear-gradient(135deg, #3b82f6, #8b5cf6));
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.brand-text {
+    font-family: 'Urbanist', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    color: white;
+}
+
+.brand-text span {
+    color: #3b82f6;
+}
+
+.nav-menu {
+    list-style: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.nav-item {
+    list-style: none !important;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(59, 130, 246, 0.1);
+    color: white;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Main Content Adjustment */
+.main-content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    margin-top: 0;
+    padding: 40px 50px;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* Sidebar Footer & Profile Section */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.user-profile-sm {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: #3b82f6;
+    font-size: 14px;
+}
+
+.user-info-sm {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.user-name-sm {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-role-sm {
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background: rgba(239, 68, 68, 0.05);
+    border: 1px solid rgba(239, 68, 68, 0.1);
+    border-radius: 10px;
+    color: #ef4444;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    transform: translateY(-2px);
+}
+
+.logout-btn i {
+    font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 24px 16px;
+        box-sizing: border-box;
+    }
+}
+
+/* --- FOOTER POSITIONING (Phase 116: Sidebar Alignment) --- */
+global-footer,
+body:has(> aside.sidebar) > footer.super-footer {
+    display: block;
+    margin-left: 280px; 
+    width: calc(100% - 280px);
+    box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+    global-footer,
+    body:has(> aside.sidebar) > footer.super-footer {
+        margin-left: 0;
+        width: 100%;
+    }
+}

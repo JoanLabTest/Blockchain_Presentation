@@ -1,3 +1,5 @@
+> **Warning (24 December 2026):** do not send or publish this draft as written. The dataset it points to (`/data/eurosystem-baseline.json`: TARGET2 weekend gap of 0.14 bps, SCT Inst latencies by country, etc.) had no verifiable source and has been withdrawn. Remove those references and figures before any use.
+
 # Backlink & Conversation Tracker
 
 **Purpose:** Track active payment conversations where our baseline dataset serves as a concrete, helpful answer. This is an operational journal to monitor where payment researchers and developers are engaging with our observations.

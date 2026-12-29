@@ -38,7 +38,7 @@ const QuizCert = {
         doc.setFont('helvetica', 'bold');
         doc.setTextColor(30, 41, 59);
         doc.setFontSize(28);
-        doc.text('DCM DIGITAL ACADEMY', 148, 45, { align: 'center' });
+        doc.text('DCM CORE ACADEMY', 148, 45, { align: 'center' });
 
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
@@ -150,7 +150,7 @@ const QuizCert = {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(6);
         doc.setTextColor(255, 255, 255);
-        doc.text('DCM DIGITAL', x, y - 5, { align: 'center' });
+        doc.text('DCM CORE', x, y - 5, { align: 'center' });
         doc.text('QUALIFIED', x, y + 0, { align: 'center' });
         doc.text('GOVERNANCE', x, y + 5, { align: 'center' });
     }

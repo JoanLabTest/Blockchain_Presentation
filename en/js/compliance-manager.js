@@ -91,7 +91,7 @@ export const ComplianceManager = {
         const { data: logs } = await supabase.from('audit_logs').select('*').limit(100);
         const { data: { session } } = await supabase.auth.getSession();
 
-        const manifest = `DCM DIGITAL INSTITUTIONAL COMPLIANCE BUNDLE\n` +
+        const manifest = `DCM CORE INSTITUTIONAL COMPLIANCE BUNDLE\n` +
             `==================================================\n` +
             `Generated: ${new Date().toISOString()}\n` +
             `Custodian ID: ${session?.user?.id || 'ANONYMOUS'}\n` +

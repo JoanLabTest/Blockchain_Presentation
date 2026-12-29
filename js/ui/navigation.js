@@ -85,7 +85,7 @@ const NavigationManager = {
         const brandHtml = `
             <div class="brand">
                 <div class="brand-icon"><i class="fas fa-cube"></i></div>
-                <div class="brand-text">DCM <span>DIGITAL</span></div>
+                <div class="brand-text">DCM <span>Core</span></div>
             </div>
             <ul class="nav-menu" id="side-nav-menu" style="list-style: none; padding: 0;">
         `;
