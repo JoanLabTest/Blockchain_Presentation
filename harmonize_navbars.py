@@ -805,6 +805,15 @@ def process_file(filepath):
         'fr/observatory/rwa-mise-a-jour-marche-decembre-2026.html': 'en/observatory/rwa-market-update-december-2026.html',
         'en/research/weekly-signals/signal-04.html': 'fr/research/weekly-signals/signal-04.html',
         'fr/research/weekly-signals/signal-04.html': 'en/research/weekly-signals/signal-04.html',
+        # December 2026 sprint (29 Dec)
+        'en/research/bank-of-england-systemic-stablecoin-regime-2026.html': 'fr/research/banque-angleterre-regime-stablecoins-systemiques-2026.html',
+        'fr/research/banque-angleterre-regime-stablecoins-systemiques-2026.html': 'en/research/bank-of-england-systemic-stablecoin-regime-2026.html',
+        'en/research/treasury-genius-act-state-regimes-safe-harbor-2026.html': 'fr/research/tresor-genius-act-regimes-etats-2026.html',
+        'fr/research/tresor-genius-act-regimes-etats-2026.html': 'en/research/treasury-genius-act-state-regimes-safe-harbor-2026.html',
+        'en/research/tokenized-money-market-funds-stablecoin-reserves-2026.html': 'fr/research/fonds-monetaires-tokenises-reserves-stablecoins-2026.html',
+        'fr/research/fonds-monetaires-tokenises-reserves-stablecoins-2026.html': 'en/research/tokenized-money-market-funds-stablecoin-reserves-2026.html',
+        'en/research/weekly-signals/signal-05.html': 'fr/research/weekly-signals/signal-05.html',
+        'fr/research/weekly-signals/signal-05.html': 'en/research/weekly-signals/signal-05.html',
     }
 
     if relative_path in asymmetric_mappings:
